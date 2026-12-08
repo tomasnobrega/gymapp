@@ -303,7 +303,9 @@ const WORKOUTS = [
 // ciclo em curso: na primeira vez que esta versão abre, o início do ciclo vira CYCLE.start
 const CYCLE = { id: 'ciclo-3', start: '2026-12-14' };
 // meta do ciclo: treinos que fecham a semana (L = treino livre)
-const GOAL = { title: 'Meta: 3 treinos por semana', need: ['A', 'B', 'L'] };
+// a meta vem antes da carga: dia corrido, faz a versão curta, que conta igual
+const GOAL = { title: 'Meta: 3 treinos por semana', need: ['A', 'B', 'L'],
+  short: 'Dia corrido? Versão curta, ~25 min: aquecimento, principal e o primeiro bloco, sem finisher. Conta pra meta.' };
 
 const tabata = (on, off, n) => Array.from({ length: n }, () => [on, on, off]).flat(); // passos de 10 s: 20 s on + 10 s off
 const FIN = {
@@ -390,8 +392,8 @@ const PHASES = [
   { week: 7, name: 'Teste', main: { sets: 3, reps: [3, 5] }, comp: { sets: 2, reps: [8, 10] }, iso: { sets: 2, reps: [10, 12] }, leg: { sets: 2, reps: [8, 8] }, timeBonus: 0, rest: { main: 150, comp: 60, iso: 45, leg: 90 }, rpe: 'RPE 9 · 1 rep sobrando no top set',
     scheme: 'topset', backoff: { pct: 0.9, reps: [5, 6] },
     summary: 'Top set de 3–5 + 2 back-off · blocos leves · agachamento 2 × 8',
-    technique: { title: 'Semana de teste', desc: 'No principal, sobe até um top set de 3–5 reps com 1 sobrando; depois, 2 back-off com −10 %. Os finishers repetem marcas antigas, e o app mostra a anterior. Fim do ciclo: o próximo começa pela Adaptação.' },
-    recado: { title: 'Semana de medir', text: 'No principal, sobe até uma série pesada de 3 a 5 reps com 1 rep sobrando: é o recorde do ciclo. Depois vêm 2 séries com 10 % a menos. No A você repete o chipper da semana 3, e no B rebate os blocos e o dado da semana de volta; o app mostra a marca anterior. E confere a meta: quantas das 7 semanas fecharam com 3 treinos?' },
+    technique: { title: 'Semana de teste (opcional)', desc: 'No principal, sobe até um top set de 3–5 reps com 1 sobrando; depois, 2 back-off com −10 %. Não está a fim de testar? Faz 4 × 8 como na semana 1: o que vale é o treino feito. Os finishers repetem marcas antigas, e o app mostra a anterior.' },
+    recado: { title: 'Semana de medir', text: 'No principal, sobe até uma série pesada de 3 a 5 reps com 1 rep sobrando: é o recorde do ciclo. Depois vêm 2 séries com 10 % a menos. No A você repete o chipper da semana 3, e no B rebate os blocos e o dado da semana de volta; o app mostra a marca anterior. O teste é opcional: se não estiver a fim, faz 4 × 8 como na semana 1. E confere a meta: quantos dos 21 treinos você fez?' },
     plan: {
       A: { finisher: { ...FIN.chipper, format: 'Rebate a semana 3 · pra tempo · cap 8 min' } },
       B: { groups: { 'Bloco puxada': { tag: 'Rebate o placar da volta: 6 min alternando puxada e rosca, conta as voltas.', sets: 3, clock: { min: 6 } }, 'Bloco remada': { tag: 'Rebate o placar da volta: 6 min alternando remada e tríceps, conta as voltas.', sets: 3, clock: { min: 6 } } }, finisher: FIN.dadoVolta },
@@ -741,12 +743,14 @@ function goalCard() {
   const cw = Math.min(cycleWeekFor(todayISO()), CYCLE_WEEKS);
   const doneIn = k => new Set(DB.sessions.filter(s => s.date >= CFG.cycleStart && cycleWeekFor(s.date) === k).map(s => s.workout));
   const closed = k => { const d = doneIn(k); return GOAL.need.every(x => d.has(x)); };
-  const done = doneIn(cw), nClosed = Array.from({ length: cw }, (_, i) => i + 1).filter(closed).length;
+  const done = doneIn(cw), weeks = Array.from({ length: cw }, (_, i) => i + 1), nClosed = weeks.filter(closed).length;
+  const total = weeks.reduce((t, k) => { const d = doneIn(k); return t + GOAL.need.filter(x => d.has(x)).length; }, 0);
   const lbl = { A: 'A', B: 'B', L: 'Livre' };
   return `<div class="card goal"><div class="row"><div class="grow"><div class="k">${esc(GOAL.title)}</div>
       <div class="gchips">${GOAL.need.map(x => `<span class="gchip ${done.has(x) ? 'on' : ''}">${done.has(x) ? '✓' : '○'} ${lbl[x] || esc(x)}</span>`).join('')}</div></div>
       <button class="btn sm" data-livre>${showLivre ? 'Fechar' : '+ Treino livre'}</button></div>
-    <div class="small muted" style="margin-top:8px">Semana ${cw}: ${GOAL.need.filter(x => done.has(x)).length} de ${GOAL.need.length} · semanas fechadas: <b>${nClosed}</b> de ${cw}</div>
+    <div class="small muted" style="margin-top:8px">Semana ${cw}: ${GOAL.need.filter(x => done.has(x)).length} de ${GOAL.need.length} · semanas fechadas: <b>${nClosed}</b> de ${cw} · treinos: <b>${total}</b> de ${GOAL.need.length * CYCLE_WEEKS}</div>
+    ${GOAL.short ? `<div class="small faint" style="margin-top:4px">${esc(GOAL.short)}</div>` : ''}
     ${showLivre ? `<div class="fields">
       <div class="field"><label>Tipo</label><select id="lv-tipo">${['Bike', 'Corrida', 'Pedal pra casa', 'Caminhada', 'Outro'].map(x => `<option>${x}</option>`).join('')}</select></div>
       <div class="field"><label>Minutos</label><input id="lv-min" type="number" inputmode="numeric" placeholder="30"></div>

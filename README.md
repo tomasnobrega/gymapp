@@ -33,7 +33,7 @@ App de treino em um único arquivo (`index.html`), sem dependências, feito pra 
 
 - **Finisher diferente em cada treino** (cap de 8 min). Na semana 7, o A repete o chipper da semana 3 e o B repete o dado da semana de volta; o app mostra a marca anterior.
 - **Recado da semana** no treino A: um exercício, como fazer e pra que serve.
-- **Meta do ciclo:** 3 treinos por semana (A, B e um livre). O card do topo mostra a semana e quantas fecharam; o botão "+ Treino livre" registra bike, corrida, pedal ou caminhada.
+- **Meta do ciclo:** 21 treinos, 3 por semana (A, B e um livre); a meta vem antes da carga. O card do topo mostra a semana, quantas fecharam e o total, e lembra da versão curta (~25 min) pra dia corrido; o botão "+ Treino livre" registra bike, corrida, pedal ou caminhada.
 - **Duração:** o app guarda quanto durou cada treino, do primeiro ✓ até o "Concluir" (coluna `min_treino` no CSV). Meta: ~45 min.
 - No EMOM do principal, a carga sugerida é a de ~8 reps (semana 4) ou ~7 reps (semana 6), pelo 1RM estimado.
 
