@@ -114,6 +114,10 @@
   .mov{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
   .mov li{display:flex;gap:10px;align-items:center;font-size:15px}
   .mov li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--warn);flex:none}
+  .mov li:has(.face)::before{display:none}
+  .mov .face{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-size:13px;flex:none}
+  .dice-out{margin-top:8px;padding:14px 12px;border-radius:12px;background:var(--surface-2);text-align:center;font-size:20px;min-height:56px}
+  .clockbtn{margin-bottom:10px}
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .field{display:grid;gap:4px}
   .field label{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
@@ -243,6 +247,14 @@
    - iso: true  -> isolado/acessório (equivale a role: 'iso')
    - cat: 'fixed' -> não muda com a semana do ciclo (mantém sets/reps)
    - finisher: WOD no fim; 'weeks' = formato em cada semana
+       score: 'time' | 'rounds' | 'rolls' (dado) | outro = campo livre
+       dice: true -> botão de rolar dado; cada item de movements é uma face
+       clock: { min } -> botão que inicia um relógio de min minutos
+   Uma semana pode trocar o treino inteiro: PHASES[].plan = { A: {...}, B: {...} }
+   com os campos que mudam (subtitle, warmup, exercises, finisher, groups).
+   - groups: { 'nome do pair': { tag, clock: { min, every, stations } } }
+       tag = texto do card; clock = relógio (every: 60 -> EMOM, apita a cada minuto
+       e mostra a estação da vez); com relógio, o ✓ não dispara o descanso
    ===================================================================== */
 const WORKOUTS = [
   {
@@ -315,8 +327,54 @@ const PHASES = [
     technique: { title: 'Pausa no principal', desc: 'Carga sobe. No exercício principal, 1 s de pausa no ponto mais difícil (fundo do agacho, barra abaixo do joelho no stiff).' } },
   { week: 5, name: 'Força +', main: { sets: 4, reps: [5, 6] }, comp: { sets: 3, reps: [6, 8] }, iso: { sets: 3, reps: [10, 12] }, timeBonus: 0, rest: { main: 150, comp: 90, iso: 45 }, rpe: 'RPE 8–9 · 1–2 reps na reserva',
     technique: { title: 'Rest-pause na última', desc: 'Na última série chega perto da falha, descansa 15 s e faz mais 2–3 reps com a mesma carga. Finisher opcional.' }, lastLabel: 'RP' },
-  { week: 6, name: 'Pico', main: { sets: 3, reps: [3, 5] }, comp: { sets: 3, reps: [6, 8] }, iso: { sets: 2, reps: [10, 12] }, timeBonus: 0, rest: { main: 150, comp: 90, iso: 45 }, rpe: 'RPE 9 · 1 rep na reserva',
-    technique: { title: 'Top set + back-off, sem finisher', desc: 'No principal, 1 série pesada de 3–5 reps (o recorde) e 2 de back-off com −10 %, 5–6 reps. Sem finisher: o foco da semana é só nos pesos. Fim do ciclo: o próximo começa pela Adaptação.' }, scheme: 'topset', backoff: { pct: 0.9, reps: [5, 6] }, noFinisher: true },
+  // sem 6: o Pico virou a semana de volta depois da pausa de nov/dez 2026 (treino próprio em plan)
+  { week: 6, name: 'Volta', main: { sets: 5, reps: [5, 5] }, comp: { sets: 3, reps: [10, 10] }, iso: { sets: 3, reps: [10, 12] }, timeBonus: 0, rest: { main: 120, comp: 60, iso: 45 }, rpe: 'RPE 7 no máximo · 2–3 reps sobrando', refOk: true, loadPct: 0.9, scheme: 'ramp',
+    technique: { title: 'Semana de volta', desc: 'Depois da pausa: treino de ~40 min e nada até a falha, toda série termina com 2–3 reps sobrando. Cargas ~10 % abaixo da última. No principal, séries de 5 subindo a carga até sobrarem ~3 reps (no máximo 5 séries). Se a técnica quebrar ou bater tontura ou enjoo, para aquele exercício e segue.' },
+    note: 'O EMOM e os blocos seguem o relógio (botão ▶ no card); ali o ✓ só marca a série. O principal descansa 2 min entre as séries da rampa.',
+    plan: {
+      A: {
+        subtitle: 'Volta · EMOM no banco + agachamento',
+        warmup: '5 min de bike ou remo leve + mobilidade de quadril e ombro + 1 série leve de supino',
+        groups: {
+          EMOM: { tag: 'EMOM 15 min · a cada minuto um exercício, o resto do minuto é descanso · 3 voltas. Separe os halteres antes. Sobrou menos de 15 s no minuto? Baixa a carga na volta seguinte.',
+            clock: { min: 15, every: 60, stations: ['Supino', 'Serrote (direito)', 'Serrote (esquerdo)', 'Desenvolvimento', 'Elevação lateral'] } },
+        },
+        exercises: [
+          { name: 'Supino reto', each: 'com halteres', short: 'Supino', role: 'comp', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [10, 10] },
+          { name: 'Remada serrote', short: 'Serrote', each: '10 de cada braço, um minuto pra cada', role: 'comp', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [10, 10] },
+          { name: 'Desenvolvimento com halteres', alt: ['Desenvolvimento com halteres', 'Desenvolvimento com barra'], short: 'Desenv.', role: 'comp', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [10, 10] },
+          { name: 'Elevação lateral', short: 'Elevação', role: 'iso', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [12, 12] },
+          { name: 'Agachamento', alt: ['Agachamento', 'Leg press'], role: 'main' },
+        ],
+        finisher: {
+          name: 'Carry da volta', format: '3 voltas sem relógio', score: 'free',
+          movements: ['40 m de carry', '10 KB swings', '30 s de prancha'],
+          loads: 'halteres · KB',
+          tip: 'O mesmo par de halteres nas 3 voltas. Voltas 1 e 3: farmer, um halter em cada mão. Volta 2: um halter só, numa mão na ida e na outra na volta; o outro fica no ponto de partida.',
+        },
+      },
+      B: {
+        subtitle: 'Volta · stiff + blocos de 6 min + dado',
+        warmup: '5 min de bike + 10 good mornings com bastão',
+        groups: {
+          'Bloco 1': { tag: 'Bloco 1 · 6 min na puxada: alterna os dois, descansa quando quiser e conta as voltas. A volta só vale com as 10 reps limpas.', clock: { min: 6 } },
+          'Bloco 2': { tag: 'Bloco 2 · 6 min na remada, do mesmo jeito. Três voltas em 6 min já é ótimo.', clock: { min: 6 } },
+        },
+        exercises: [
+          { name: 'Stiff / terra romeno', role: 'main' },
+          { name: 'Puxada alta (pulldown)', short: 'Puxada', role: 'comp', pair: 'Bloco 1', cat: 'fixed', sets: 3, reps: [10, 10] },
+          { name: 'Rosca com halteres', short: 'Rosca', role: 'iso', pair: 'Bloco 1', cat: 'fixed', sets: 3, reps: [10, 10] },
+          { name: 'Remada máquina', short: 'Remada', role: 'comp', pair: 'Bloco 2', cat: 'fixed', sets: 3, reps: [10, 10] },
+          { name: 'Tríceps francês com halter', short: 'Tríceps', role: 'iso', pair: 'Bloco 2', cat: 'fixed', sets: 3, reps: [10, 10] },
+        ],
+        finisher: {
+          name: 'Dado', format: '8 min · rola o dado, faz o que cair, rola de novo', score: 'rolls', dice: true, clock: { min: 8 },
+          movements: ['10 cal de bike', '8 agachamentos goblet', '6 push press', '5 burpees', '20 s de hollow (ou 15 abdominais)', '20 s de descanso'],
+          loads: 'halteres',
+          tip: 'Ritmo firme, não tiro: o fôlego é o que mais caiu na pausa. O app conta as rolagens.',
+        },
+      },
+    } },
 ];
 const CYCLE_WEEKS = PHASES.length;
 
@@ -349,6 +407,11 @@ const kg = v => (Math.round(v * 100) / 100).toLocaleString('pt-BR');
 const num = v => { if (v === '' || v == null) return null; const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const workout = id => WORKOUTS.find(w => w.id === id) || WORKOUTS[0];
+// treino da semana: o WORKOUTS base com o que a fase troca naquela semana (PHASES[].plan[id])
+const planFor = (id, week) => { const w = workout(id), o = (phaseOf(week).plan || {})[id]; return o ? { ...w, ...o } : w; };
+// o rascunho ainda bate com o treino da semana (mesmos exercícios na mesma ordem)?
+const draftFits = d => { const ex = planFor(d.workout, d.week).exercises; return d.ex.length === ex.length && ex.every((x, i) => variants(x).some(v => v.name === d.ex[i].variant)); };
+const draftEmpty = d => !d.ex.some(x => x.sets.some(s => s.r || s.s)) && !(d.fin && d.fin.score);
 
 function variants(ex) {
   const list = ex.alt ? ex.alt : [ex.name];
@@ -366,13 +429,17 @@ function cycleWeekFor(iso) { const d = daysBetween(CFG.cycleStart, iso); return 
 const clampWeek = w => Math.min(Math.max(w, 1), CYCLE_WEEKS);
 const phaseOf = week => PHASES[clampWeek(week) - 1];
 const roundStep = w => Math.round(w / CFG.step) * CFG.step;
+// semana leve: arredonda pro degrau mais perto (1 kg abaixo de 10 kg, halter leve), mas nunca chega na carga de antes
+const roundLight = (w, before) => { const st = w < 10 ? 1 : CFG.step; let r = Math.round(w / st) * st; if (r >= before) r = Math.floor(w / st) * st; return Math.max(st, r); };
+// rampa: a série do meio fica na carga sugerida; as de antes descem e as de depois sobem um degrau cada
+const rampW = (mid, j, sets) => Math.max(CFG.step, roundStep(mid + (j - Math.floor(sets / 2)) * CFG.step));
 
 const shortName = (ex, name) => ex.short || name.split(/[\s/(]/)[0];
 
 /* descanso por papel do exercício (main = principal, comp = pares, iso = isolados) */
 const restFor = (ph, role) => typeof ph.rest === 'number' ? ph.rest : (ph.rest[role] ?? ph.rest.comp);
 const restTxt = ph => typeof ph.rest === 'number' ? `${ph.rest}s` : `${ph.rest.main}/${ph.rest.comp}/${ph.rest.iso}s`;
-const schemeTxt = (ph, role) => { const p = ph[role]; if (!p) return '–'; return role === 'main' && ph.scheme === 'topset' ? `1 × ${rng(p.reps)} + ${p.sets - 1} × ${rng(ph.backoff.reps)}` : `${p.sets} × ${rng(p.reps)}`; };
+const schemeTxt = (ph, role) => { const p = ph[role]; if (!p) return '–'; return role === 'main' && ph.scheme === 'topset' ? `1 × ${rng(p.reps)} + ${p.sets - 1} × ${rng(ph.backoff.reps)}` : role === 'main' && ph.scheme === 'ramp' ? `até ${p.sets} × ${rng(p.reps)} ↗` : `${p.sets} × ${rng(p.reps)}`; };
 
 /* aplica a semana do ciclo em cima da base do exercício */
 function applyPhase(spec, ph) {
@@ -387,11 +454,13 @@ function applyPhase(spec, ph) {
   if (spec.cat === 'fixed') return s;
   s.sets = p.sets; s.reps = p.reps;
   if (ph.scheme === 'topset' && spec.role === 'main') { s.scheme = 'topset'; s.backoff = ph.backoff; }
+  if (ph.scheme === 'ramp' && spec.role === 'main') s.scheme = 'ramp';
   return s;
 }
 const rng = r => r[0] === r[1] ? `${r[0]}` : `${r[0]}–${r[1]}`;
 function targetTxt(s) {
   if (s.scheme === 'topset') return `1 × ${rng(s.reps)} + ${s.sets - 1} × ${rng(s.backoff.reps)}`;
+  if (s.scheme === 'ramp') return `até ${s.sets} × ${rng(s.reps)} ↗`;
   const r = s.time || s.reps;
   if (!r) return `${s.sets} ×`;
   return `${s.sets} × ${rng(r)}${s.time ? 's' : ''}`;
@@ -434,7 +503,8 @@ function loadHint(spec) {
   const b = typicalSet(ref), rm = e1rm(b.w, b.r) * 0.95;
   const [lo, hi] = spec.reps, ph = spec.phase;
   if (ph.loadPct) {
-    const w = roundStep(b.w * ph.loadPct);
+    const w = roundLight(b.w * ph.loadPct, b.w);
+    if (spec.scheme === 'ramp') return { cls: 'info', auto: true, w, txt: `Rampa: começa em <b>${kg(rampW(w, 0, spec.sets))} kg</b> e sobe ${kg(CFG.step)} kg por série. Para na série em que sobrarem ~3 reps (última carga de trabalho: ${kg(b.w)} kg).` };
     return { cls: 'info', auto: true, w, txt: `${esc(ph.name)}: <b>${kg(w)} kg</b> (−${Math.round((1 - ph.loadPct) * 100)} % da última carga de trabalho, ${kg(b.w)} kg).` };
   }
   if (b.r > hi + 1 || b.r < lo - 1) {
@@ -451,9 +521,9 @@ function loadHint(spec) {
 
 /* ===== rascunho (treino em andamento) ===== */
 function newDraft(id, week) {
-  const w = workout(id);
   const date = todayISO();
   week = clampWeek(week ?? cycleWeekFor(date));
+  const w = planFor(id, week);
   const ph = phaseOf(week);
   const d = { workout: id, date, week, started: Date.now(), ex: [], fin: { score: '', loads: '', notes: '' }, notes: '' };
   w.exercises.forEach((ex, i) => {
@@ -475,11 +545,12 @@ function buildEntry(spec) {
     if (specType(spec) === 'time') { sets.push({ s: '', ps: ls ? ls.s : '' }); continue; }
     let pw = auto != null ? auto : (ls ? ls.w : '');
     if (spec.scheme === 'topset' && j > 0 && pw !== '') pw = roundStep(pw * spec.backoff.pct);
+    if (spec.scheme === 'ramp' && auto != null) pw = rampW(auto, j, spec.sets);
     sets.push({ w: pw, r: '', pw, pr: auto != null ? '' : (ls ? ls.r : '') });
   }
   return { variant: spec.name, sets, done: sets.map(() => false) };
 }
-const phasedSpec = i => { const ex = workout(draft.workout).exercises[i]; const vs = variants(ex); return applyPhase(vs.find(x => x.name === draft.ex[i].variant) || vs[0], phaseOf(draft.week)); };
+const phasedSpec = i => { const ex = planFor(draft.workout, draft.week).exercises[i]; const vs = variants(ex); return applyPhase(vs.find(x => x.name === draft.ex[i].variant) || vs[0], phaseOf(draft.week)); };
 const saveDraft = () => save(LS_DRAFT, draft);
 
 /* ===== render ===== */
@@ -509,7 +580,11 @@ function planTable(cur) {
 function renderTrain(v) {
   if (!draft) draft = newDraft(suggestedNext().id), saveDraft();
   if (draft.week == null) { draft = newDraft(draft.workout); saveDraft(); }
-  const w = workout(draft.workout);
+  // rascunho vazio de outro dia (aberto logo depois do último treino, por exemplo): refaz com a data e a semana de hoje
+  if (draft.date !== todayISO() && draftEmpty(draft)) { draft = newDraft(suggestedNext().id); saveDraft(); }
+  // o treino da semana mudou (outros exercícios ou outra ordem): refaz o rascunho
+  if (!draftFits(draft)) { draft = newDraft(draft.workout, draft.week); saveDraft(); }
+  const w = planFor(draft.workout, draft.week);
   const ph = phaseOf(draft.week);
   const calWeek = cycleWeekFor(draft.date);
   header(w.name, `${w.subtitle} · ${weekday(draft.date)} ${fmtDate(draft.date)}`,
@@ -517,7 +592,7 @@ function renderTrain(v) {
 
   const sug = suggestedNext();
   let html = '';
-  if (calWeek > CYCLE_WEEKS) html += `<div class="banner warn">🏁 <div><b>Ciclo encerrado</b> (${CYCLE_WEEKS} semanas desde ${fmtDate(CFG.cycleStart)}). Manda os treinos novos pro Claude e inicia um novo ciclo em Ajustes.</div></div>`;
+  if (calWeek > CYCLE_WEEKS) html += `<div class="banner warn">🏁 <div><b>Ciclo encerrado</b> (${CYCLE_WEEKS} semanas desde ${fmtDate(CFG.cycleStart)}). A semana ${CYCLE_WEEKS} continua valendo até você iniciar o próximo em Ajustes.</div></div>`;
   if (sug.last) html += `<div class="banner">🗓️ <div>Último: <b>${esc(workout(sug.last.workout).name)}</b> ${agoTxt(sug.last.date)}${sug.id !== w.id ? ` · sugerido hoje: <b>${esc(workout(sug.id).name)}</b>` : ''}</div></div>`;
 
   // card do ciclo
@@ -580,7 +655,8 @@ function renderTrain(v) {
     // par: um card só, com as séries intercaladas (1ª de um, 1ª do outro, 2ª de um...)
     const rest = Math.max(...group.map(k => phasedSpec(k).rest));
     const shorts = group.map(k => shortName(w.exercises[k], phasedSpec(k).name));
-    html += `<div class="card pair"><div class="pairtag">${esc(ex.pair)} · faz um, troca pro outro (${pairSwap()}s) e descansa ${rest}s depois da rodada</div>`;
+    const grp = (w.groups || {})[ex.pair];
+    html += `<div class="card pair"><div class="pairtag">${grp ? esc(grp.tag) : `${esc(ex.pair)} · faz um, troca pro outro (${pairSwap()}s) e descansa ${rest}s depois da rodada`}</div>${grp && grp.clock ? clockBtn(grp.clock, ex.pair) : ''}`;
     group.forEach(k => { html += `<div class="pex">${exHead(k, false)}</div>`; });
     html += `<div class="sets">${setHead(group[0], true)}`;
     const rounds = Math.max(...group.map(k => draft.ex[k].sets.length));
@@ -597,12 +673,14 @@ function renderTrain(v) {
     const fmt = f.weeks && f.weeks[draft.week - 1] ? f.weeks[draft.week - 1] : `${f.format}${f.cap ? ` · cap ${f.cap}` : ''}`;
     html += `<div class="card fin"><div class="badge">Finisher · opcional</div>
       <div class="ex-title">${esc(f.name)}</div><div class="fmt"><b style="color:var(--text)">${esc(fmt)}</b> <span class="faint">· semana ${draft.week}</span></div>
-      <ul class="mov">${f.movements.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+      <ul class="mov">${f.movements.map((m, k) => `<li>${f.dice ? `<b class="face">${k + 1}</b>` : ''}${esc(m)}</li>`).join('')}</ul>
       ${f.tip ? `<div class="hint info">💡 <div>${esc(f.tip)}</div></div>` : ''}
+      ${f.clock ? `<div style="margin-top:10px">${clockBtn(f.clock, '__fin')}</div>` : ''}
+      ${f.dice ? `<button class="btn primary block" data-roll style="margin-top:4px">🎲 Rolar o dado</button><div class="dice-out" id="dice-out">${diceTxt(f)}</div>` : ''}
       <div class="small muted" style="margin-top:8px">Cansado? Troca por 10 min de esteira ou bike leve e anota em “Como foi”.</div>
       ${lastF ? `<div class="last"><span>Última · ${fmtDate(lastF.date)}${lastF.week ? ` · S${lastF.week}` : ''}</span><b>${esc(setsTxt(lastF))}</b>${lastF.notes ? `<span class="faint">“${esc(lastF.notes)}”</span>` : ''}</div>` : ''}
       <div class="fields">
-        <div class="field"><label>${f.score === 'time' ? 'Tempo (mm:ss)' : 'Rounds + reps'}</label><input data-fin="score" placeholder="${f.score === 'time' ? '11:32' : '4 + 12'}" value="${esc(draft.fin.score)}"></div>
+        <div class="field"><label>${({ time: 'Tempo (mm:ss)', rounds: 'Rounds + reps', rolls: 'Rolagens' })[f.score] || 'Resultado'}</label><input data-fin="score" placeholder="${({ time: '11:32', rounds: '4 + 12', rolls: '14' })[f.score] || 'opcional'}" value="${esc(draft.fin.score)}"></div>
         <div class="field"><label>Cargas (${esc(f.loads || 'kg')})</label><input data-fin="loads" placeholder="KB 20 · 2×12" value="${esc(draft.fin.loads)}"></div>
         <div class="field full"><label>Como foi</label><input data-fin="notes" placeholder="opcional" value="${esc(draft.fin.notes)}"></div>
       </div></div>`;
@@ -610,11 +688,16 @@ function renderTrain(v) {
 
   html += `<div class="card"><div class="fields"><div class="field"><label>Data</label><input type="date" data-date value="${draft.date}"></div>
     <div class="field full"><label>Observações do treino</label><input data-notes placeholder="opcional" value="${esc(draft.notes)}"></div></div></div>`;
-  html += `<div class="note">Descanso nesta semana: ${typeof ph.rest === 'number' ? `${ph.rest}s entre séries` : `principal ${ph.rest.main}s · pares ${ph.rest.comp}s depois de cada rodada · isolados ${ph.rest.iso}s`}. Quando bater o topo das reps com folga, aumenta a carga.</div>`;
+  if (ph.note) html += `<div class="note">${esc(ph.note)}</div>`;
+  else html += `<div class="note">Descanso nesta semana: ${typeof ph.rest === 'number' ? `${ph.rest}s entre séries` : `principal ${ph.rest.main}s · pares ${ph.rest.comp}s depois de cada rodada · isolados ${ph.rest.iso}s`}. Quando bater o topo das reps com folga, aumenta a carga.</div>`;
   html += `<div class="row"><button class="btn primary block" id="finish">Concluir treino ✓</button></div>
     <div class="row" style="margin-top:8px"><button class="btn block" id="discard" style="color:var(--muted)">Descartar rascunho</button></div>`;
   v.innerHTML = html;
 }
+
+// botão que inicia o relógio de um EMOM, bloco ou finisher
+const clockBtn = (c, key) => `<button class="btn sm block clockbtn" data-clock="${esc(key)}">▶ Iniciar ${c.every ? 'EMOM' : 'relógio'} de ${c.min} min</button>`;
+const diceTxt = f => draft.fin.roll ? `<b>${draft.fin.roll} · ${esc(f.movements[draft.fin.roll - 1])}</b><div class="small faint">${draft.fin.rolls} rolage${draft.fin.rolls === 1 ? 'm' : 'ns'}</div>` : '<span class="faint">Toque pra rolar</span>';
 
 function renderHistory(v) {
   header('Histórico', `${DB.sessions.length} treino${DB.sessions.length === 1 ? '' : 's'} registrado${DB.sessions.length === 1 ? '' : 's'}`);
@@ -728,7 +811,7 @@ function renderSettings(v) {
 
 /* ===== ações ===== */
 function finishWorkout() {
-  const w = workout(draft.workout);
+  const w = planFor(draft.workout, draft.week);
   const exercises = [];
   const ph = phaseOf(draft.week);
   w.exercises.forEach((ex, i) => {
@@ -740,7 +823,8 @@ function finishWorkout() {
       if (type === 'time') { const sec = num(s.s); if (sec != null && sec > 0) sets.push({ s: sec }); }
       else { const wv = num(s.w), r = num(s.r); if (r != null && r > 0) sets.push({ w: wv ?? 0, r }); }
     }
-    if (sets.length) exercises.push({ key: spec.name, type, sets, ...(ph.loadPct ? { deload: true } : {}) });
+    // semana leve marcada com refOk (Adaptação, Volta) vale como referência de carga: não marca deload
+    if (sets.length) exercises.push({ key: spec.name, type, sets, ...(ph.loadPct && !ph.refOk ? { deload: true } : {}) });
   });
   const f = ph.noFinisher ? null : w.finisher;
   if (f && (draft.fin.score || draft.fin.loads)) exercises.push({ key: 'Finisher ' + w.id + ' · ' + f.name, type: 'wod', sets: [], score: draft.fin.score.trim(), loads: draft.fin.loads.trim(), notes: draft.fin.notes.trim() });
@@ -785,24 +869,49 @@ function importJSON(file) {
 
 /* ===== timer ===== */
 let tEnd = 0, tTotal = 0, tInt = null, audio = null; let tLabel = 'Descanso';
+let tClock = null, tWake = null, tStopT = null; // tClock: relógio de EMOM/bloco rodando ({ every, stations, idx })
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function startTimer(sec, label = 'Descanso') {
+  tClock = null; clearTimeout(tStopT); $('#t-plus').style.display = '';
   tLabel = label; tTotal = sec; tEnd = Date.now() + sec * 1000;
   $('#timer').classList.add('on'); $('#timer').classList.remove('end');
   clearInterval(tInt); tick(); tInt = setInterval(tick, 250);
   try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
 }
+// relógio de EMOM (apita a cada minuto e mostra a estação da vez) ou de bloco/finisher (contagem regressiva)
+function startClock(c, name) {
+  startTimer(c.min * 60, `${name} · ${c.min} min`);
+  tClock = { every: c.every || 0, stations: c.stations || [], name, idx: 0 };
+  if (tClock.every) $('#t-plus').style.display = 'none'; // no EMOM o minuto é fixo
+  tick(); beep(1);
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => { tWake = l; }).catch(() => {}); } catch (e) {}
+}
 function tick() {
   const left = Math.max(0, tEnd - Date.now());
+  if (tClock && tClock.every && left > 0) {
+    const per = tClock.every * 1000, el = tTotal * 1000 - left, idx = Math.floor(el / per), n = Math.round(tTotal / tClock.every);
+    const inMin = per - (el % per), st = tClock.stations;
+    if (idx !== tClock.idx) { tClock.idx = idx; beep(1); try { navigator.vibrate && navigator.vibrate(250); } catch (e) {} }
+    $('#t-left').textContent = mmss(Math.ceil(inMin / 1000));
+    $('#t-bar').style.width = (inMin / per * 100) + '%';
+    $('#t-label').innerHTML = `<b style="color:var(--text)">${esc(st.length ? st[idx % st.length] : tClock.name)}</b> · min ${idx + 1}/${n}${st.length && idx + 1 < n ? `<br>depois: ${esc(st[(idx + 1) % st.length])}` : ''}`;
+    return;
+  }
   const s = Math.ceil(left / 1000);
-  $('#t-left').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  $('#t-left').textContent = mmss(s);
   $('#t-bar').style.width = (left / (tTotal * 1000) * 100) + '%';
-  if (left <= 0) { clearInterval(tInt); $('#timer').classList.add('end'); $('#t-label').textContent = 'Bora! Próxima série'; beep(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} setTimeout(stopTimer, 6000); }
+  if (left <= 0) {
+    clearInterval(tInt); $('#timer').classList.add('end');
+    $('#t-label').textContent = tClock ? `Fim: ${tClock.name} 💪` : 'Bora! Próxima série';
+    beep(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+    tStopT = setTimeout(stopTimer, tClock ? 15000 : 6000);
+  }
   else $('#t-label').textContent = tLabel;
 }
-function stopTimer() { clearInterval(tInt); $('#timer').classList.remove('on', 'end'); }
-function beep() {
+function stopTimer() { clearInterval(tInt); clearTimeout(tStopT); tClock = null; $('#timer').classList.remove('on', 'end'); try { tWake && tWake.release(); } catch (e) {} tWake = null; }
+function beep(n = 3) {
   if (!audio) return;
-  try { [0, .25, .5].forEach(t => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audio.destination); g.gain.setValueAtTime(.001, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.4, audio.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .18); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .2); }); } catch (e) {}
+  try { [0, .25, .5].slice(0, n).forEach(t => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audio.destination); g.gain.setValueAtTime(.001, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.4, audio.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .18); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .2); }); } catch (e) {}
 }
 
 /* ===== toast ===== */
@@ -812,14 +921,14 @@ function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.style.b
 /* ===== eventos ===== */
 $('nav.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; render(); });
 $('#t-stop').onclick = stopTimer;
-$('#t-plus').onclick = () => { tEnd += 30000; tTotal += 30; $('#timer').classList.remove('end'); clearInterval(tInt); tick(); tInt = setInterval(tick, 250); };
+$('#t-plus').onclick = () => { if (tClock && tClock.every) return; tEnd += 30000; tTotal += 30; $('#timer').classList.remove('end'); clearInterval(tInt); tick(); tInt = setInterval(tick, 250); };
 
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.f) { const s = draft.ex[+t.dataset.exi].sets[+t.dataset.si]; s[t.dataset.f] = t.value; saveDraft(); return; }
   if (t.dataset.fin) { draft.fin[t.dataset.fin] = t.value; saveDraft(); return; }
   if (t.hasAttribute('data-notes')) { draft.notes = t.value; saveDraft(); return; }
-  if (t.hasAttribute('data-date')) { if (t.value) { draft.date = t.value; saveDraft(); header(workout(draft.workout).name, workout(draft.workout).subtitle + ' · ' + weekday(draft.date) + ' ' + fmtDate(draft.date), $('#h-right').innerHTML); } return; }
+  if (t.hasAttribute('data-date')) { if (t.value) { draft.date = t.value; saveDraft(); header(workout(draft.workout).name, planFor(draft.workout, draft.week).subtitle + ' · ' + weekday(draft.date) + ' ' + fmtDate(draft.date), $('#h-right').innerHTML); } return; }
   if (t.id === 'cfg-swap') { const n = num(t.value); if (n >= 0) { CFG.swap = n; save(LS_CFG, CFG); } return; }
   if (t.id === 'cfg-step') { const n = num(t.value); if (n > 0) { CFG.step = n; save(LS_CFG, CFG); } return; }
   if (t.id === 'cfg-cycle') { if (t.value) { CFG.cycleStart = t.value; save(LS_CFG, CFG); render(); } return; }
@@ -845,7 +954,7 @@ document.addEventListener('click', e => {
     draft = newDraft(t.dataset.wk); saveDraft(); render(); return;
   }
   if (t.dataset.variant != null) {
-    const i = +t.dataset.variant, ex = workout(draft.workout).exercises[i];
+    const i = +t.dataset.variant, ex = planFor(draft.workout, draft.week).exercises[i];
     const spec = variants(ex).find(x => x.name === t.dataset.name);
     draft.ex[i] = buildEntry(applyPhase(spec, phaseOf(draft.week))); saveDraft(); render(); return;
   }
@@ -857,25 +966,47 @@ document.addEventListener('click', e => {
       // se reps vazio, assume o placeholder (última vez)
       const s = d.sets[j];
       if (s.r === '' && s.pr !== '' && s.pr != null) { s.r = String(s.pr); row.querySelector('[data-f="r"]').value = s.r; }
+      else if (s.r === '' && 'r' in s) { const sp = phasedSpec(i), rr = sp.reps && setReps(sp, j); if (rr && rr[0] === rr[1]) { s.r = String(rr[0]); row.querySelector('[data-f="r"]').value = s.r; } } // reps fixas (ex.: 3 × 10): o ✓ assume o alvo
       if (s.w === '' && s.pw !== '' && s.pw != null) { s.w = String(s.pw); row.querySelector('[data-f="w"]').value = s.w; }
       if (s.s === '' && s.ps !== '' && s.ps != null) { s.s = String(s.ps); row.querySelector('[data-f="s"]').value = s.s; }
       // em par: troca rápida pro outro exercício; depois do último da rodada, descanso cheio
-      const exs = workout(draft.workout).exercises, ex = exs[i];
-      let sec = phasedSpec(i).rest, lbl = 'Descanso';
-      if (ex.pair) {
-        const mates = exs.map((x, k) => k).filter(k => k !== i && exs[k].pair === ex.pair);
-        const next = mates.find(k => j < draft.ex[k].sets.length && !draft.ex[k].done[j]);
-        if (next != null) { sec = pairSwap(); lbl = `Troca: ${shortName(exs[next], phasedSpec(next).name)}`; }
-        else sec = Math.max(sec, ...mates.map(k => phasedSpec(k).rest));
+      const plan = planFor(draft.workout, draft.week), exs = plan.exercises, ex = exs[i];
+      const grp = ex.pair && (plan.groups || {})[ex.pair];
+      if (!(grp && grp.clock)) { // EMOM/bloco no relógio: o ✓ só marca a série e não mexe no timer
+        let sec = phasedSpec(i).rest, lbl = 'Descanso';
+        if (ex.pair) {
+          const mates = exs.map((x, k) => k).filter(k => k !== i && exs[k].pair === ex.pair);
+          const next = mates.find(k => j < draft.ex[k].sets.length && !draft.ex[k].done[j]);
+          if (next != null) { sec = pairSwap(); lbl = `Troca: ${shortName(exs[next], phasedSpec(next).name)}`; }
+          else sec = Math.max(sec, ...mates.map(k => phasedSpec(k).rest));
+        }
+        startTimer(sec, lbl);
       }
-      startTimer(sec, lbl);
     }
     saveDraft(); return;
   }
   if (t.dataset.apply != null) {
     const i = +t.dataset.apply, d = draft.ex[i], spec = phasedSpec(i), top = +t.dataset.w;
-    d.sets.forEach((s, j) => { if ('w' in s) s.w = String(spec.scheme === 'topset' && j > 0 ? roundStep(top * spec.backoff.pct) : top); });
+    d.sets.forEach((s, j) => { if ('w' in s) s.w = String(spec.scheme === 'ramp' ? rampW(top, j, d.sets.length) : spec.scheme === 'topset' && j > 0 ? roundStep(top * spec.backoff.pct) : top); });
     saveDraft(); render(); toast(`${kg(+t.dataset.w)} kg aplicado nas séries`); return;
+  }
+  if (t.dataset.clock != null) {
+    const plan = planFor(draft.workout, draft.week), fin = t.dataset.clock === '__fin';
+    const c = fin ? plan.finisher && plan.finisher.clock : ((plan.groups || {})[t.dataset.clock] || {}).clock;
+    if (c) startClock(c, fin ? plan.finisher.name : t.dataset.clock);
+    return;
+  }
+  if (t.hasAttribute('data-roll')) {
+    const f = planFor(draft.workout, draft.week).finisher;
+    if (!f || !f.dice) return;
+    draft.fin.roll = 1 + Math.floor(Math.random() * f.movements.length);
+    draft.fin.rolls = (draft.fin.rolls || 0) + 1;
+    draft.fin.score = String(draft.fin.rolls); saveDraft();
+    $('#dice-out').innerHTML = diceTxt(f);
+    const sc = $('[data-fin="score"]'); if (sc) sc.value = draft.fin.score;
+    try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+    try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+    return;
   }
   if (t.dataset.addset != null) {
     const i = +t.dataset.addset, d = draft.ex[i], prev = d.sets[d.sets.length - 1];
