@@ -5,7 +5,7 @@ App de treino em um único arquivo (`index.html`), sem dependências, feito pra 
 ## O que faz
 
 - **Treinos A e B** (corpo inteiro) com aquecimento, um exercício principal, dois pares alternados e um **finisher** (WOD com core) no fim.
-- **Ciclo de 6 semanas** com periodização embutida: a cada semana o app muda séries, faixa de reps, descanso e técnica pra manter o estímulo crescente. No fim do ciclo, você manda treinos novos e inicia outro ciclo.
+- **Ciclo** (hoje de 7 semanas) com periodização embutida: a cada semana o app muda séries, faixa de reps, descanso, técnica e o formato dos blocos. No fim do ciclo, você manda treinos novos e inicia outro ciclo.
 - **Registro de cargas**: em cada exercício aparece o que você fez da última vez (kg × reps por série) e os campos já vêm preenchidos com a carga anterior.
 - **Sugestão de carga**: usa o treino mais recente do exercício (a Adaptação conta; o deload não) e a série típica dele, não a mais pesada. Quando a faixa de reps muda, calcula a carga pelo 1RM estimado com 5 % de folga. Na mesma faixa, se bateu o topo das reps em todas as séries, sugere subir a carga (toque pra aplicar). Na semana de Adaptação, sugere −15 %.
 - **Timer de descanso**: o ✓ de cada série marca como feita e dispara o timer com o descanso do exercício naquela semana (principal, par ou isolado), com aviso sonoro e vibração.
@@ -14,20 +14,28 @@ App de treino em um único arquivo (`index.html`), sem dependências, feito pra 
 - **Exportar CSV** (uma linha por série) e **backup/restauração em JSON**.
 - Tudo fica salvo **localmente no navegador** (localStorage). O rascunho do treino em andamento também persiste se fechar a aba.
 
-## O ciclo de 6 semanas
+## Ciclo 3 (14/12/2026 a 31/01/2027)
 
-Cada treino tem um **exercício principal** (feito sozinho, com descanso cheio) e dois **pares** (dois exercícios alternados no mesmo lugar da academia). Cada par fica num card só, com as séries intercaladas: o ✓ da primeira dispara o tempo de troca (45 s, ajustável em Ajustes) pra trocar de exercício, e o ✓ da segunda dispara o descanso da rodada. O core fica dentro do finisher.
+7 semanas, um formato por semana, pra o treino não se repetir. O app começa o ciclo sozinho em 14/12.
 
-| Sem | Fase | Principal | Pares | Isolados | Descanso (princ./pares/iso) | Técnica |
-|----:|------|-----------|-------|----------|-------------:|---------|
-| 1 | Adaptação | 3 × 10 | 3 × 10–12 | 2 × 12–15 | 120/60/45s | ~85 % da carga, aprender os exercícios |
-| 2 | Volume | 4 × 8–10 | 3 × 10–12 | 3 × 12–15 | 120/75/45s | Tempo controlado (3 s na descida) |
-| 3 | Volume + | 4 × 8–10 | 4 × 8–10 | 3 × 12–15 | 120/75/45s | Última série AMRAP |
-| 4 | Força | 4 × 6–8 | 4 × 8–10 | 3 × 10–12 | 120/75/45s | Pausa de 1 s no principal |
-| 5 | Força + | 4 × 5–6 | 3 × 6–8 | 3 × 10–12 | 150/90/45s | Rest-pause na última |
-| 6 | Volta | rampa de até 5 × 5 | EMOM / blocos de 6 min | 3 × 10–12 | relógio | Semana de volta depois da pausa: −10 %, RPE 7 no máximo |
+- **Treino A:** supino com halteres (principal) → bloco no banco (serrote, desenvolvimento, elevação lateral) → agachamento ou leg press → finisher.
+- **Treino B:** stiff (principal) → bloco na puxada (puxada + rosca) → bloco na remada (remada máquina + tríceps) → finisher.
 
-O finisher (WOD) progride por semana. A semana 6 era o Pico; em dez/2026 virou a **semana de volta** depois de 3 semanas parado, com treino próprio: o A abre com um EMOM de 15 min no banco e o agachamento vem depois, em rampa; o B tem o stiff em rampa, dois blocos de 6 min contando voltas e o finisher do dado. O próximo ciclo começa pela Adaptação.
+| Sem | Formato | Principal | Blocos | Agachamento (A) |
+|----:|---------|-----------|--------|-----------------|
+| 1 | Base | 4 × 8 | pares 3 × 10–12 | 3 × 10 |
+| 2 | Fora (viagem) | treino de hotel: EMOM 20 (A) e AMRAP 15 (B), sem equipamento | | |
+| 3 | Volume | 4 × 10 | EMOM: A 12 min; B 2 × 8 min | 3 × 10 |
+| 4 | EMOM pesado | EMOM 10 min × 4 | pares 3 × 8–10 | 3 × 8 |
+| 5 | Força | 5 × 5 | densidade: A 8 min; B 2 × 6 min | 3 × 8 |
+| 6 | EMOM + | EMOM 8 min × 3 | EMOM: A 12 min; B 2 × 8 min | 3 × 6–8 |
+| 7 | Teste | top set 3–5 + 2 back-off | A pares 2 × 8–10; B 2 × 6 min | 2 × 8 |
+
+- **Finisher diferente em cada treino** (cap de 8 min). Na semana 7, o A repete o chipper da semana 3 e o B repete o dado da semana de volta; o app mostra a marca anterior.
+- **Recado da semana** no treino A: um exercício, como fazer e pra que serve.
+- **Meta do ciclo:** 3 treinos por semana (A, B e um livre). O card do topo mostra a semana e quantas fecharam; o botão "+ Treino livre" registra bike, corrida, pedal ou caminhada.
+- **Duração:** o app guarda quanto durou cada treino, do primeiro ✓ até o "Concluir" (coluna `min_treino` no CSV). Meta: ~45 min.
+- No EMOM do principal, a carga sugerida é a de ~8 reps (semana 4) ou ~7 reps (semana 6), pelo 1RM estimado.
 
 ### Treino próprio de uma semana
 
