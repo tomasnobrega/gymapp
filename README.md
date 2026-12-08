@@ -25,9 +25,13 @@ Cada treino tem um **exercício principal** (feito sozinho, com descanso cheio) 
 | 3 | Volume + | 4 × 8–10 | 4 × 8–10 | 3 × 12–15 | 120/75/45s | Última série AMRAP |
 | 4 | Força | 4 × 6–8 | 4 × 8–10 | 3 × 10–12 | 120/75/45s | Pausa de 1 s no principal |
 | 5 | Força + | 4 × 5–6 | 3 × 6–8 | 3 × 10–12 | 150/90/45s | Rest-pause na última |
-| 6 | Pico | 1 × 3–5 + 2 × 5–6 (−10 %) | 3 × 6–8 | 2 × 10–12 | 150/90/45s | Top set + back-off, **sem finisher** |
+| 6 | Volta | rampa de até 5 × 5 | EMOM / blocos de 6 min | 3 × 10–12 | relógio | Semana de volta depois da pausa: −10 %, RPE 7 no máximo |
 
-O finisher (WOD) progride por semana e some na semana 6. O próximo ciclo começa pela Adaptação, que faz o papel do deload.
+O finisher (WOD) progride por semana. A semana 6 era o Pico; em dez/2026 virou a **semana de volta** depois de 3 semanas parado, com treino próprio: o A abre com um EMOM de 15 min no banco e o agachamento vem depois, em rampa; o B tem o stiff em rampa, dois blocos de 6 min contando voltas e o finisher do dado. O próximo ciclo começa pela Adaptação.
+
+### Treino próprio de uma semana
+
+Uma fase pode trocar o treino inteiro naquela semana com `plan: { A: {...}, B: {...} }` (exercícios, ordem, finisher, aquecimento). Exercícios com o mesmo `pair` podem ganhar um `groups[pair]` com texto próprio e um **relógio**: `every: 60` vira EMOM (apita a cada minuto e mostra a estação da vez); sem `every`, é uma contagem regressiva (blocos e finisher). Com relógio, o ✓ só marca a série. Um finisher com `dice: true` ganha o botão de rolar o dado, e o app conta as rolagens.
 
 A semana é calculada pela data de início do ciclo (Ajustes → Ciclo). Dá pra trocar a semana manualmente no card do ciclo, por exemplo se pulou uma semana. As fases ficam no bloco `PHASES` do `index.html`.
 
