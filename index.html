@@ -940,7 +940,8 @@ async function brIndex() {
   return idx;
 }
 async function brSync(manual) {
-  if (!brOn() || brBusy) return;
+  if (!brOn()) return;
+  if (brBusy) { brSync.again = true; return; } // salvou de novo durante um envio: roda de novo no fim
   const todo = brPending();
   if (!todo.length && !manual) return;
   brBusy = true; brStatus();
@@ -982,6 +983,7 @@ async function brSync(manual) {
     if (manual || !e.net) toast('Baserow: ' + e.message, true);
   } finally {
     brBusy = false; brKeep(); brStatus();
+    if (brSync.again) { brSync.again = false; brSoon(500); }
   }
 }
 function brStatusHTML() {
