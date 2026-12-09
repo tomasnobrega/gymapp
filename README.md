@@ -53,6 +53,28 @@ dt <- fread("treinos_2026-09-07.csv")
 dt[!is.na(kg), .(melhor_kg = max(kg), e1rm = max(kg * (1 + reps / 30))), by = .(exercicio, data)]
 ```
 
+## Baserow (opcional)
+
+O app pode mandar cada treino salvo pra uma tabela sua no [Baserow](https://baserow.io), uma linha por treino. Assim o Claude lê os dados (pelo conector do Baserow) e acompanha a meta e as cargas sem você exportar CSV. O histórico continua no aparelho como sempre; o Baserow é uma cópia.
+
+**Colunas da tabela:** `sessao, data, treino, semana, fase, ciclo, minutos, resumo, finisher, notas, json`. `sessao` é a chave (evita duplicar); `resumo` traz as séries em texto (`Supino reto: 40×8 / 42,5×6`); `json` é a sessão completa, como no backup.
+
+1. No Baserow, crie a tabela importando o [`baserow-modelo.csv`](baserow-modelo.csv) (primeira linha é cabeçalho) e apague a linha de exemplo.
+2. Crie um **token do banco** (Configurações → Tokens do banco) com Criar, Ler e Atualizar, só pra essa tabela. Apagar fica desligado.
+3. No app, **Ajustes → Baserow**: cole o ID (ou o link) da tabela e o token, e toque em **Enviar agora**. Na primeira vez ele sobe todo o histórico.
+
+Depois disso ele envia sozinho quando você conclui um treino, quando abre o app e quando a internet volta. O token fica só no localStorage do aparelho (fora do backup JSON e do repositório). Apagar um treino no app não apaga a linha no Baserow.
+
+```r
+library(data.table); library(httr2)
+res <- request("https://api.baserow.io/api/database/rows/table/SEU_ID/") |>
+  req_url_query(user_field_names = "true", size = 200) |>
+  req_headers(Authorization = paste("Token", Sys.getenv("BASEROW_TOKEN"))) |>
+  req_perform() |> resp_body_json(simplifyVector = TRUE)
+dt <- as.data.table(res$results)
+dt[, .N, by = .(ciclo, semana, treino)]
+```
+
 ## Alterar os treinos
 
 Os treinos estão no bloco `WORKOUTS`, no início do `<script>` em `index.html`. Cada exercício aceita:
