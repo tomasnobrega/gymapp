@@ -382,7 +382,7 @@ const CYCLE_WEEKS = PHASES.length;
 /* ===== estado & storage ===== */
 const LS_DB = 'gymapp.db.v1', LS_DRAFT = 'gymapp.draft.v1', LS_CFG = 'gymapp.cfg.v1';
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (k === LS_DB) brSoon(); };
 
 let DB = load(LS_DB, { version: 1, sessions: [] });
 let CFG = Object.assign({ step: 2.5, swap: 45, cycleStart: null }, load(LS_CFG, {}));
@@ -776,7 +776,7 @@ function chartSVG(pts) {
 }
 
 function renderSettings(v) {
-  header('Ajustes', 'Dados ficam só neste aparelho (localStorage)');
+  header('Ajustes', brSub());
   const n = DB.sessions.length, cw = cycleWeekFor(todayISO());
   v.innerHTML = `
     <div class="section">Exportar</div>
@@ -784,6 +784,18 @@ function renderSettings(v) {
       <button class="btn block" id="csv">⬇️ Exportar CSV (todas as séries)</button>
       <button class="btn block" id="json">⬇️ Backup JSON</button>
       <div class="small faint">${n} treino${n === 1 ? '' : 's'} · CSV com uma linha por série: data, treino, ciclo, semana, fase, exercício, série, kg, reps, segundos, score, cargas, obs.</div>
+    </div>
+    <div class="section">Baserow</div>
+    <div class="card">
+      <div class="small muted">Cada treino salvo vira uma linha numa tabela sua no Baserow, pro Claude acompanhar a meta e as cargas sem você mandar CSV. Sem internet, envia depois.</div>
+      <div class="fields">
+        <div class="field"><label>ID ou link da tabela</label><input type="text" inputmode="url" id="br-table" data-br="table" value="${esc(BR.table)}" placeholder="ex.: 123456" autocomplete="off"></div>
+        <div class="field"><label>Token do banco</label><input type="password" id="br-token" data-br="token" value="${esc(BR.token)}" placeholder="cole o token" autocomplete="off"></div>
+      </div>
+      <details style="margin-top:8px"><summary class="small faint">Servidor próprio</summary><div class="fields" style="margin-top:6px"><div class="field full"><label>Endereço da API</label><input type="url" id="br-url" data-br="url" value="${esc(BR.url)}" autocomplete="off"></div></div></details>
+      <div class="small" id="br-status" style="margin:10px 0">${brStatusHTML()}</div>
+      <div class="row"><button class="btn block" id="br-send">⬆️ Enviar agora</button><button class="btn sm danger" id="br-off"${BR.token ? '' : ' hidden'}>Desconectar</button></div>
+      <div class="small faint" style="margin-top:8px">O token fica só neste aparelho (não vai no backup nem no GitHub). Apagar um treino aqui não apaga a linha no Baserow.</div>
     </div>
     <div class="section">Importar</div>
     <div class="card" style="display:grid;gap:8px">
@@ -867,6 +879,127 @@ function importJSON(file) {
   rd.readAsText(file);
 }
 
+/* ===== Baserow (opcional): cada treino vira uma linha numa tabela ===== */
+// O token fica só neste aparelho, numa chave própria do localStorage (fora do backup JSON e do repo).
+// Envia o que está pendente quando um treino é salvo, quando o app abre e quando a internet volta.
+// Nunca apaga nada no Baserow: apagar um treino aqui não apaga a linha lá.
+const LS_BR = 'gymapp.baserow.v1';
+const BR_FIELDS = ['sessao', 'data', 'treino', 'semana', 'fase', 'ciclo', 'minutos', 'resumo', 'finisher', 'notas', 'json'];
+const BR = Object.assign({ url: 'https://api.baserow.io', table: '', token: '', sent: {}, last: 0, err: '', missing: [] }, load(LS_BR, {}));
+let brBusy = false;
+const brOn = () => !!(BR.table && BR.token);
+const brKeep = () => save(LS_BR, BR);
+function brSoon(ms = 1500) { clearTimeout(brSoon.t); brSoon.t = setTimeout(() => brSync(false), ms); }
+function brHash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; return h.toString(36); }
+function brSets(e) {
+  if (e.type === 'time') return e.sets.map(x => x.s + 's').join(' / ');
+  return e.sets.map(x => x.w ? `${kg(x.w)}×${x.r}` : `${x.r} reps`).join(' / ');
+}
+function brRow(s) {
+  const lines = s.exercises.map(e => e.type === 'wod'
+    ? `${e.key}: ${e.score || '—'}${e.loads ? ' (' + e.loads + ')' : ''}${e.notes ? ' · ' + e.notes : ''}`
+    : `${e.key}: ${brSets(e)}${e.deload ? ' (deload)' : ''}${e.notes ? ' · ' + e.notes : ''}`);
+  const fin = s.exercises.filter(e => e.type === 'wod' && /^Finisher/.test(e.key)).map(e => e.score).filter(Boolean).join(' / ');
+  return { sessao: s.id, data: s.date, treino: s.workout, semana: s.week ?? null, fase: s.phase || '', ciclo: s.cycle || '',
+    minutos: s.min ?? null, resumo: lines.join('\n'), finisher: fin, notas: s.notes || '', json: JSON.stringify(s) };
+}
+const brRowHash = s => brHash(JSON.stringify(brRow(s)));
+const brPending = () => DB.sessions.filter(s => (BR.sent[s.id] || {}).h !== brRowHash(s));
+// "123", "https://baserow.io/database/45/table/123/678" → "123"
+const brTableId = v => { const m = String(v).match(/table\/(\d+)/); return m ? m[1] : String(v).replace(/\D/g, ''); };
+
+async function brFetch(path, opt = {}) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
+  let res;
+  try {
+    res = await fetch(BR.url.replace(/\/+$/, '') + path, { method: opt.method || 'GET', body: opt.body, signal: ctl.signal,
+      headers: { Authorization: 'Token ' + BR.token, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+  } catch (e) {
+    throw Object.assign(new Error(navigator.onLine === false ? 'Sem internet. Envia quando a conexão voltar.' : 'Não consegui falar com o Baserow (rede ou endereço do servidor).'), { net: true });
+  } finally { clearTimeout(to); }
+  let data = null; try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const code = (data && data.error) || '';
+    const msg = res.status === 401 ? 'Token inválido ou revogado.'
+      : res.status === 404 || code === 'ERROR_TABLE_DOES_NOT_EXIST' ? 'Tabela não encontrada. Confira o ID.'
+      : res.status === 403 || /PERMISSION/.test(code) ? 'O token não tem permissão nessa tabela.'
+      : code === 'ERROR_REQUEST_BODY_VALIDATION' ? 'O Baserow recusou os dados: ' + JSON.stringify(data.detail || '').slice(0, 160)
+      : `Erro ${res.status} do Baserow${code ? ' (' + code + ')' : ''}.`;
+    throw Object.assign(new Error(msg), { status: res.status, code });
+  }
+  return data;
+}
+// sessao → id da linha no Baserow
+async function brIndex() {
+  const idx = {};
+  for (let p = 1; p <= 50; p++) {
+    const d = await brFetch(`/api/database/rows/table/${BR.table}/?user_field_names=true&size=200&page=${p}&include=sessao`);
+    for (const r of d.results || []) if (r.sessao) idx[r.sessao] = r.id;
+    if (!d.next) break;
+  }
+  return idx;
+}
+async function brSync(manual) {
+  if (!brOn() || brBusy) return;
+  const todo = brPending();
+  if (!todo.length && !manual) return;
+  brBusy = true; brStatus();
+  let added = 0, updated = 0;
+  try {
+    const fields = await brFetch(`/api/database/fields/table/${BR.table}/`);
+    const names = new Set((fields || []).map(f => f.name));
+    if (!names.has('sessao')) throw new Error('A tabela precisa de uma coluna chamada sessao (veja o passo a passo no README).');
+    BR.missing = BR_FIELDS.filter(f => !names.has(f));
+    const pick = r => Object.fromEntries(Object.entries(r).filter(([k]) => k === 'id' || names.has(k)));
+    if (todo.length) {
+      const idx = await brIndex(), add = [], upd = [];
+      for (const s of todo) {
+        const row = brRow(s), h = brHash(JSON.stringify(row)), rid = idx[s.id];
+        if (!rid) add.push({ row, h });
+        else if (BR.sent[s.id]) upd.push({ row: { id: rid, ...row }, h }); // mudou depois de enviado
+        else BR.sent[s.id] = { h };                                          // já estava lá (outro aparelho/reinstalação)
+      }
+      const url = `/api/database/rows/table/${BR.table}/batch/?user_field_names=true`;
+      for (let i = 0; i < add.length; i += 100) {
+        const chunk = add.slice(i, i + 100);
+        await brFetch(url, { method: 'POST', body: JSON.stringify({ items: chunk.map(x => pick(x.row)) }) });
+        for (const x of chunk) BR.sent[x.row.sessao] = { h: x.h };
+        added += chunk.length; brKeep();
+      }
+      for (let i = 0; i < upd.length; i += 100) {
+        const chunk = upd.slice(i, i + 100);
+        await brFetch(url, { method: 'PATCH', body: JSON.stringify({ items: chunk.map(x => pick(x.row)) }) });
+        for (const x of chunk) BR.sent[x.row.sessao] = { h: x.h };
+        updated += chunk.length; brKeep();
+      }
+    }
+    BR.last = Date.now(); BR.err = '';
+    const n = added + updated;
+    if (manual) toast(n ? `${n} treino${n === 1 ? '' : 's'} enviado${n === 1 ? '' : 's'} pro Baserow ✓` : 'Baserow em dia ✓');
+    else if (n) toast('Enviado pro Baserow ✓');
+  } catch (e) {
+    BR.err = e.message;
+    if (manual || !e.net) toast('Baserow: ' + e.message, true);
+  } finally {
+    brBusy = false; brKeep(); brStatus();
+  }
+}
+function brStatusHTML() {
+  if (!brOn()) return 'Desligado. Preencha o ID da tabela e o token pra ligar.';
+  if (brBusy) return 'Enviando…';
+  const n = DB.sessions.length, pend = brPending().length;
+  const when = BR.last ? new Date(BR.last).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  let h = BR.err ? `⚠️ ${esc(BR.err)}` : (BR.last ? '✓ Conectado' : 'Ainda não enviou. Toque em Enviar agora.');
+  h += `<br>${n - pend} de ${n} treino${n === 1 ? '' : 's'} no Baserow${pend ? ` · ${pend} pendente${pend === 1 ? '' : 's'}` : ''}${when ? ` · último envio ${when}` : ''}`;
+  if (BR.missing && BR.missing.length && !BR.err) h += `<br>Faltam colunas na tabela: ${esc(BR.missing.join(', '))} (esses dados não vão).`;
+  return h;
+}
+const brSub = () => brOn() ? 'Dados neste aparelho, com cópia no Baserow' : 'Dados ficam só neste aparelho (localStorage)';
+function brStatus() {
+  const el = $('#br-status'); if (!el) return;
+  el.innerHTML = brStatusHTML(); $('#br-off').hidden = !BR.token; $('#h-sub').textContent = brSub();
+}
+
 /* ===== timer ===== */
 let tEnd = 0, tTotal = 0, tInt = null, audio = null; let tLabel = 'Descanso';
 let tClock = null, tWake = null, tStopT = null; // tClock: relógio de EMOM/bloco rodando ({ every, stations, idx })
@@ -932,10 +1065,16 @@ document.addEventListener('input', e => {
   if (t.id === 'cfg-swap') { const n = num(t.value); if (n >= 0) { CFG.swap = n; save(LS_CFG, CFG); } return; }
   if (t.id === 'cfg-step') { const n = num(t.value); if (n > 0) { CFG.step = n; save(LS_CFG, CFG); } return; }
   if (t.id === 'cfg-cycle') { if (t.value) { CFG.cycleStart = t.value; save(LS_CFG, CFG); render(); } return; }
+  if (t.dataset.br) {
+    const k = t.dataset.br, v = k === 'table' ? brTableId(t.value) : t.value.trim();
+    if (k !== 'token' && v !== BR[k]) BR.sent = {}; // outra tabela/servidor: confere tudo de novo
+    BR[k] = v || (k === 'url' ? 'https://api.baserow.io' : ''); BR.err = ''; brKeep(); brStatus(); return;
+  }
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'pkey') { progressKey = t.value; render(); }
+  if (t.id === 'br-table') t.value = BR.table; // mostra só o número se colou o link
   if (t.hasAttribute('data-week')) {
     const wk = +t.value;
     const hasData = draft.ex.some(x => x.sets.some(s => s.r || s.s)) || draft.fin.score;
@@ -1019,6 +1158,8 @@ document.addEventListener('click', e => {
   if (t.id === 'csv') { exportCSV(); return; }
   if (t.id === 'cycle-new') { if (confirm(`Iniciar um novo ciclo de ${CYCLE_WEEKS} semanas a partir de hoje?`)) { CFG.cycleStart = todayISO(); save(LS_CFG, CFG); if (draft) { draft = newDraft(draft.workout, 1); saveDraft(); } toast('Novo ciclo iniciado'); render(); } return; }
   if (t.id === 'json') { exportJSON(); return; }
+  if (t.id === 'br-send') { if (!brOn()) { toast('Preencha o ID da tabela e o token', true); return; } brSync(true); return; }
+  if (t.id === 'br-off') { if (confirm('Desconectar do Baserow? O token sai deste aparelho; a tabela continua lá.')) { BR.token = ''; BR.sent = {}; BR.err = ''; BR.last = 0; brKeep(); render(); } return; }
   if (t.id === 'wipe') { if (confirm('Apagar TODOS os treinos salvos? Isso não tem volta.') && confirm('Tem certeza? Faça um backup JSON antes.')) { DB = { version: 1, sessions: [] }; save(LS_DB, DB); draft = null; localStorage.removeItem(LS_DRAFT); toast('Dados apagados'); render(); } return; }
 });
 
@@ -1037,6 +1178,9 @@ document.addEventListener('pointerout', e => { if (e.target.closest('[data-pt]')
 document.addEventListener('pointerdown', e => { if (!e.target.closest('[data-pt]')) { const tip = $('#tip'); if (tip) tip.style.display = 'none'; } });
 
 render();
+brSoon(2500);
+window.addEventListener('online', () => brSoon(1000));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') brSoon(1500); });
 
 /* offline / instalável (só funciona via http(s), ex.: GitHub Pages) */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
