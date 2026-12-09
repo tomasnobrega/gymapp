@@ -267,22 +267,22 @@
    ===================================================================== */
 const WORKOUTS = [
   {
-    id: 'A', name: 'Treino A', subtitle: 'Supino + banco com halteres + agachamento',
+    id: 'A', name: 'Treino A', subtitle: 'Supino + bloco no banco + perna',
     warmup: '4 min de bike ou remo leve + mobilidade de ombro e quadril + 1 série leve de supino',
     exercises: [
       { name: 'Supino reto', each: 'com halteres', short: 'Supino', role: 'main', pair: 'Principal' },
       { name: 'Remada serrote', short: 'Serrote', each: 'cada braço', role: 'comp', pair: 'Bloco banco' },
       { name: 'Desenvolvimento com halteres', alt: ['Desenvolvimento com halteres', 'Desenvolvimento com barra'], short: 'Desenv.', role: 'comp', pair: 'Bloco banco' },
       { name: 'Elevação lateral', short: 'Elevação', role: 'iso', pair: 'Bloco banco' },
-      { name: 'Agachamento', alt: ['Agachamento', 'Leg press'], role: 'leg' },
+      { name: 'Leg press', alt: ['Leg press', 'Agachamento'], planned: true, role: 'leg' },
     ],
     finisher: null, // cada semana tem o seu (PHASES[].plan)
   },
   {
-    id: 'B', name: 'Treino B', subtitle: 'Stiff + máquinas e braço',
+    id: 'B', name: 'Treino B', subtitle: 'Quadril + puxada e remada',
     warmup: '4 min de bike + 10 good mornings com bastão',
     exercises: [
-      { name: 'Stiff / terra romeno', short: 'Stiff', role: 'main', pair: 'Principal' },
+      { name: 'Hip thrust', alt: ['Hip thrust', 'Mesa flexora'], planned: true, short: 'Hip thrust', role: 'main', pair: 'Principal' },
       { name: 'Puxada alta (pulldown)', short: 'Puxada', role: 'comp', pair: 'Bloco puxada' },
       { name: 'Rosca com halteres', short: 'Rosca', role: 'iso', pair: 'Bloco puxada' },
       { name: 'Remada máquina', short: 'Remada', role: 'comp', pair: 'Bloco remada' },
@@ -294,7 +294,8 @@ const WORKOUTS = [
 
 /* =====================================================================
    CICLO 3 (14/12/2026 a 31/01/2027): 7 semanas, um formato por semana
-   main = principal, comp = blocos, iso = isolados, leg = agachamento do A
+   main = principal, comp = blocos, iso = isolados, leg = perna do A
+   EX = variações: trocam a cada 2 semanas (sem 1 | 3–4 | 5–6); a sem 7 volta à base pra medir
    rest = descanso em segundos por papel { main, comp, iso, leg }
    summary = linha do card do ciclo; note = nota no fim do treino
    recado = recado da semana, mostrado no treino A
@@ -335,14 +336,49 @@ const FIN = {
 const R3 = { main: 120, comp: 60, iso: 45, leg: 90 };
 const EMOM_NOTE = 'Nos blocos com relógio (botão ▶ no card), o ✓ só marca a série; o relógio é o descanso.';
 const emomMain = (min, reps, hint, what) => ({ tag: `EMOM ${min} min · ${reps} reps no começo de cada minuto, tentando acelerar. Se a última rep ficar lenta demais, tira 2,5 kg.`, hintReps: [hint, hint], clock: { min, every: 60, stations: [`${reps} ${what}`] } });
-const emomBanco = { tag: 'EMOM 12 min no banco · 3 voltas: serrote direito, serrote esquerdo, desenvolvimento e elevação lateral, um por minuto', sets: 3, clock: { min: 12, every: 60, stations: ['Serrote (direito)', 'Serrote (esquerdo)', 'Desenvolvimento', 'Elevação lateral'] } };
+const emomBanco = st => ({ tag: `EMOM ${st.length * 3} min no banco · 3 voltas, um por minuto: ${st.join(', ').toLowerCase()}`, sets: 3, clock: { min: st.length * 3, every: 60, stations: st } });
 const emomB = (lugar, a, b) => ({ tag: `EMOM 8 min na ${lugar} · minuto ímpar ${a.toLowerCase()}, minuto par ${b.toLowerCase()} · 4 voltas`, sets: 4, clock: { min: 8, every: 60, stations: [a, b] } });
+
+// Variações do ciclo 3 (planned: true = começa na 1ª variação, as outras são troca). O nome é a chave do histórico: variação nova começa sem sugestão de carga
+// (na 1ª série, escolhe uma carga com 3 reps sobrando); na 2ª semana do bloco o app já sugere.
+const STIFF = { name: 'Stiff / terra romeno', each: 'com halteres', short: 'Stiff', role: 'main', pair: 'Principal', alt: ['Stiff / terra romeno', 'Mesa flexora'], planned: true };
+const EX = {
+  A3: [ // sem 3–4
+    { name: 'Supino inclinado com halteres', short: 'Inclinado', role: 'main', pair: 'Principal' },
+    { name: 'Remada apoiada no banco inclinado', short: 'Remada apoiada', each: 'peito no banco, halteres', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Desenvolvimento unilateral em pé', short: 'Desenv. 1 braço', each: 'cada braço', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Crucifixo invertido', short: 'Crucifixo inv.', each: 'no banco inclinado, peito apoiado', role: 'iso', pair: 'Bloco banco' },
+    { name: 'Búlgaro com halteres', short: 'Búlgaro', each: 'cada perna', role: 'leg' },
+  ],
+  A5: [ // sem 5–6 (gorilla só com a lombar 100%; senão, a remada apoiada)
+    { name: 'Supino com barra, pausa embaixo', short: 'Supino pausa', each: '1 s parado no peito · kg com a barra', role: 'main', pair: 'Principal' },
+    { name: 'Remada gorilla', alt: ['Remada gorilla', 'Remada apoiada no banco inclinado'], planned: true, short: 'Gorilla', each: 'alternando os braços', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Desenvolvimento Arnold', short: 'Arnold', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Elevação lateral 1¼', short: 'Elevação 1¼', each: 'sobe, desce ¼, sobe de novo e desce = 1', role: 'iso', pair: 'Bloco banco' },
+    { name: 'Agachamento goblet 1¼', short: 'Goblet 1¼', each: 'desce, sobe ¼, desce de novo e sobe = 1', role: 'leg' },
+  ],
+  B3: [ // sem 3–4
+    STIFF,
+    { name: 'Barra fixa', short: 'Barra fixa', each: 'com elástico ou só a descida em 3 s', role: 'comp', pair: 'Bloco puxada', cat: 'fixed', sets: 3, reps: [5, 8] },
+    { name: 'Rosca martelo', short: 'Martelo', role: 'iso', pair: 'Bloco puxada' },
+    { name: 'Remada baixa no cabo', short: 'Remada cabo', role: 'comp', pair: 'Bloco remada' },
+    { name: 'Tríceps na polia', short: 'Tríceps polia', role: 'iso', pair: 'Bloco remada' },
+  ],
+  B5: [ // sem 5–6 (terra só com a lombar 100%; senão, o stiff)
+    { name: 'Levantamento terra', alt: ['Levantamento terra', 'Stiff / terra romeno', 'Mesa flexora'], planned: true, short: 'Terra', role: 'main', pair: 'Principal' },
+    { name: 'Puxada neutra unilateral', short: 'Puxada 1 braço', each: 'cada braço, pegada neutra', role: 'comp', pair: 'Bloco puxada' },
+    { name: 'Rosca no banco inclinado', short: 'Rosca inclinada', role: 'iso', pair: 'Bloco puxada' },
+    { name: 'Remada máquina unilateral', short: 'Remada 1 braço', each: 'cada braço', role: 'comp', pair: 'Bloco remada' },
+    { name: 'Mergulho no banco', short: 'Mergulho', each: 'peso do corpo; ficou fácil, halter no colo', role: 'iso', pair: 'Bloco remada' },
+  ],
+};
+EX.B7 = [STIFF, ...WORKOUTS[1].exercises.slice(1)]; // sem 7: base do B, com o stiff no teste
 
 const PHASES = [
   { week: 1, name: 'Base', main: { sets: 4, reps: [8, 8] }, comp: { sets: 3, reps: [10, 12] }, iso: { sets: 3, reps: [12, 15] }, leg: { sets: 3, reps: [10, 10] }, timeBonus: 0, rest: R3, rpe: 'RPE 7 · 2–3 reps sobrando',
-    technique: { title: 'Base', desc: 'Volta ao ritmo normal: carga que deixa 2–3 reps sobrando. Blocos no esquema de sempre: faz um, troca pro outro e descansa depois da rodada.' },
-    recado: { title: 'Supino com halteres, o novo principal do A', text: 'Com halter, cada braço trabalha sozinho: o lado mais fraco não se esconde e a descida vai mais fundo que na barra. Como fazer: escápulas juntas e para baixo, pés firmes no chão, halteres a uns 45° do corpo; desce até o cotovelo passar um pouco da linha do banco e sobe juntando os halteres sem bater. Objetivo: é o exercício que mais vai subir de carga até 31/01. E a meta começa agora: A, B e o livre.' },
-    plan: { A: { finisher: FIN.bikeSwing }, B: { finisher: FIN.trio } } },
+    technique: { title: 'Base', desc: 'Volta ao ritmo normal: carga que deixa 2–3 reps sobrando. Blocos no esquema de sempre: faz um, troca pro outro e descansa depois da rodada. A lombar manda nesta semana: leg press no A e hip thrust no B (mesa flexora se o hip thrust incomodar).' },
+    recado: { title: 'Supino com halteres, o novo principal do A', text: 'Com halter, cada braço trabalha sozinho: o lado mais fraco não se esconde e a descida vai mais fundo que na barra. Como fazer: escápulas juntas e para baixo, pés firmes no chão, halteres a uns 45° do corpo; desce até o cotovelo passar um pouco da linha do banco e sobe juntando os halteres sem bater. Objetivo: é a base do ciclo; ele volta na semana 7 pra medir. A cada 2 semanas as variações mudam (inclinado, pausa, gorilla, búlgaro, barra fixa, terra). E a meta começa agora: A, B e o livre.' },
+    plan: { A: { finisher: { ...FIN.bikeSwing, tip: 'Se a bike não fechar no minuto, segue pro próximo assim mesmo. Lombar ainda sensível? Troca o swing por 10 flexões.' } }, B: { finisher: FIN.trio } } },
   { week: 2, name: 'Fora', timeBonus: 0, rest: { main: 0, comp: 0, iso: 0 }, rpe: 'leve: é pra não perder o hábito', summary: 'Viagem: 2 treinos de hotel de ~20 min, sem equipamento, + 1 caminhada ou corrida leve',
     technique: { title: 'Semana fora', desc: 'Sem academia. Hotel 1 fica na aba A e Hotel 2 na aba B; basta um espaço de 2 m no chão. Uma caminhada ou corrida leve conta como o treino livre.' },
     note: 'O EMOM e o AMRAP seguem o relógio (botão ▶). No peso do corpo, deixe o kg em branco.',
@@ -358,45 +394,45 @@ const PHASES = [
       B: { subtitle: 'Hotel 2 · AMRAP 15 min sem equipamento', warmup: '3 min de polichinelo ou corrida parada + mobilidade de quadril e ombro', exercises: [], finisher: FIN.hotel2 },
     } },
   { week: 3, name: 'Volume', main: { sets: 4, reps: [10, 10] }, comp: { sets: 3, reps: [10, 10] }, iso: { sets: 3, reps: [12, 12] }, leg: { sets: 3, reps: [10, 10] }, timeBonus: 0, rest: R3, rpe: 'RPE 7–8 · 2 reps sobrando',
-    summary: 'Principal 4 × 10 · blocos em EMOM · agachamento 3 × 10 · RPE 7–8', note: EMOM_NOTE,
-    technique: { title: 'Volume com EMOM', desc: 'Principal 4 × 10. Os blocos viram EMOM: no A, 12 min no banco; no B, 8 min na puxada e 8 na remada. O relógio manda e o resto do minuto é descanso.' },
-    recado: { title: 'Stiff: o quadril vai pra trás, não pra baixo', text: 'O stiff do B é uma dobradiça. Como fazer: joelhos levemente dobrados e parados, peso raspando nas coxas, costas retas; empurra o quadril pra trás até sentir a parte de trás da coxa esticar (normalmente um pouco abaixo do joelho) e sobe levando o quadril pra frente. Objetivo: posterior de coxa e glúteo fortes, que protegem a lombar quando você levanta qualquer coisa do chão. Nesta semana é 4 × 10, com 2 reps sobrando.' },
+    summary: 'Variações novas · principal 4 × 10 · blocos em EMOM · perna 3 × 10 · RPE 7–8', note: EMOM_NOTE + ' Exercício novo: na 1ª série, escolhe uma carga com 3 reps sobrando.',
+    technique: { title: 'Volume com EMOM', desc: 'Variações novas até a semana 4: supino inclinado, remada apoiada, desenvolvimento unilateral, crucifixo invertido e búlgaro no A; stiff, barra fixa, rosca martelo, remada no cabo e tríceps na polia no B. Principal 4 × 10. Os blocos viram EMOM: no A, 12 min no banco; no B, 8 min na puxada e 8 na remada.' },
+    recado: { title: 'Stiff: o quadril vai pra trás, não pra baixo', text: 'Semana de variações novas, e o stiff volta no B depois da fisgada. Ele é uma dobradiça. Como fazer: joelhos levemente dobrados e parados, peso raspando nas coxas, costas retas; empurra o quadril pra trás até sentir a parte de trás da coxa esticar (normalmente um pouco abaixo do joelho) e sobe levando o quadril pra frente. Objetivo: posterior de coxa e glúteo fortes, que protegem a lombar quando você levanta qualquer coisa do chão. Nesta semana é 4 × 10, com 2 reps sobrando; se a lombar reclamar, o app tem a mesa flexora como troca.' },
     plan: {
-      A: { groups: { 'Bloco banco': emomBanco }, finisher: FIN.chipper },
-      B: { groups: { 'Bloco puxada': emomB('puxada', 'Puxada', 'Rosca'), 'Bloco remada': emomB('remada', 'Remada', 'Tríceps') }, finisher: FIN.escada },
+      A: { exercises: EX.A3, groups: { 'Bloco banco': emomBanco(['Remada apoiada', 'Desenvolvimento (direito)', 'Desenvolvimento (esquerdo)', 'Crucifixo invertido']) }, finisher: FIN.chipper },
+      B: { exercises: EX.B3, groups: { 'Bloco puxada': emomB('barra', 'Barra fixa', 'Rosca martelo'), 'Bloco remada': emomB('remada', 'Remada no cabo', 'Tríceps na polia') }, finisher: FIN.escada },
     } },
   { week: 4, name: 'EMOM pesado', main: { sets: 10, reps: [4, 4] }, comp: { sets: 3, reps: [8, 10] }, iso: { sets: 3, reps: [10, 12] }, leg: { sets: 3, reps: [8, 8] }, timeBonus: 0, rest: R3, rpe: 'RPE 8 · cada rep tentando acelerar',
-    summary: 'Principal EMOM 10 min × 4 · pares 3 × 8–10 · agachamento 3 × 8 · RPE 8',
+    summary: 'Principal EMOM 10 min × 4 · pares 3 × 8–10 · perna 3 × 8 · RPE 8',
     technique: { title: 'EMOM no principal', desc: '4 reps no começo de cada minuto, por 10 min, com a carga de ~8 reps. Cada rep tentando acelerar. Depois, os blocos no esquema de sempre.' },
     recado: { title: 'Cada repetição com intenção de velocidade', text: 'O principal vira EMOM: 4 reps no começo de cada minuto, por 10 minutos. A carga é mais pesada, mas a ideia é subir sempre tentando acelerar, mesmo que o peso suba devagar. Treinar com essa intenção dá mais força do que subir devagar de propósito, e sem precisar ir até a falha. Se a 4ª rep ficar lenta demais nos últimos minutos, tira 2,5 kg e termina o EMOM.' },
     plan: {
-      A: { groups: { Principal: emomMain(10, 4, 8, 'supinos') }, finisher: FIN.tabata },
-      B: { groups: { Principal: emomMain(10, 4, 8, 'stiffs') }, finisher: FIN.dado2 },
+      A: { exercises: EX.A3, groups: { Principal: emomMain(10, 4, 8, 'supinos inclinados') }, finisher: FIN.tabata },
+      B: { exercises: EX.B3, groups: { Principal: emomMain(10, 4, 8, 'stiffs') }, finisher: FIN.dado2 },
     } },
   { week: 5, name: 'Força', main: { sets: 5, reps: [5, 5] }, comp: { sets: 3, reps: [8, 10] }, iso: { sets: 3, reps: [10, 12] }, leg: { sets: 3, reps: [8, 8] }, timeBonus: 0, rest: R3, rpe: 'RPE 8 · 2 reps sobrando',
-    summary: 'Principal 5 × 5 · blocos de densidade · agachamento 3 × 8 · RPE 8', note: 'Nos blocos de densidade, o ✓ só marca a série. Anote as voltas nas observações.',
-    technique: { title: 'Força e densidade', desc: 'Principal 5 × 5 com 2 min de descanso. Os blocos viram densidade: alterna os exercícios até o relógio acabar, descansa quando quiser e conta as voltas.' },
-    recado: { title: 'Agachamento, o secundário que segura a perna', text: 'No A, ele vem depois do banco. Como fazer: pés na largura dos ombros, pontas um pouco pra fora; enche o peito de ar e trava o abdômen antes de descer; joelhos seguem a direção dos pés; desce até a coxa ficar paralela ao chão e sobe empurrando o chão. Objetivo: perna forte sem roubar energia do supino. Aqui a meta é técnica limpa e carga subindo devagar, não recorde.' },
+    summary: 'Variações novas · principal 5 × 5 · blocos de densidade · perna 3 × 8 · RPE 8', note: 'Nos blocos de densidade, o ✓ só marca a série. Anote as voltas nas observações. Exercício novo: na 1ª série, escolhe uma carga com 3 reps sobrando.',
+    technique: { title: 'Força e densidade', desc: 'Variações novas até a semana 6: supino com pausa, gorilla, Arnold, elevação 1¼ e goblet 1¼ no A; terra, puxada unilateral, rosca inclinada, remada unilateral e mergulho no B. Terra e gorilla só com a lombar 100% (o app tem o stiff e a remada apoiada como troca). Principal 5 × 5 com 2 min de descanso; blocos de densidade.' },
+    recado: { title: 'Terra: empurra o chão', text: 'O terra entra no B desta semana, e só se a lombar estiver 100%; se não estiver, escolhe o stiff no app, sem culpa. Como fazer: barra sobre o meio do pé, canela quase encostando; quadril mais alto que no agachamento, peito aberto e costas retas; antes de subir, puxa a folga da barra até ela "clicar" e trava o abdômen; aí empurra o chão com as pernas e termina em pé apertando o glúteo, sem jogar o tronco pra trás. Desce pelo mesmo caminho. Objetivo: o movimento que mais carrega peso no corpo todo. No A, o supino com pausa: 1 s parado no peito, sem quicar, e sobe forte. A carga é uns 10 % menor que sem pausa.' },
     plan: {
-      A: { groups: { 'Bloco banco': { tag: 'Densidade 8 min no banco: serrote, desenvolvimento e elevação, nessa ordem. Descansa quando quiser e conta as voltas.', clock: { min: 8 } } }, finisher: FIN.remo },
-      B: { groups: { 'Bloco puxada': { tag: 'Densidade 6 min na puxada: alterna puxada e rosca e conta as voltas.', clock: { min: 6 } }, 'Bloco remada': { tag: 'Densidade 6 min na remada: alterna remada e tríceps e conta as voltas.', clock: { min: 6 } } }, finisher: FIN.goblet },
+      A: { exercises: EX.A5, groups: { 'Bloco banco': { tag: 'Densidade 8 min no banco: gorilla, Arnold e elevação 1¼, nessa ordem. Descansa quando quiser e conta as voltas.', clock: { min: 8 } } }, finisher: FIN.remo },
+      B: { exercises: EX.B5, groups: { 'Bloco puxada': { tag: 'Densidade 6 min na puxada: alterna puxada unilateral (os dois braços) e rosca inclinada e conta as voltas.', clock: { min: 6 } }, 'Bloco remada': { tag: 'Densidade 6 min na remada: alterna remada unilateral (os dois braços) e mergulho e conta as voltas.', clock: { min: 6 } } }, finisher: FIN.goblet },
     } },
   { week: 6, name: 'EMOM +', main: { sets: 8, reps: [3, 3] }, comp: { sets: 3, reps: [8, 8] }, iso: { sets: 3, reps: [12, 12] }, leg: { sets: 3, reps: [6, 8] }, timeBonus: 0, rest: R3, rpe: 'RPE 8–9',
-    summary: 'Principal EMOM 8 min × 3 · blocos em EMOM · agachamento 3 × 6–8 · RPE 8–9', note: EMOM_NOTE,
+    summary: 'Principal EMOM 8 min × 3 · blocos em EMOM · perna 3 × 6–8 · RPE 8–9', note: EMOM_NOTE,
     technique: { title: 'EMOM mais pesado', desc: 'Principal: 3 reps a cada minuto, por 8 min, com a carga de ~7 reps. Blocos em EMOM de novo, com 8 reps nos compostos.' },
-    recado: { title: 'Remada: puxa com o cotovelo', text: 'Serrote no A e remada máquina no B. Como fazer: costas retas; puxa levando o cotovelo pra trás, rente ao corpo, em direção ao quadril; segura 1 s com a escápula apertada e desce controlando. Se o ombro sobe perto da orelha, a carga está alta. Objetivo: costas fortes, que equilibram todo o empurrar do supino e deixam o ombro mais estável.' },
+    recado: { title: 'Remada gorilla: puxa com o cotovelo', text: 'Dois halteres (ou KBs) no chão, pés um pouco mais abertos que os ombros, quadril pra trás e costas retas, como na metade de um stiff. Como fazer: uma mão empurra um peso contra o chão enquanto a outra rema o outro, levando o cotovelo pra trás, rente ao corpo, em direção ao quadril; segura 1 s com a escápula apertada, desce e troca de lado. Se o ombro sobe perto da orelha ou as costas arredondam, a carga está alta. Objetivo: costas fortes, que equilibram todo o empurrar do supino, e uma lombar que aprende a ficar firme parada. Lombar reclamou? Remada apoiada no banco.' },
     plan: {
-      A: { groups: { Principal: emomMain(8, 3, 7, 'supinos'), 'Bloco banco': emomBanco }, finisher: FIN.trioChao },
-      B: { groups: { Principal: emomMain(8, 3, 7, 'stiffs'), 'Bloco puxada': emomB('puxada', 'Puxada', 'Rosca'), 'Bloco remada': emomB('remada', 'Remada', 'Tríceps') }, finisher: FIN.remoSwing },
+      A: { exercises: EX.A5, groups: { Principal: emomMain(8, 3, 7, 'supinos com pausa'), 'Bloco banco': emomBanco(['Gorilla', 'Arnold', 'Elevação lateral 1¼']) }, finisher: FIN.trioChao },
+      B: { exercises: EX.B5, groups: { Principal: emomMain(8, 3, 7, 'terras (ou stiffs)'), 'Bloco puxada': emomB('puxada', 'Puxada 1 braço', 'Rosca inclinada'), 'Bloco remada': emomB('remada', 'Remada 1 braço', 'Mergulho') }, finisher: FIN.remoSwing },
     } },
   { week: 7, name: 'Teste', main: { sets: 3, reps: [3, 5] }, comp: { sets: 2, reps: [8, 10] }, iso: { sets: 2, reps: [10, 12] }, leg: { sets: 2, reps: [8, 8] }, timeBonus: 0, rest: { main: 150, comp: 60, iso: 45, leg: 90 }, rpe: 'RPE 9 · 1 rep sobrando no top set',
     scheme: 'topset', backoff: { pct: 0.9, reps: [5, 6] },
-    summary: 'Top set de 3–5 + 2 back-off · blocos leves · agachamento 2 × 8',
+    summary: 'De volta à base pra medir · top set de 3–5 + 2 back-off · blocos leves · perna 2 × 8',
     technique: { title: 'Semana de teste (opcional)', desc: 'No principal, sobe até um top set de 3–5 reps com 1 sobrando; depois, 2 back-off com −10 %. Não está a fim de testar? Faz 4 × 8 como na semana 1: o que vale é o treino feito. Os finishers repetem marcas antigas, e o app mostra a anterior.' },
-    recado: { title: 'Semana de medir', text: 'No principal, sobe até uma série pesada de 3 a 5 reps com 1 rep sobrando: é o recorde do ciclo. Depois vêm 2 séries com 10 % a menos. No A você repete o chipper da semana 3, e no B rebate os blocos e o dado da semana de volta; o app mostra a marca anterior. O teste é opcional: se não estiver a fim, faz 4 × 8 como na semana 1. E confere a meta: quantos dos 21 treinos você fez?' },
+    recado: { title: 'Semana de medir', text: 'Os exercícios voltam aos da semana 1 (supino com halteres no A, stiff no B), pra comparar com o começo do ciclo. No principal, sobe até uma série pesada de 3 a 5 reps com 1 rep sobrando: é o recorde do ciclo. Depois vêm 2 séries com 10 % a menos. No A você repete o chipper da semana 3, e no B rebate os blocos e o dado da semana de volta; o app mostra a marca anterior. O teste é opcional: se não estiver a fim, faz 4 × 8 como na semana 1. E confere a meta: quantos dos 21 treinos você fez?' },
     plan: {
       A: { finisher: { ...FIN.chipper, format: 'Rebate a semana 3 · pra tempo · cap 8 min' } },
-      B: { groups: { 'Bloco puxada': { tag: 'Rebate o placar da volta: 6 min alternando puxada e rosca, conta as voltas.', sets: 3, clock: { min: 6 } }, 'Bloco remada': { tag: 'Rebate o placar da volta: 6 min alternando remada e tríceps, conta as voltas.', sets: 3, clock: { min: 6 } } }, finisher: FIN.dadoVolta },
+      B: { exercises: EX.B7, groups: { 'Bloco puxada': { tag: 'Rebate o placar da volta: 6 min alternando puxada e rosca, conta as voltas.', sets: 3, clock: { min: 6 } }, 'Bloco remada': { tag: 'Rebate o placar da volta: 6 min alternando remada e tríceps, conta as voltas.', sets: 3, clock: { min: 6 } } }, finisher: FIN.dadoVolta },
     } },
 ];
 const CYCLE_WEEKS = PHASES.length;
@@ -559,9 +595,9 @@ function newDraft(id, week) {
   const d = { workout: id, date, week, started: Date.now(), ex: [], fin: { score: '', loads: '', notes: '' }, notes: '' };
   w.exercises.forEach((ex, i) => {
     const vs = variants(ex);
-    // pega a variante usada mais recentemente
+    // pega a variante usada mais recentemente; com planned, começa na 1ª (a do plano) e as outras são troca
     let vi = 0, best = 0;
-    vs.forEach((v, j) => { const l = lastFor(v.name); if (l && l.ts > best) { best = l.ts; vi = j; } });
+    if (!ex.planned) vs.forEach((v, j) => { const l = lastFor(v.name); if (l && l.ts > best) { best = l.ts; vi = j; } });
     d.ex.push(buildEntry(specFor(w, ex, vs[vi].name, ph)));
   });
   return d;

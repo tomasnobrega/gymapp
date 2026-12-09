@@ -18,10 +18,21 @@ App de treino em um único arquivo (`index.html`), sem dependências, feito pra 
 
 7 semanas, um formato por semana, pra o treino não se repetir. O app começa o ciclo sozinho em 14/12.
 
-- **Treino A:** supino com halteres (principal) → bloco no banco (serrote, desenvolvimento, elevação lateral) → agachamento ou leg press → finisher.
-- **Treino B:** stiff (principal) → bloco na puxada (puxada + rosca) → bloco na remada (remada máquina + tríceps) → finisher.
+- **Treino A:** principal de empurrar → bloco no banco (remada, ombro, isolado) → perna → finisher.
+- **Treino B:** principal de quadril → bloco na puxada (puxada + bíceps) → bloco na remada (remada + tríceps) → finisher.
 
-| Sem | Formato | Principal | Blocos | Agachamento (A) |
+As variações trocam a cada 2 semanas (bloco `EX` no `index.html`), e a semana 7 volta à base pra medir. Variação nova começa sem sugestão de carga; na 2ª semana do bloco o app já sugere. Com `planned: true`, o treino começa na variação do plano e as outras ficam como troca (ex.: stiff no lugar do terra se a lombar reclamar).
+
+| Treino | Sem 1 e 7 | Sem 3–4 | Sem 5–6 |
+|---|---|---|---|
+| A principal | supino com halteres | supino inclinado com halteres | supino com barra, pausa embaixo |
+| A bloco | serrote, desenvolvimento, elevação lateral | remada apoiada, desenvolvimento unilateral, crucifixo invertido | gorilla, Arnold, elevação lateral 1¼ |
+| A perna | leg press | búlgaro | goblet 1¼ |
+| B principal | hip thrust (sem 7: stiff) | stiff | terra |
+| B puxada | puxada aberta + rosca | barra fixa + rosca martelo | puxada unilateral + rosca inclinada |
+| B remada | remada máquina + tríceps francês | remada no cabo + tríceps na polia | remada unilateral + mergulho |
+
+| Sem | Formato | Principal | Blocos | Perna (A) |
 |----:|---------|-----------|--------|-----------------|
 | 1 | Base | 4 × 8 | pares 3 × 10–12 | 3 × 10 |
 | 2 | Fora (viagem) | treino de hotel: EMOM 20 (A) e AMRAP 15 (B), sem equipamento | | |
