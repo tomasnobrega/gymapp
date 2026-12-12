@@ -148,6 +148,14 @@
   .sess summary::-webkit-details-marker{display:none}
   .sess .tag{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--accent-soft);color:#cfe1fb;flex:none}
   .sess .tag.B{background:var(--warn-soft);color:#f3cf7a}
+  .sess .tag.L{background:var(--good-soft);color:#9be3bb;font-size:18px}
+  .goal .k,.recado .k{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .gchips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .gchip{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);font-size:13px;font-weight:650}
+  .gchip.on{border-color:rgba(46,160,103,.5);background:var(--good-soft);color:#9be3bb}
+  .recado{border-color:rgba(73,140,230,.35)}
+  .recado .rt{font-weight:700;font-size:16px;margin:4px 0 6px}
+  .recado .small{color:var(--text);line-height:1.5}
   .sess .meta{font-size:12px;color:var(--muted)}
   .sess .body{border-top:1px solid var(--border);padding:10px 14px 14px;display:grid;gap:10px}
   .sess .line{display:flex;justify-content:space-between;gap:10px;font-size:14px}
@@ -250,6 +258,7 @@
        score: 'time' | 'rounds' | 'rolls' (dado) | outro = campo livre
        dice: true -> botão de rolar dado; cada item de movements é uma face
        clock: { min } -> botão que inicia um relógio de min minutos
+       main: true -> o finisher é o treino do dia (semana fora)
    Uma semana pode trocar o treino inteiro: PHASES[].plan = { A: {...}, B: {...} }
    com os campos que mudam (subtitle, warmup, exercises, finisher, groups).
    - groups: { 'nome do pair': { tag, clock: { min, every, stations } } }
@@ -258,122 +267,172 @@
    ===================================================================== */
 const WORKOUTS = [
   {
-    id: 'A', name: 'Treino A', subtitle: 'Perna + banco com halteres',
-    warmup: '5 min bike ou remo leve + mobilidade de quadril e ombro',
-    rest: 'Principal sozinho; os pares são feitos alternados no banco',
+    id: 'A', name: 'Treino A', subtitle: 'Supino + bloco no banco + perna',
+    warmup: '4 min de bike ou remo leve + mobilidade de ombro e quadril + 1 série leve de supino',
     exercises: [
-      { name: 'Agachamento', alt: ['Agachamento', 'Leg press'], role: 'main' },
-      { name: 'Supino reto', each: 'com halteres', role: 'comp', pair: 'Par 1' },
-      { name: 'Remada serrote', short: 'Serrote', each: 'cada braço, apoiado no banco', role: 'comp', pair: 'Par 1' },
-      { name: 'Desenvolvimento com halteres', alt: ['Desenvolvimento com halteres', 'Desenvolvimento com barra'], short: 'Desenv.', role: 'comp', pair: 'Par 2' },
-      { name: 'Elevação lateral', role: 'iso', pair: 'Par 2' },
+      { name: 'Supino reto', each: 'com halteres', short: 'Supino', role: 'main', pair: 'Principal' },
+      { name: 'Remada serrote', short: 'Serrote', each: 'cada braço', role: 'comp', pair: 'Bloco banco' },
+      { name: 'Desenvolvimento com halteres', alt: ['Desenvolvimento com halteres', 'Desenvolvimento com barra'], short: 'Desenv.', role: 'comp', pair: 'Bloco banco' },
+      { name: 'Elevação lateral', short: 'Elevação', role: 'iso', pair: 'Bloco banco' },
+      { name: 'Leg press', alt: ['Leg press', 'Agachamento'], planned: true, role: 'leg' },
     ],
-    finisher: {
-      name: 'WOD A', format: 'Rounds for time', cap: '10 min', score: 'time',
-      movements: [
-        '250 m remo (ou 1 min bike forte)',
-        '12 kettlebell swings',
-        '10 afundos com passada (5 cada perna)',
-        '40 m farmer carry',
-        '30 s prancha',
-      ],
-      loads: 'KB · farmer',
-      tip: 'Ritmo constante, sem parar. A prancha conta como o core do treino.',
-      weeks: ['2 rounds leves · sem relógio', '3 rounds · cap 10 min', '3 rounds · cap 12 min · sobe o KB', '3 rounds · cap 10 min · farmer mais pesado', '2 rounds fortes · cap 8 min', 'Sem finisher'],
-    },
+    finisher: null, // cada semana tem o seu (PHASES[].plan)
   },
   {
-    id: 'B', name: 'Treino B', subtitle: 'Posterior + máquinas e braço',
-    warmup: '5 min bike ou remo leve + mobilidade de quadril e ombro',
-    rest: 'Principal sozinho; leve os halteres até a puxada e a remada',
+    id: 'B', name: 'Treino B', subtitle: 'Quadril + puxada e remada',
+    warmup: '4 min de bike + 10 good mornings com bastão',
     exercises: [
-      { name: 'Stiff / terra romeno', role: 'main' },
-      { name: 'Puxada alta (pulldown)', role: 'comp', pair: 'Par 1' },
-      { name: 'Rosca com halteres', role: 'iso', pair: 'Par 1' },
-      { name: 'Remada máquina', role: 'comp', pair: 'Par 2' },
-      { name: 'Tríceps francês com halter', role: 'iso', pair: 'Par 2' },
+      { name: 'Hip thrust', alt: ['Hip thrust', 'Mesa flexora'], planned: true, short: 'Hip thrust', role: 'main', pair: 'Principal' },
+      { name: 'Puxada alta (pulldown)', short: 'Puxada', role: 'comp', pair: 'Bloco puxada' },
+      { name: 'Rosca com halteres', short: 'Rosca', role: 'iso', pair: 'Bloco puxada' },
+      { name: 'Remada máquina', short: 'Remada', role: 'comp', pair: 'Bloco remada' },
+      { name: 'Tríceps francês com halter', short: 'Tríceps', role: 'iso', pair: 'Bloco remada' },
     ],
-    finisher: {
-      name: 'WOD B', format: 'AMRAP', cap: '10 min', score: 'rounds',
-      movements: [
-        '10 cal bike (ou 200 m remo)',
-        '8 push press com halteres',
-        '10 afundos com passada (5 cada perna)',
-        '6 burpees',
-        '20 s hollow hold (ou 15 abdominais)',
-      ],
-      loads: 'halteres',
-      tip: 'Anote rounds + reps extras. Meta: o mesmo número de rounds com carga maior.',
-      weeks: ['AMRAP 8 min leve', 'AMRAP 10 min', 'AMRAP 12 min', 'AMRAP 10 min · sobe a carga', 'AMRAP 8 min · forte', 'Sem finisher'],
-    },
+    finisher: null,
   },
 ];
 
 /* =====================================================================
-   CICLO DE 6 SEMANAS — periodização aplicada em cima dos treinos acima
-   main = principal, comp = pares, iso = isolados
-   rest = descanso em segundos por papel { main, comp, iso }
-   loadPct = semana leve (carga sugerida = % da última carga de trabalho)
-   noFinisher = semana sem finisher
+   CICLO 3 (14/12/2026 a 31/01/2027): 7 semanas, um formato por semana
+   main = principal, comp = blocos, iso = isolados, leg = perna do A
+   EX = variações: trocam a cada 2 semanas (sem 1 | 3–4 | 5–6); a sem 7 volta à base pra medir
+   rest = descanso em segundos por papel { main, comp, iso, leg }
+   summary = linha do card do ciclo; note = nota no fim do treino
+   recado = recado da semana, mostrado no treino A
+   plan = o que a semana troca em cada treino (finisher, groups, exercícios)
    ===================================================================== */
+// ciclo em curso: na primeira vez que esta versão abre, o início do ciclo vira CYCLE.start
+const CYCLE = { id: 'ciclo-3', start: '2026-12-14' };
+// meta do ciclo: treinos que fecham a semana (L = treino livre)
+// a meta vem antes da carga: dia corrido, faz a versão curta, que conta igual
+const GOAL = { title: 'Meta: 3 treinos por semana', need: ['A', 'B', 'L'],
+  short: 'Dia corrido? Versão curta, ~25 min: aquecimento, principal e o primeiro bloco, sem finisher. Conta pra meta.' };
+
+const tabata = (on, off, n) => Array.from({ length: n }, () => [on, on, off]).flat(); // passos de 10 s: 20 s on + 10 s off
+const FIN = {
+  bikeSwing: { name: 'Bike e swing', format: 'EMOM 8 min', score: 'free', movements: ['Minuto ímpar: 10 cal de bike', 'Minuto par: 12 KB swings'], loads: 'KB',
+    tip: 'Se a bike não fechar no minuto, segue pro próximo assim mesmo.', clock: { min: 8, every: 60, stations: ['10 cal de bike', '12 KB swings'] } },
+  trio: { name: 'Trio de halteres', format: 'AMRAP 8 min', score: 'rounds', movements: ['6 push press', '8 agachamentos goblet', '10 abdominais'], loads: 'halteres',
+    tip: 'Um par de halteres só, sem sair do lugar.', clock: { min: 8 } },
+  hotel2: { name: 'Hotel 2', main: true, format: 'AMRAP 15 min', score: 'rounds', movements: ['5 burpees', '10 flexões', '15 agachamentos', '20 s de hollow'],
+    tip: 'Ritmo firme, dá pra falar frases curtas. Anota as voltas.', clock: { min: 15 } },
+  chipper: { name: 'Chipper', format: 'Pra tempo · cap 8 min', score: 'time', movements: ['30 KB swings', '20 agachamentos goblet', '15 push press', '10 burpees', '250 m de remo'], loads: 'KB · halteres',
+    tip: 'Na ordem, uma vez só. Na semana 7 você repete e compara o tempo.', clock: { min: 8 } },
+  escada: { name: 'Escada', format: 'Pra tempo · cap 8 min', score: 'time', movements: ['2 KB swings + 1 burpee', '4 swings + 2 burpees', '6 + 3', '8 + 4', '10 + 5'], loads: 'KB',
+    tip: 'Sobe a escada sem parar muito entre os degraus.', clock: { min: 8 } },
+  tabata: { name: 'Tabata duplo', format: '8 min · 20 s forte, 10 s leve', score: 'free', movements: ['4 min de bike: 8 × (20 s forte, 10 s leve)', '4 min de hollow: 8 × (20 s segurando, 10 s de descanso)'],
+    tip: 'O relógio apita a cada troca. Anota as calorias da bike no resultado.', clock: { min: 8, every: 10, stations: [...tabata('Bike forte', 'Bike leve', 8), ...tabata('Hollow', 'Descanso', 8)] } },
+  dado2: { name: 'Dado 2', format: '8 min · rola o dado, faz o que cair, rola de novo', score: 'rolls', dice: true, movements: ['12 KB swings', '10 cal de remo', '8 flexões', '6 thrusters com halteres', '30 s de prancha', '20 s de descanso'], loads: 'KB · halteres',
+    tip: 'Faces novas, mesma regra. O app conta as rolagens.', clock: { min: 8 } },
+  remo: { name: 'Remo 4 × 250', format: '1 tiro de 250 m a cada 2 min', score: 'free', movements: ['250 m de remo forte', 'O que sobrar dos 2 min é descanso', '4 tiros'],
+    tip: 'Anota o tempo de cada tiro em "Como foi" e a média no resultado.', clock: { min: 8, every: 120, stations: ['Tiro 1', 'Tiro 2', 'Tiro 3', 'Tiro 4'] } },
+  goblet: { name: 'Goblet crescente', format: 'EMOM crescente · cap 8 min', score: 'free', movements: ['3 agachamentos goblet no 1º minuto', '+1 a cada minuto', 'Acaba quando não fechar dentro do minuto'], loads: 'halter',
+    tip: 'O resultado é o último minuto que você fechou.', clock: { min: 8, every: 60, stations: ['3 goblet', '4 goblet', '5 goblet', '6 goblet', '7 goblet', '8 goblet', '9 goblet', '10 goblet'] } },
+  trioChao: { name: 'Burpee, swing e abdominal', format: 'AMRAP 8 min', score: 'rounds', movements: ['5 burpees', '10 KB swings', '15 abdominais'], loads: 'KB', clock: { min: 8 } },
+  remoSwing: { name: 'Remo, swing e flexão', format: '3 rounds pra tempo · cap 8 min', score: 'time', movements: ['250 m de remo', '15 KB swings', '10 flexões'], loads: 'KB', clock: { min: 8 } },
+  dadoVolta: { name: 'Dado', format: 'Rebate a semana de volta · 8 min', score: 'rolls', dice: true, movements: ['10 cal de bike', '8 agachamentos goblet', '6 push press', '5 burpees', '20 s de hollow (ou 15 abdominais)', '20 s de descanso'], loads: 'halteres',
+    tip: 'As mesmas faces da semana de volta. O app mostra quantas rolagens você fez naquela vez.', clock: { min: 8 } },
+};
+const R3 = { main: 120, comp: 60, iso: 45, leg: 90 };
+const EMOM_NOTE = 'Nos blocos com relógio (botão ▶ no card), o ✓ só marca a série; o relógio é o descanso.';
+const emomMain = (min, reps, hint, what) => ({ tag: `EMOM ${min} min · ${reps} reps no começo de cada minuto, tentando acelerar. Se a última rep ficar lenta demais, tira 2,5 kg.`, hintReps: [hint, hint], clock: { min, every: 60, stations: [`${reps} ${what}`] } });
+const emomBanco = st => ({ tag: `EMOM ${st.length * 3} min no banco · 3 voltas, um por minuto: ${st.join(', ').toLowerCase()}`, sets: 3, clock: { min: st.length * 3, every: 60, stations: st } });
+const emomB = (lugar, a, b) => ({ tag: `EMOM 8 min na ${lugar} · minuto ímpar ${a.toLowerCase()}, minuto par ${b.toLowerCase()} · 4 voltas`, sets: 4, clock: { min: 8, every: 60, stations: [a, b] } });
+
+// Variações do ciclo 3 (planned: true = começa na 1ª variação, as outras são troca). O nome é a chave do histórico: variação nova começa sem sugestão de carga
+// (na 1ª série, escolhe uma carga com 3 reps sobrando); na 2ª semana do bloco o app já sugere.
+const STIFF = { name: 'Stiff / terra romeno', each: 'com halteres', short: 'Stiff', role: 'main', pair: 'Principal', alt: ['Stiff / terra romeno', 'Mesa flexora'], planned: true };
+const EX = {
+  A3: [ // sem 3–4
+    { name: 'Supino inclinado com halteres', short: 'Inclinado', role: 'main', pair: 'Principal' },
+    { name: 'Remada apoiada no banco inclinado', short: 'Remada apoiada', each: 'peito no banco, halteres', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Desenvolvimento unilateral em pé', short: 'Desenv. 1 braço', each: 'cada braço', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Crucifixo invertido', short: 'Crucifixo inv.', each: 'no banco inclinado, peito apoiado', role: 'iso', pair: 'Bloco banco' },
+    { name: 'Búlgaro com halteres', short: 'Búlgaro', each: 'cada perna', role: 'leg' },
+  ],
+  A5: [ // sem 5–6 (gorilla só com a lombar 100%; senão, a remada apoiada)
+    { name: 'Supino com barra, pausa embaixo', short: 'Supino pausa', each: '1 s parado no peito · kg com a barra', role: 'main', pair: 'Principal' },
+    { name: 'Remada gorilla', alt: ['Remada gorilla', 'Remada apoiada no banco inclinado'], planned: true, short: 'Gorilla', each: 'alternando os braços', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Desenvolvimento Arnold', short: 'Arnold', role: 'comp', pair: 'Bloco banco' },
+    { name: 'Elevação lateral 1¼', short: 'Elevação 1¼', each: 'sobe, desce ¼, sobe de novo e desce = 1', role: 'iso', pair: 'Bloco banco' },
+    { name: 'Agachamento goblet 1¼', short: 'Goblet 1¼', each: 'desce, sobe ¼, desce de novo e sobe = 1', role: 'leg' },
+  ],
+  B3: [ // sem 3–4
+    STIFF,
+    { name: 'Barra fixa', short: 'Barra fixa', each: 'com elástico ou só a descida em 3 s', role: 'comp', pair: 'Bloco puxada', cat: 'fixed', sets: 3, reps: [5, 8] },
+    { name: 'Rosca martelo', short: 'Martelo', role: 'iso', pair: 'Bloco puxada' },
+    { name: 'Remada baixa no cabo', short: 'Remada cabo', role: 'comp', pair: 'Bloco remada' },
+    { name: 'Tríceps na polia', short: 'Tríceps polia', role: 'iso', pair: 'Bloco remada' },
+  ],
+  B5: [ // sem 5–6 (terra só com a lombar 100%; senão, o stiff)
+    { name: 'Levantamento terra', alt: ['Levantamento terra', 'Stiff / terra romeno', 'Mesa flexora'], planned: true, short: 'Terra', role: 'main', pair: 'Principal' },
+    { name: 'Puxada neutra unilateral', short: 'Puxada 1 braço', each: 'cada braço, pegada neutra', role: 'comp', pair: 'Bloco puxada' },
+    { name: 'Rosca no banco inclinado', short: 'Rosca inclinada', role: 'iso', pair: 'Bloco puxada' },
+    { name: 'Remada máquina unilateral', short: 'Remada 1 braço', each: 'cada braço', role: 'comp', pair: 'Bloco remada' },
+    { name: 'Mergulho no banco', short: 'Mergulho', each: 'peso do corpo; ficou fácil, halter no colo', role: 'iso', pair: 'Bloco remada' },
+  ],
+};
+EX.B7 = [STIFF, ...WORKOUTS[1].exercises.slice(1)]; // sem 7: base do B, com o stiff no teste
+
 const PHASES = [
-  { week: 1, name: 'Adaptação', main: { sets: 3, reps: [10, 10] }, comp: { sets: 3, reps: [10, 12] }, iso: { sets: 2, reps: [12, 15] }, timeBonus: 0, rest: { main: 120, comp: 60, iso: 45 }, rpe: 'RPE 6–7 · 3–4 reps na reserva', refOk: true,
-    technique: { title: 'Aprender os exercícios', desc: 'Semana leve pra pegar o jeito dos exercícios novos e acertar a montagem dos pares no banco e nas máquinas. Carga ~85 % da última, longe da falha.' }, loadPct: 0.85 },
-  { week: 2, name: 'Volume', main: { sets: 4, reps: [8, 10] }, comp: { sets: 3, reps: [10, 12] }, iso: { sets: 3, reps: [12, 15] }, timeBonus: 0, rest: { main: 120, comp: 75, iso: 45 }, rpe: 'RPE 7–8 · 2–3 reps na reserva',
-    technique: { title: 'Tempo controlado', desc: '3 s na descida, sobe forte. Nos pares, faz uma série de cada e descansa o tempo indicado entre um e outro.' } },
-  { week: 3, name: 'Volume +', main: { sets: 4, reps: [8, 10] }, comp: { sets: 3, reps: [8, 10] }, iso: { sets: 3, reps: [12, 15] }, timeBonus: 0, rest: { main: 120, comp: 75, iso: 45 }, rpe: 'RPE 8 · 2 reps na reserva',
-    technique: { title: 'Última série AMRAP', desc: 'Sobe a carga onde bateu o topo das reps. Na última série de cada exercício vai até 1 rep na reserva e anota quantas saíram.' }, lastLabel: 'AMRAP' },
-  { week: 4, name: 'Força', main: { sets: 4, reps: [6, 8] }, comp: { sets: 3, reps: [8, 10] }, iso: { sets: 3, reps: [10, 12] }, timeBonus: 0, rest: { main: 120, comp: 75, iso: 45 }, rpe: 'RPE 8–9',
-    technique: { title: 'Pausa no principal', desc: 'Carga sobe. No exercício principal, 1 s de pausa no ponto mais difícil (fundo do agacho, barra abaixo do joelho no stiff).' } },
-  { week: 5, name: 'Força +', main: { sets: 4, reps: [5, 6] }, comp: { sets: 3, reps: [6, 8] }, iso: { sets: 3, reps: [10, 12] }, timeBonus: 0, rest: { main: 150, comp: 90, iso: 45 }, rpe: 'RPE 8–9 · 1–2 reps na reserva',
-    technique: { title: 'Rest-pause na última', desc: 'Na última série chega perto da falha, descansa 15 s e faz mais 2–3 reps com a mesma carga. Finisher opcional.' }, lastLabel: 'RP' },
-  // sem 6: o Pico virou a semana de volta depois da pausa de nov/dez 2026 (treino próprio em plan)
-  { week: 6, name: 'Volta', main: { sets: 5, reps: [5, 5] }, comp: { sets: 3, reps: [10, 10] }, iso: { sets: 3, reps: [10, 12] }, timeBonus: 0, rest: { main: 120, comp: 60, iso: 45 }, rpe: 'RPE 7 no máximo · 2–3 reps sobrando', refOk: true, loadPct: 0.9, scheme: 'ramp',
-    technique: { title: 'Semana de volta', desc: 'Depois da pausa: treino de ~40 min e nada até a falha, toda série termina com 2–3 reps sobrando. Cargas ~10 % abaixo da última. No principal, séries de 5 subindo a carga até sobrarem ~3 reps (no máximo 5 séries). Se a técnica quebrar ou bater tontura ou enjoo, para aquele exercício e segue.' },
-    note: 'O EMOM e os blocos seguem o relógio (botão ▶ no card); ali o ✓ só marca a série. O principal descansa 2 min entre as séries da rampa.',
+  { week: 1, name: 'Base', main: { sets: 4, reps: [8, 8] }, comp: { sets: 3, reps: [10, 12] }, iso: { sets: 3, reps: [12, 15] }, leg: { sets: 3, reps: [10, 10] }, timeBonus: 0, rest: R3, rpe: 'RPE 7 · 2–3 reps sobrando',
+    technique: { title: 'Base', desc: 'Volta ao ritmo normal: carga que deixa 2–3 reps sobrando. Blocos no esquema de sempre: faz um, troca pro outro e descansa depois da rodada. A lombar manda nesta semana: leg press no A e hip thrust no B (mesa flexora se o hip thrust incomodar).' },
+    recado: { title: 'Supino com halteres, o novo principal do A', text: 'Com halter, cada braço trabalha sozinho: o lado mais fraco não se esconde e a descida vai mais fundo que na barra. Como fazer: escápulas juntas e para baixo, pés firmes no chão, halteres a uns 45° do corpo; desce até o cotovelo passar um pouco da linha do banco e sobe juntando os halteres sem bater. Objetivo: é a base do ciclo; ele volta na semana 7 pra medir. A cada 2 semanas as variações mudam (inclinado, pausa, gorilla, búlgaro, barra fixa, terra). E a meta começa agora: A, B e o livre.' },
+    plan: { A: { finisher: { ...FIN.bikeSwing, tip: 'Se a bike não fechar no minuto, segue pro próximo assim mesmo. Lombar ainda sensível? Troca o swing por 10 flexões.' } }, B: { finisher: FIN.trio } } },
+  { week: 2, name: 'Fora', timeBonus: 0, rest: { main: 0, comp: 0, iso: 0 }, rpe: 'leve: é pra não perder o hábito', summary: 'Viagem: 2 treinos de hotel de ~20 min, sem equipamento, + 1 caminhada ou corrida leve',
+    technique: { title: 'Semana fora', desc: 'Sem academia. Hotel 1 fica na aba A e Hotel 2 na aba B; basta um espaço de 2 m no chão. Uma caminhada ou corrida leve conta como o treino livre.' },
+    note: 'O EMOM e o AMRAP seguem o relógio (botão ▶). No peso do corpo, deixe o kg em branco.',
+    recado: { title: 'Flexão, o supino da viagem', text: 'Sem academia, a flexão faz o papel do supino. Como fazer: corpo em prancha da cabeça ao calcanhar, mãos um pouco mais abertas que os ombros, cotovelos a uns 45° do corpo e peito quase encostando no chão. Se a prancha quebrar, apoia os joelhos e segue. Objetivo: não perder o hábito. Os dois treinos de hotel e uma caminhada fecham a semana.' },
     plan: {
-      A: {
-        subtitle: 'Volta · EMOM no banco + agachamento',
-        warmup: '5 min de bike ou remo leve + mobilidade de quadril e ombro + 1 série leve de supino',
-        groups: {
-          EMOM: { tag: 'EMOM 15 min · a cada minuto um exercício, o resto do minuto é descanso · 3 voltas. Separe os halteres antes. Sobrou menos de 15 s no minuto? Baixa a carga na volta seguinte.',
-            clock: { min: 15, every: 60, stations: ['Supino', 'Serrote (direito)', 'Serrote (esquerdo)', 'Desenvolvimento', 'Elevação lateral'] } },
-        },
+      A: { subtitle: 'Hotel 1 · EMOM 20 min sem equipamento', warmup: '3 min de polichinelo ou corrida parada + mobilidade de quadril e ombro', finisher: null,
+        groups: { 'Hotel 1': { tag: 'EMOM 20 min · 5 voltas, uma estação por minuto. A prancha é a 4ª estação e não precisa anotar.', clock: { min: 20, every: 60, stations: ['15 agachamentos', '10 flexões', '10 afundos alternados', '30 s de prancha'] } } },
         exercises: [
-          { name: 'Supino reto', each: 'com halteres', short: 'Supino', role: 'comp', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [10, 10] },
-          { name: 'Remada serrote', short: 'Serrote', each: '10 de cada braço, um minuto pra cada', role: 'comp', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [10, 10] },
-          { name: 'Desenvolvimento com halteres', alt: ['Desenvolvimento com halteres', 'Desenvolvimento com barra'], short: 'Desenv.', role: 'comp', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [10, 10] },
-          { name: 'Elevação lateral', short: 'Elevação', role: 'iso', pair: 'EMOM', cat: 'fixed', sets: 3, reps: [12, 12] },
-          { name: 'Agachamento', alt: ['Agachamento', 'Leg press'], role: 'main' },
-        ],
-        finisher: {
-          name: 'Carry da volta', format: '3 voltas sem relógio', score: 'free',
-          movements: ['40 m de carry', '10 KB swings', '30 s de prancha'],
-          loads: 'halteres · KB',
-          tip: 'O mesmo par de halteres nas 3 voltas. Voltas 1 e 3: farmer, um halter em cada mão. Volta 2: um halter só, numa mão na ida e na outra na volta; o outro fica no ponto de partida.',
-        },
-      },
-      B: {
-        subtitle: 'Volta · stiff + blocos de 6 min + dado',
-        warmup: '5 min de bike + 10 good mornings com bastão',
-        groups: {
-          'Bloco 1': { tag: 'Bloco 1 · 6 min na puxada: alterna os dois, descansa quando quiser e conta as voltas. A volta só vale com as 10 reps limpas.', clock: { min: 6 } },
-          'Bloco 2': { tag: 'Bloco 2 · 6 min na remada, do mesmo jeito. Três voltas em 6 min já é ótimo.', clock: { min: 6 } },
-        },
-        exercises: [
-          { name: 'Stiff / terra romeno', role: 'main' },
-          { name: 'Puxada alta (pulldown)', short: 'Puxada', role: 'comp', pair: 'Bloco 1', cat: 'fixed', sets: 3, reps: [10, 10] },
-          { name: 'Rosca com halteres', short: 'Rosca', role: 'iso', pair: 'Bloco 1', cat: 'fixed', sets: 3, reps: [10, 10] },
-          { name: 'Remada máquina', short: 'Remada', role: 'comp', pair: 'Bloco 2', cat: 'fixed', sets: 3, reps: [10, 10] },
-          { name: 'Tríceps francês com halter', short: 'Tríceps', role: 'iso', pair: 'Bloco 2', cat: 'fixed', sets: 3, reps: [10, 10] },
-        ],
-        finisher: {
-          name: 'Dado', format: '8 min · rola o dado, faz o que cair, rola de novo', score: 'rolls', dice: true, clock: { min: 8 },
-          movements: ['10 cal de bike', '8 agachamentos goblet', '6 push press', '5 burpees', '20 s de hollow (ou 15 abdominais)', '20 s de descanso'],
-          loads: 'halteres',
-          tip: 'Ritmo firme, não tiro: o fôlego é o que mais caiu na pausa. O app conta as rolagens.',
-        },
-      },
+          { name: 'Agachamento livre (peso do corpo)', short: 'Agach.', role: 'comp', pair: 'Hotel 1', cat: 'fixed', sets: 5, reps: [15, 15] },
+          { name: 'Flexão', short: 'Flexão', role: 'comp', pair: 'Hotel 1', cat: 'fixed', sets: 5, reps: [10, 10] },
+          { name: 'Afundo alternado (peso do corpo)', short: 'Afundo', each: '5 de cada perna', role: 'comp', pair: 'Hotel 1', cat: 'fixed', sets: 5, reps: [10, 10] },
+        ] },
+      B: { subtitle: 'Hotel 2 · AMRAP 15 min sem equipamento', warmup: '3 min de polichinelo ou corrida parada + mobilidade de quadril e ombro', exercises: [], finisher: FIN.hotel2 },
+    } },
+  { week: 3, name: 'Volume', main: { sets: 4, reps: [10, 10] }, comp: { sets: 3, reps: [10, 10] }, iso: { sets: 3, reps: [12, 12] }, leg: { sets: 3, reps: [10, 10] }, timeBonus: 0, rest: R3, rpe: 'RPE 7–8 · 2 reps sobrando',
+    summary: 'Variações novas · principal 4 × 10 · blocos em EMOM · perna 3 × 10 · RPE 7–8', note: EMOM_NOTE + ' Exercício novo: na 1ª série, escolhe uma carga com 3 reps sobrando.',
+    technique: { title: 'Volume com EMOM', desc: 'Variações novas até a semana 4: supino inclinado, remada apoiada, desenvolvimento unilateral, crucifixo invertido e búlgaro no A; stiff, barra fixa, rosca martelo, remada no cabo e tríceps na polia no B. Principal 4 × 10. Os blocos viram EMOM: no A, 12 min no banco; no B, 8 min na puxada e 8 na remada.' },
+    recado: { title: 'Stiff: o quadril vai pra trás, não pra baixo', text: 'Semana de variações novas, e o stiff volta no B depois da fisgada. Ele é uma dobradiça. Como fazer: joelhos levemente dobrados e parados, peso raspando nas coxas, costas retas; empurra o quadril pra trás até sentir a parte de trás da coxa esticar (normalmente um pouco abaixo do joelho) e sobe levando o quadril pra frente. Objetivo: posterior de coxa e glúteo fortes, que protegem a lombar quando você levanta qualquer coisa do chão. Nesta semana é 4 × 10, com 2 reps sobrando; se a lombar reclamar, o app tem a mesa flexora como troca.' },
+    plan: {
+      A: { exercises: EX.A3, groups: { 'Bloco banco': emomBanco(['Remada apoiada', 'Desenvolvimento (direito)', 'Desenvolvimento (esquerdo)', 'Crucifixo invertido']) }, finisher: FIN.chipper },
+      B: { exercises: EX.B3, groups: { 'Bloco puxada': emomB('barra', 'Barra fixa', 'Rosca martelo'), 'Bloco remada': emomB('remada', 'Remada no cabo', 'Tríceps na polia') }, finisher: FIN.escada },
+    } },
+  { week: 4, name: 'EMOM pesado', main: { sets: 10, reps: [4, 4] }, comp: { sets: 3, reps: [8, 10] }, iso: { sets: 3, reps: [10, 12] }, leg: { sets: 3, reps: [8, 8] }, timeBonus: 0, rest: R3, rpe: 'RPE 8 · cada rep tentando acelerar',
+    summary: 'Principal EMOM 10 min × 4 · pares 3 × 8–10 · perna 3 × 8 · RPE 8',
+    technique: { title: 'EMOM no principal', desc: '4 reps no começo de cada minuto, por 10 min, com a carga de ~8 reps. Cada rep tentando acelerar. Depois, os blocos no esquema de sempre.' },
+    recado: { title: 'Cada repetição com intenção de velocidade', text: 'O principal vira EMOM: 4 reps no começo de cada minuto, por 10 minutos. A carga é mais pesada, mas a ideia é subir sempre tentando acelerar, mesmo que o peso suba devagar. Treinar com essa intenção dá mais força do que subir devagar de propósito, e sem precisar ir até a falha. Se a 4ª rep ficar lenta demais nos últimos minutos, tira 2,5 kg e termina o EMOM.' },
+    plan: {
+      A: { exercises: EX.A3, groups: { Principal: emomMain(10, 4, 8, 'supinos inclinados') }, finisher: FIN.tabata },
+      B: { exercises: EX.B3, groups: { Principal: emomMain(10, 4, 8, 'stiffs') }, finisher: FIN.dado2 },
+    } },
+  { week: 5, name: 'Força', main: { sets: 5, reps: [5, 5] }, comp: { sets: 3, reps: [8, 10] }, iso: { sets: 3, reps: [10, 12] }, leg: { sets: 3, reps: [8, 8] }, timeBonus: 0, rest: R3, rpe: 'RPE 8 · 2 reps sobrando',
+    summary: 'Variações novas · principal 5 × 5 · blocos de densidade · perna 3 × 8 · RPE 8', note: 'Nos blocos de densidade, o ✓ só marca a série. Anote as voltas nas observações. Exercício novo: na 1ª série, escolhe uma carga com 3 reps sobrando.',
+    technique: { title: 'Força e densidade', desc: 'Variações novas até a semana 6: supino com pausa, gorilla, Arnold, elevação 1¼ e goblet 1¼ no A; terra, puxada unilateral, rosca inclinada, remada unilateral e mergulho no B. Terra e gorilla só com a lombar 100% (o app tem o stiff e a remada apoiada como troca). Principal 5 × 5 com 2 min de descanso; blocos de densidade.' },
+    recado: { title: 'Terra: empurra o chão', text: 'O terra entra no B desta semana, e só se a lombar estiver 100%; se não estiver, escolhe o stiff no app, sem culpa. Como fazer: barra sobre o meio do pé, canela quase encostando; quadril mais alto que no agachamento, peito aberto e costas retas; antes de subir, puxa a folga da barra até ela "clicar" e trava o abdômen; aí empurra o chão com as pernas e termina em pé apertando o glúteo, sem jogar o tronco pra trás. Desce pelo mesmo caminho. Objetivo: o movimento que mais carrega peso no corpo todo. No A, o supino com pausa: 1 s parado no peito, sem quicar, e sobe forte. A carga é uns 10 % menor que sem pausa.' },
+    plan: {
+      A: { exercises: EX.A5, groups: { 'Bloco banco': { tag: 'Densidade 8 min no banco: gorilla, Arnold e elevação 1¼, nessa ordem. Descansa quando quiser e conta as voltas.', clock: { min: 8 } } }, finisher: FIN.remo },
+      B: { exercises: EX.B5, groups: { 'Bloco puxada': { tag: 'Densidade 6 min na puxada: alterna puxada unilateral (os dois braços) e rosca inclinada e conta as voltas.', clock: { min: 6 } }, 'Bloco remada': { tag: 'Densidade 6 min na remada: alterna remada unilateral (os dois braços) e mergulho e conta as voltas.', clock: { min: 6 } } }, finisher: FIN.goblet },
+    } },
+  { week: 6, name: 'EMOM +', main: { sets: 8, reps: [3, 3] }, comp: { sets: 3, reps: [8, 8] }, iso: { sets: 3, reps: [12, 12] }, leg: { sets: 3, reps: [6, 8] }, timeBonus: 0, rest: R3, rpe: 'RPE 8–9',
+    summary: 'Principal EMOM 8 min × 3 · blocos em EMOM · perna 3 × 6–8 · RPE 8–9', note: EMOM_NOTE,
+    technique: { title: 'EMOM mais pesado', desc: 'Principal: 3 reps a cada minuto, por 8 min, com a carga de ~7 reps. Blocos em EMOM de novo, com 8 reps nos compostos.' },
+    recado: { title: 'Remada gorilla: puxa com o cotovelo', text: 'Dois halteres (ou KBs) no chão, pés um pouco mais abertos que os ombros, quadril pra trás e costas retas, como na metade de um stiff. Como fazer: uma mão empurra um peso contra o chão enquanto a outra rema o outro, levando o cotovelo pra trás, rente ao corpo, em direção ao quadril; segura 1 s com a escápula apertada, desce e troca de lado. Se o ombro sobe perto da orelha ou as costas arredondam, a carga está alta. Objetivo: costas fortes, que equilibram todo o empurrar do supino, e uma lombar que aprende a ficar firme parada. Lombar reclamou? Remada apoiada no banco.' },
+    plan: {
+      A: { exercises: EX.A5, groups: { Principal: emomMain(8, 3, 7, 'supinos com pausa'), 'Bloco banco': emomBanco(['Gorilla', 'Arnold', 'Elevação lateral 1¼']) }, finisher: FIN.trioChao },
+      B: { exercises: EX.B5, groups: { Principal: emomMain(8, 3, 7, 'terras (ou stiffs)'), 'Bloco puxada': emomB('puxada', 'Puxada 1 braço', 'Rosca inclinada'), 'Bloco remada': emomB('remada', 'Remada 1 braço', 'Mergulho') }, finisher: FIN.remoSwing },
+    } },
+  { week: 7, name: 'Teste', main: { sets: 3, reps: [3, 5] }, comp: { sets: 2, reps: [8, 10] }, iso: { sets: 2, reps: [10, 12] }, leg: { sets: 2, reps: [8, 8] }, timeBonus: 0, rest: { main: 150, comp: 60, iso: 45, leg: 90 }, rpe: 'RPE 9 · 1 rep sobrando no top set',
+    scheme: 'topset', backoff: { pct: 0.9, reps: [5, 6] },
+    summary: 'De volta à base pra medir · top set de 3–5 + 2 back-off · blocos leves · perna 2 × 8',
+    technique: { title: 'Semana de teste (opcional)', desc: 'No principal, sobe até um top set de 3–5 reps com 1 sobrando; depois, 2 back-off com −10 %. Não está a fim de testar? Faz 4 × 8 como na semana 1: o que vale é o treino feito. Os finishers repetem marcas antigas, e o app mostra a anterior.' },
+    recado: { title: 'Semana de medir', text: 'Os exercícios voltam aos da semana 1 (supino com halteres no A, stiff no B), pra comparar com o começo do ciclo. No principal, sobe até uma série pesada de 3 a 5 reps com 1 rep sobrando: é o recorde do ciclo. Depois vêm 2 séries com 10 % a menos. No A você repete o chipper da semana 3, e no B rebate os blocos e o dado da semana de volta; o app mostra a marca anterior. O teste é opcional: se não estiver a fim, faz 4 × 8 como na semana 1. E confere a meta: quantos dos 21 treinos você fez?' },
+    plan: {
+      A: { finisher: { ...FIN.chipper, format: 'Rebate a semana 3 · pra tempo · cap 8 min' } },
+      B: { exercises: EX.B7, groups: { 'Bloco puxada': { tag: 'Rebate o placar da volta: 6 min alternando puxada e rosca, conta as voltas.', sets: 3, clock: { min: 6 } }, 'Bloco remada': { tag: 'Rebate o placar da volta: 6 min alternando remada e tríceps, conta as voltas.', sets: 3, clock: { min: 6 } } }, finisher: FIN.dadoVolta },
     } },
 ];
 const CYCLE_WEEKS = PHASES.length;
@@ -388,9 +447,13 @@ let DB = load(LS_DB, { version: 1, sessions: [] });
 let CFG = Object.assign({ step: 2.5, swap: 45, cycleStart: null }, load(LS_CFG, {}));
 const pairSwap = () => CFG.swap; // segundos pra trocar de exercício dentro de um par
 if (!CFG.cycleStart) { CFG.cycleStart = todayISOInit(); save(LS_CFG, CFG); }
+let cycleChanged = false;
+if (CYCLE && CFG.cycleId !== CYCLE.id) { CFG.cycleId = CYCLE.id; CFG.cycleStart = CYCLE.start; save(LS_CFG, CFG); cycleChanged = true; }
 function todayISOInit() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 let draft = load(LS_DRAFT, null);
+if (cycleChanged && draft && !(draft.ex || []).some(x => x.sets.some(s => s.r || s.s))) { draft = null; localStorage.removeItem(LS_DRAFT); }
 let tab = 'train';
+let showLivre = false; // formulário do treino livre aberto
 let progressKey = null;
 
 /* ===== helpers ===== */
@@ -501,7 +564,11 @@ function loadHint(spec) {
   const isRef = h => !h.deload || PHASES.some(p => p.refOk && p.name === h.phase);
   const ref = hist.find(isRef) || last;               // ignora deload de verdade; Adaptação conta
   const b = typicalSet(ref), rm = e1rm(b.w, b.r) * 0.95;
-  const [lo, hi] = spec.reps, ph = spec.phase;
+  const [lo, hi] = spec.hintReps || spec.reps, ph = spec.phase;
+  if (spec.hintReps) { // EMOM: carga de ~hi reps pelo 1RM estimado do último treino
+    const w = roundStep(rm / (1 + hi / 30));
+    return { cls: 'info', auto: true, w, txt: `EMOM: começa com <b>${kg(w)} kg</b>, a carga de ~${hi} reps pelo seu último treino (${kg(b.w)} kg × ${b.r}).` };
+  }
   if (ph.loadPct) {
     const w = roundLight(b.w * ph.loadPct, b.w);
     if (spec.scheme === 'ramp') return { cls: 'info', auto: true, w, txt: `Rampa: começa em <b>${kg(rampW(w, 0, spec.sets))} kg</b> e sobe ${kg(CFG.step)} kg por série. Para na série em que sobrarem ~3 reps (última carga de trabalho: ${kg(b.w)} kg).` };
@@ -510,7 +577,7 @@ function loadHint(spec) {
   if (b.r > hi + 1 || b.r < lo - 1) {
     const w = roundStep(rm / (1 + hi / 30));
     const dir = b.r > hi + 1 ? 'menos reps, mais carga' : 'mais reps, menos carga';
-    return { cls: 'info', auto: true, w, txt: `Nova faixa ${lo}–${hi} reps (${dir}). Pelo seu último treino (${kg(b.w)} kg × ${b.r}), começa com <b>${kg(w)} kg</b>${spec.scheme === 'topset' ? ` no top set e ${kg(roundStep(w * spec.backoff.pct))} kg nos back-off` : ''}.` };
+    return { cls: 'info', auto: true, w, txt: `Nova faixa ${rng([lo, hi])} reps (${dir}). Pelo seu último treino (${kg(b.w)} kg × ${b.r}), começa com <b>${kg(w)} kg</b>${spec.scheme === 'topset' ? ` no top set e ${kg(roundStep(w * spec.backoff.pct))} kg nos back-off` : ''}.` };
   }
   const allTop = ref.sets.length >= 2 && ref.sets.every(s => s.r >= hi);
   const anyLow = ref.sets.some(s => s.r < lo);
@@ -528,10 +595,10 @@ function newDraft(id, week) {
   const d = { workout: id, date, week, started: Date.now(), ex: [], fin: { score: '', loads: '', notes: '' }, notes: '' };
   w.exercises.forEach((ex, i) => {
     const vs = variants(ex);
-    // pega a variante usada mais recentemente
+    // pega a variante usada mais recentemente; com planned, começa na 1ª (a do plano) e as outras são troca
     let vi = 0, best = 0;
-    vs.forEach((v, j) => { const l = lastFor(v.name); if (l && l.ts > best) { best = l.ts; vi = j; } });
-    d.ex.push(buildEntry(applyPhase(vs[vi], ph)));
+    if (!ex.planned) vs.forEach((v, j) => { const l = lastFor(v.name); if (l && l.ts > best) { best = l.ts; vi = j; } });
+    d.ex.push(buildEntry(specFor(w, ex, vs[vi].name, ph)));
   });
   return d;
 }
@@ -550,7 +617,14 @@ function buildEntry(spec) {
   }
   return { variant: spec.name, sets, done: sets.map(() => false) };
 }
-const phasedSpec = i => { const ex = planFor(draft.workout, draft.week).exercises[i]; const vs = variants(ex); return applyPhase(vs.find(x => x.name === draft.ex[i].variant) || vs[0], phaseOf(draft.week)); };
+// spec de um exercício na semana: fase + o que o bloco da semana troca (groups[pair]: sets, hintReps)
+function specFor(w, ex, name, ph) {
+  const vs = variants(ex), s = applyPhase(vs.find(x => x.name === name) || vs[0], ph);
+  const g = ex.pair && (w.groups || {})[ex.pair];
+  if (g) { if (g.sets) s.sets = g.sets; if (g.hintReps) s.hintReps = g.hintReps; }
+  return s;
+}
+const phasedSpec = i => { const w = planFor(draft.workout, draft.week); return specFor(w, w.exercises[i], draft.ex[i].variant, phaseOf(draft.week)); };
 const saveDraft = () => save(LS_DRAFT, draft);
 
 /* ===== render ===== */
@@ -566,15 +640,16 @@ function render() {
 function header(title, sub, right = '') { $('#h-title').textContent = title; $('#h-sub').textContent = sub; $('#h-right').innerHTML = right; }
 
 function suggestedNext() {
-  const last = DB.sessions.slice().sort((a, b) => b.ts - a.ts)[0];
+  const last = DB.sessions.filter(s => s.workout !== 'L').sort((a, b) => b.ts - a.ts)[0];
   if (!last) return { id: WORKOUTS[0].id, last: null };
   const i = WORKOUTS.findIndex(w => w.id === last.workout);
   return { id: WORKOUTS[(i + 1) % WORKOUTS.length].id, last };
 }
 
 function planTable(cur) {
-  return `<table class="plan"><thead><tr><th>Sem</th><th>Fase</th><th>Principal</th><th>Pares</th><th>Isolados</th><th class="r">Desc.</th></tr></thead><tbody>${PHASES.map(p =>
-    `<tr class="${p.week === cur ? 'cur' : ''}"><td class="num">${p.week}</td><td>${esc(p.name)}<div class="faint">${esc(p.technique.title)}</div></td><td class="num">${schemeTxt(p, 'main')}</td><td class="num">${schemeTxt(p, 'comp')}</td><td class="num">${schemeTxt(p, 'iso')}</td><td class="r">${restTxt(p)}</td></tr>`).join('')}</tbody></table>${PHASES.some(p => typeof p.rest !== 'number') ? '<div class="small faint" style="margin-top:6px">Descanso: principal / pares / isolados.</div>' : ''}`;
+  const hasLeg = PHASES.some(p => p.leg);
+  return `<table class="plan"><thead><tr><th>Sem</th><th>Fase</th><th>Principal</th><th>Pares</th><th>Isolados</th>${hasLeg ? '<th>Perna</th>' : ''}<th class="r">Desc.</th></tr></thead><tbody>${PHASES.map(p =>
+    `<tr class="${p.week === cur ? 'cur' : ''}"><td class="num">${p.week}</td><td>${esc(p.name)}<div class="faint">${esc(p.technique.title)}</div></td><td class="num">${schemeTxt(p, 'main')}</td><td class="num">${schemeTxt(p, 'comp')}</td><td class="num">${schemeTxt(p, 'iso')}</td>${hasLeg ? `<td class="num">${schemeTxt(p, 'leg')}</td>` : ''}<td class="r">${restTxt(p)}</td></tr>`).join('')}</tbody></table>${PHASES.some(p => typeof p.rest !== 'number') ? '<div class="small faint" style="margin-top:6px">Descanso: principal / pares / isolados.</div>' : ''}`;
 }
 
 function renderTrain(v) {
@@ -595,25 +670,28 @@ function renderTrain(v) {
   if (calWeek > CYCLE_WEEKS) html += `<div class="banner warn">🏁 <div><b>Ciclo encerrado</b> (${CYCLE_WEEKS} semanas desde ${fmtDate(CFG.cycleStart)}). A semana ${CYCLE_WEEKS} continua valendo até você iniciar o próximo em Ajustes.</div></div>`;
   if (sug.last) html += `<div class="banner">🗓️ <div>Último: <b>${esc(workout(sug.last.workout).name)}</b> ${agoTxt(sug.last.date)}${sug.id !== w.id ? ` · sugerido hoje: <b>${esc(workout(sug.id).name)}</b>` : ''}</div></div>`;
 
+  if (GOAL) html += goalCard();
   // card do ciclo
   html += `<div class="card cycle">
     <div class="row"><div class="grow"><div class="k">Ciclo · semana</div>
       <div class="big">Semana ${draft.week} <span class="muted">de ${CYCLE_WEEKS}</span> · ${esc(ph.name)}</div></div>
       <select data-week aria-label="semana do ciclo">${PHASES.map(p => `<option value="${p.week}" ${p.week === draft.week ? 'selected' : ''}>S${p.week} · ${esc(p.name)}</option>`).join('')}</select></div>
     <div class="weekbar">${PHASES.map(p => `<i class="${p.week < draft.week ? 'past' : p.week === draft.week ? 'cur' : ''}"></i>`).join('')}</div>
-    <div class="small muted" style="margin-top:8px">${ph.main ? `Principal <b>${schemeTxt(ph, 'main')}</b> · ` : ''}pares <b>${schemeTxt(ph, 'comp')}</b> · isolados <b>${schemeTxt(ph, 'iso')}</b> · ${esc(ph.rpe)}${ph.noFinisher ? ' · <b>sem finisher</b>' : ''}</div>
+    <div class="small muted" style="margin-top:8px">${ph.summary ? esc(ph.summary) : `${ph.main ? `Principal <b>${schemeTxt(ph, 'main')}</b> · ` : ''}pares <b>${schemeTxt(ph, 'comp')}</b> · isolados <b>${schemeTxt(ph, 'iso')}</b>${ph.leg ? ` · perna <b>${schemeTxt(ph, 'leg')}</b>` : ''} · ${esc(ph.rpe)}`}${ph.noFinisher ? ' · <b>sem finisher</b>' : ''}</div>
     <div class="hint info">🎯 <div><b>${esc(ph.technique.title)}.</b> ${esc(ph.technique.desc)}</div></div>
     <details class="plan-wrap"><summary>Ver plano das ${CYCLE_WEEKS} semanas</summary>${planTable(draft.week)}</details>
   </div>`;
 
+  if (ph.recado && w.id === 'A') html += `<div class="card recado"><div class="k">💬 Recado da semana ${draft.week}</div><div class="rt">${esc(ph.recado.title)}</div><div class="small">${esc(ph.recado.text)}</div></div>`;
   html += `<div class="card warm"><div class="ico">🔥</div><div><div style="font-weight:650">Aquecimento</div><div class="small muted">${esc(w.warmup)}</div></div></div>`;
 
+  const grpOf = k => { const x = w.exercises[k]; return x && x.pair ? (w.groups || {})[x.pair] : null; };
   // cabeçalho de um exercício (nome, alvo, variantes, última vez, sugestão de carga)
   const exHead = (i, rest) => {
     const vs = variants(w.exercises[i]), spec = phasedSpec(i), last = lastFor(spec.name), hint = loadHint(spec);
     let h = `<div class="ex-head"><div class="ex-title"><span class="ex-num">${i + 1}</span>${esc(spec.name)}${spec.each ? ` <span class="faint small">· ${esc(spec.each)}</span>` : ''}</div>
       <div style="display:flex;gap:6px;flex:none"><div class="target">${targetTxt(spec)}</div>${rest ? `<div class="target">⏱ ${spec.rest}s</div>` : ''}</div></div>`;
-    if (spec.role === 'main') h += `<div class="pairtag">Principal · descanso cheio entre séries</div>`;
+    if (spec.role === 'main' && !(grpOf(i) || {}).clock) h += `<div class="pairtag">Principal · descanso cheio entre séries</div>`;
     if (vs.length > 1) h += `<div class="chips">${vs.map(x => `<button class="chip ${x.name === spec.name ? 'on' : ''}" data-variant="${i}" data-name="${esc(x.name)}">${esc(x.name)}</button>`).join('')}</div>`;
     h += last
       ? `<div class="last"><span>Última · ${fmtDate(last.date)} (${agoTxt(last.date)})${last.week ? ` · S${last.week}` : ''}</span><b>${esc(setsTxt(last))}</b></div>`
@@ -648,7 +726,8 @@ function renderTrain(v) {
     const group = ex.pair ? w.exercises.map((x, k) => k).filter(k => w.exercises[k].pair === ex.pair) : [i];
     group.forEach(k => seen.add(k));
     if (group.length === 1) {
-      html += `<div class="card" data-exi="${i}">${exHead(i, true)}<div class="sets">${setHead(i)}${draft.ex[i].sets.map((s, j) => setRow(i, j)).join('')}</div>
+      const g1 = grpOf(i);
+      html += `<div class="card" data-exi="${i}">${g1 ? `<div class="pairtag" style="margin:0 0 8px">${esc(g1.tag)}</div>${g1.clock ? clockBtn(g1.clock, ex.pair) : ''}` : ''}${exHead(i, !(g1 && g1.clock))}<div class="sets">${setHead(i)}${draft.ex[i].sets.map((s, j) => setRow(i, j)).join('')}</div>
         <button class="addset" data-addset="${i}">+ série</button></div>`;
       return;
     }
@@ -671,13 +750,13 @@ function renderTrain(v) {
   if (f) {
     const lastF = lastFor('Finisher ' + w.id + ' · ' + f.name);
     const fmt = f.weeks && f.weeks[draft.week - 1] ? f.weeks[draft.week - 1] : `${f.format}${f.cap ? ` · cap ${f.cap}` : ''}`;
-    html += `<div class="card fin"><div class="badge">Finisher · opcional</div>
+    html += `<div class="card fin"><div class="badge">${f.main ? 'Treino do dia' : 'Finisher · opcional'}</div>
       <div class="ex-title">${esc(f.name)}</div><div class="fmt"><b style="color:var(--text)">${esc(fmt)}</b> <span class="faint">· semana ${draft.week}</span></div>
       <ul class="mov">${f.movements.map((m, k) => `<li>${f.dice ? `<b class="face">${k + 1}</b>` : ''}${esc(m)}</li>`).join('')}</ul>
       ${f.tip ? `<div class="hint info">💡 <div>${esc(f.tip)}</div></div>` : ''}
       ${f.clock ? `<div style="margin-top:10px">${clockBtn(f.clock, '__fin')}</div>` : ''}
       ${f.dice ? `<button class="btn primary block" data-roll style="margin-top:4px">🎲 Rolar o dado</button><div class="dice-out" id="dice-out">${diceTxt(f)}</div>` : ''}
-      <div class="small muted" style="margin-top:8px">Cansado? Troca por 10 min de esteira ou bike leve e anota em “Como foi”.</div>
+      ${f.main ? '' : '<div class="small muted" style="margin-top:8px">Cansado? Troca por 10 min de esteira ou bike leve e anota em “Como foi”.</div>'}
       ${lastF ? `<div class="last"><span>Última · ${fmtDate(lastF.date)}${lastF.week ? ` · S${lastF.week}` : ''}</span><b>${esc(setsTxt(lastF))}</b>${lastF.notes ? `<span class="faint">“${esc(lastF.notes)}”</span>` : ''}</div>` : ''}
       <div class="fields">
         <div class="field"><label>${({ time: 'Tempo (mm:ss)', rounds: 'Rounds + reps', rolls: 'Rolagens' })[f.score] || 'Resultado'}</label><input data-fin="score" placeholder="${({ time: '11:32', rounds: '4 + 12', rolls: '14' })[f.score] || 'opcional'}" value="${esc(draft.fin.score)}"></div>
@@ -689,12 +768,39 @@ function renderTrain(v) {
   html += `<div class="card"><div class="fields"><div class="field"><label>Data</label><input type="date" data-date value="${draft.date}"></div>
     <div class="field full"><label>Observações do treino</label><input data-notes placeholder="opcional" value="${esc(draft.notes)}"></div></div></div>`;
   if (ph.note) html += `<div class="note">${esc(ph.note)}</div>`;
-  else html += `<div class="note">Descanso nesta semana: ${typeof ph.rest === 'number' ? `${ph.rest}s entre séries` : `principal ${ph.rest.main}s · pares ${ph.rest.comp}s depois de cada rodada · isolados ${ph.rest.iso}s`}. Quando bater o topo das reps com folga, aumenta a carga.</div>`;
-  html += `<div class="row"><button class="btn primary block" id="finish">Concluir treino ✓</button></div>
+  else html += `<div class="note">Descanso nesta semana: ${typeof ph.rest === 'number' ? `${ph.rest}s entre séries` : `principal ${ph.rest.main}s · pares ${ph.rest.comp}s depois de cada rodada · isolados ${ph.rest.iso}s${ph.rest.leg ? ` · agachamento ${ph.rest.leg}s` : ''}`}. Quando bater o topo das reps com folga, aumenta a carga.</div>`;
+  html += `<div class="row"><button class="btn primary block" id="finish">Concluir treino ✓${draft.t0 ? ` · ${Math.max(1, Math.round((Date.now() - draft.t0) / 60000))} min` : ''}</button></div>
     <div class="row" style="margin-top:8px"><button class="btn block" id="discard" style="color:var(--muted)">Descartar rascunho</button></div>`;
   v.innerHTML = html;
 }
 
+// meta do ciclo: o que já foi feito na semana do ciclo (A, B, livre) e quantas semanas fecharam
+function goalCard() {
+  const cw = Math.min(cycleWeekFor(todayISO()), CYCLE_WEEKS);
+  const doneIn = k => new Set(DB.sessions.filter(s => s.date >= CFG.cycleStart && cycleWeekFor(s.date) === k).map(s => s.workout));
+  const closed = k => { const d = doneIn(k); return GOAL.need.every(x => d.has(x)); };
+  const done = doneIn(cw), weeks = Array.from({ length: cw }, (_, i) => i + 1), nClosed = weeks.filter(closed).length;
+  const total = weeks.reduce((t, k) => { const d = doneIn(k); return t + GOAL.need.filter(x => d.has(x)).length; }, 0);
+  const lbl = { A: 'A', B: 'B', L: 'Livre' };
+  return `<div class="card goal"><div class="row"><div class="grow"><div class="k">${esc(GOAL.title)}</div>
+      <div class="gchips">${GOAL.need.map(x => `<span class="gchip ${done.has(x) ? 'on' : ''}">${done.has(x) ? '✓' : '○'} ${lbl[x] || esc(x)}</span>`).join('')}</div></div>
+      <button class="btn sm" data-livre>${showLivre ? 'Fechar' : '+ Treino livre'}</button></div>
+    <div class="small muted" style="margin-top:8px">Semana ${cw}: ${GOAL.need.filter(x => done.has(x)).length} de ${GOAL.need.length} · semanas fechadas: <b>${nClosed}</b> de ${cw} · treinos: <b>${total}</b> de ${GOAL.need.length * CYCLE_WEEKS}</div>
+    ${GOAL.short ? `<div class="small faint" style="margin-top:4px">${esc(GOAL.short)}</div>` : ''}
+    ${showLivre ? `<div class="fields">
+      <div class="field"><label>Tipo</label><select id="lv-tipo">${['Bike', 'Corrida', 'Pedal pra casa', 'Caminhada', 'Outro'].map(x => `<option>${x}</option>`).join('')}</select></div>
+      <div class="field"><label>Minutos</label><input id="lv-min" type="number" inputmode="numeric" placeholder="30"></div>
+      <div class="field"><label>Data</label><input id="lv-date" type="date" value="${todayISO()}"></div>
+      <div class="field full"><label>Como foi</label><input id="lv-notes" placeholder="opcional"></div></div>
+      <button class="btn primary block" data-livre-save style="margin-top:10px">Salvar treino livre</button>` : ''}</div>`;
+}
+function saveLivre() {
+  const date = $('#lv-date').value || todayISO(), min = num($('#lv-min').value), tipo = $('#lv-tipo').value, notes = $('#lv-notes').value.trim();
+  const week = clampWeek(cycleWeekFor(date));
+  DB.sessions.push({ id: uid(), date, ts: new Date(date + 'T12:00:00').getTime() + (Date.now() % 36e5), workout: 'L', week, phase: phaseOf(week).name, cycle: CFG.cycleStart,
+    exercises: [{ key: 'Treino livre · ' + tipo, type: 'wod', sets: [], score: min ? `${min} min` : '', loads: '', notes }], notes: '', ...(min ? { min } : {}) });
+  save(LS_DB, DB); showLivre = false; toast('Treino livre salvo ✓'); render();
+}
 // botão que inicia o relógio de um EMOM, bloco ou finisher
 const clockBtn = (c, key) => `<button class="btn sm block clockbtn" data-clock="${esc(key)}">▶ Iniciar ${c.every ? 'EMOM' : 'relógio'} de ${c.min} min</button>`;
 const diceTxt = f => draft.fin.roll ? `<b>${draft.fin.roll} · ${esc(f.movements[draft.fin.roll - 1])}</b><div class="small faint">${draft.fin.rolls} rolage${draft.fin.rolls === 1 ? 'm' : 'ns'}</div>` : '<span class="faint">Toque pra rolar</span>';
@@ -708,8 +814,8 @@ function renderHistory(v) {
     const m = s.date.slice(0, 7);
     if (m !== month) { month = m; const [y, mo] = m.split('-'); html += `<div class="section">${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+mo - 1]} ${y}</div>`; }
     const vol = volume(s);
-    html += `<details class="card sess"><summary><div class="row"><div class="tag ${s.workout}">${esc(s.workout)}</div>
-      <div><div style="font-weight:650">${weekday(s.date)} ${fmtDateFull(s.date)}</div><div class="meta">${s.week ? `<span class="wk">S${s.week}${s.phase ? ' ' + esc(s.phase) : ''}</span> · ` : ''}${(n => `${n} exercício${n === 1 ? '' : 's'}`)(s.exercises.filter(e => e.type !== 'wod').length)}${vol ? ` · ${kg(vol)} kg de volume` : ''}</div></div></div><span class="faint">›</span></summary>
+    html += `<details class="card sess"><summary><div class="row"><div class="tag ${s.workout}">${s.workout === 'L' ? '🚴' : esc(s.workout)}</div>
+      <div><div style="font-weight:650">${weekday(s.date)} ${fmtDateFull(s.date)}</div><div class="meta">${s.week ? `<span class="wk">S${s.week}${s.phase ? ' ' + esc(s.phase) : ''}</span> · ` : ''}${s.workout === 'L' ? esc(s.exercises.map(e => [e.key.replace('Treino livre · ', ''), e.score].filter(Boolean).join(' · ')).join(', ')) : (n => `${n} exercício${n === 1 ? '' : 's'}`)(s.exercises.filter(e => e.type !== 'wod').length)}${vol ? ` · ${kg(vol)} kg de volume` : ''}${s.min && s.workout !== 'L' ? ` · ${s.min} min` : ''}</div></div></div><span class="faint">›</span></summary>
       <div class="body">`;
     for (const e of s.exercises) html += `<div class="line"><span>${esc(e.key.replace(/^Finisher \w+ · /, '🔥 '))}</span><span class="sets-txt">${esc(setsTxt(e))}${e.notes ? `<br><span class="faint">${esc(e.notes)}</span>` : ''}</span></div>`;
     if (s.notes) html += `<div class="small muted">“${esc(s.notes)}”</div>`;
@@ -842,7 +948,8 @@ function finishWorkout() {
   if (f && (draft.fin.score || draft.fin.loads)) exercises.push({ key: 'Finisher ' + w.id + ' · ' + f.name, type: 'wod', sets: [], score: draft.fin.score.trim(), loads: draft.fin.loads.trim(), notes: draft.fin.notes.trim() });
   if (!exercises.length) { toast('Preencha pelo menos uma série', true); return; }
   if (!confirm(`Salvar ${w.name} de ${fmtDateFull(draft.date)} com ${exercises.length} registro(s)?`)) return;
-  DB.sessions.push({ id: uid(), date: draft.date, ts: new Date(draft.date + 'T12:00:00').getTime() + (Date.now() % 36e5), workout: w.id, week: draft.week, phase: ph.name, cycle: CFG.cycleStart, exercises, notes: draft.notes.trim() });
+  const min = draft.t0 && draft.date === todayISO() ? Math.max(1, Math.round((Date.now() - draft.t0) / 60000)) : null;
+  DB.sessions.push({ id: uid(), date: draft.date, ts: new Date(draft.date + 'T12:00:00').getTime() + (Date.now() % 36e5), workout: w.id, week: draft.week, phase: ph.name, cycle: CFG.cycleStart, exercises, notes: draft.notes.trim(), ...(min ? { min } : {}) });
   save(LS_DB, DB);
   draft = null; localStorage.removeItem(LS_DRAFT);
   stopTimer();
@@ -851,12 +958,12 @@ function finishWorkout() {
 }
 
 function exportCSV() {
-  const rows = [['data', 'treino', 'ciclo', 'semana', 'fase', 'exercicio', 'serie', 'kg', 'reps', 'segundos', 'score', 'cargas', 'obs_exercicio', 'obs_treino']];
+  const rows = [['data', 'treino', 'ciclo', 'semana', 'fase', 'exercicio', 'serie', 'kg', 'reps', 'segundos', 'score', 'cargas', 'obs_exercicio', 'obs_treino', 'min_treino']];
   const q = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
   for (const s of DB.sessions.slice().sort((a, b) => a.ts - b.ts)) for (const e of s.exercises) {
     const head = [s.date, s.workout, s.cycle || '', s.week ?? '', s.phase || ''];
-    if (e.type === 'wod') rows.push([...head, e.key, 1, '', '', '', e.score, e.loads, e.notes || '', s.notes || '']);
-    else e.sets.forEach((st, j) => rows.push([...head, e.key, j + 1, st.w ?? '', st.r ?? '', st.s ?? '', '', '', e.notes || '', s.notes || '']));
+    if (e.type === 'wod') rows.push([...head, e.key, 1, '', '', '', e.score, e.loads, e.notes || '', s.notes || '', s.min ?? '']);
+    else e.sets.forEach((st, j) => rows.push([...head, e.key, j + 1, st.w ?? '', st.r ?? '', st.s ?? '', '', '', e.notes || '', s.notes || '', s.min ?? '']));
   }
   download(`treinos_${todayISO()}.csv`, '﻿' + rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv;charset=utf-8');
 }
@@ -1015,6 +1122,7 @@ function startTimer(sec, label = 'Descanso') {
 }
 // relógio de EMOM (apita a cada minuto e mostra a estação da vez) ou de bloco/finisher (contagem regressiva)
 function startClock(c, name) {
+  if (draft && !draft.t0) { draft.t0 = Date.now(); saveDraft(); }
   startTimer(c.min * 60, `${name} · ${c.min} min`);
   tClock = { every: c.every || 0, stations: c.stations || [], name, idx: 0 };
   if (tClock.every) $('#t-plus').style.display = 'none'; // no EMOM o minuto é fixo
@@ -1025,11 +1133,16 @@ function tick() {
   const left = Math.max(0, tEnd - Date.now());
   if (tClock && tClock.every && left > 0) {
     const per = tClock.every * 1000, el = tTotal * 1000 - left, idx = Math.floor(el / per), n = Math.round(tTotal / tClock.every);
-    const inMin = per - (el % per), st = tClock.stations;
-    if (idx !== tClock.idx) { tClock.idx = idx; beep(1); try { navigator.vibrate && navigator.vibrate(250); } catch (e) {} }
-    $('#t-left').textContent = mmss(Math.ceil(inMin / 1000));
-    $('#t-bar').style.width = (inMin / per * 100) + '%';
-    $('#t-label').innerHTML = `<b style="color:var(--text)">${esc(st.length ? st[idx % st.length] : tClock.name)}</b> · min ${idx + 1}/${n}${st.length && idx + 1 < n ? `<br>depois: ${esc(st[(idx + 1) % st.length])}` : ''}`;
+    const st = tClock.stations, at = k => st.length ? st[k % st.length] : tClock.name;
+    let a = idx, b = idx + 1; // trecho com a mesma estação (no Tabata, 20 s = 2 passos de 10 s)
+    while (a > 0 && at(a - 1) === at(idx)) a--;
+    while (b < n && at(b) === at(idx)) b++;
+    const segLeft = b * per - el, segLen = (b - a) * per;
+    if (idx !== tClock.idx) { const changed = at(idx) !== at(tClock.idx); tClock.idx = idx; if (changed || tClock.every >= 30) { beep(1); try { navigator.vibrate && navigator.vibrate(250); } catch (e) {} } }
+    $('#t-left').textContent = mmss(Math.ceil(segLeft / 1000));
+    $('#t-bar').style.width = (segLeft / segLen * 100) + '%';
+    const pos = tClock.every === 60 ? `min ${idx + 1}/${n}` : tClock.every >= 30 ? `${idx + 1}/${n}` : `faltam ${mmss(Math.ceil(left / 1000))}`;
+    $('#t-label').innerHTML = `<b style="color:var(--text)">${esc(at(idx))}</b> · ${pos}${st.length > 1 && b < n ? `<br>depois: ${esc(at(b))}` : ''}`;
     return;
   }
   const s = Math.ceil(left / 1000);
@@ -1095,15 +1208,15 @@ document.addEventListener('click', e => {
     draft = newDraft(t.dataset.wk); saveDraft(); render(); return;
   }
   if (t.dataset.variant != null) {
-    const i = +t.dataset.variant, ex = planFor(draft.workout, draft.week).exercises[i];
-    const spec = variants(ex).find(x => x.name === t.dataset.name);
-    draft.ex[i] = buildEntry(applyPhase(spec, phaseOf(draft.week))); saveDraft(); render(); return;
+    const i = +t.dataset.variant, w = planFor(draft.workout, draft.week);
+    draft.ex[i] = buildEntry(specFor(w, w.exercises[i], t.dataset.name, phaseOf(draft.week))); saveDraft(); render(); return;
   }
   if (t.dataset.done) {
     const [i, j] = t.dataset.done.split(',').map(Number);
     const d = draft.ex[i]; d.done[j] = !d.done[j];
     const row = t.closest('.set'); row.classList.toggle('done', d.done[j]);
     if (d.done[j]) {
+      if (!draft.t0) draft.t0 = Date.now(); // começo do treino = 1º ✓
       // se reps vazio, assume o placeholder (última vez)
       const s = d.sets[j];
       if (s.r === '' && s.pr !== '' && s.pr != null) { s.r = String(s.pr); row.querySelector('[data-f="r"]').value = s.r; }
@@ -1131,6 +1244,8 @@ document.addEventListener('click', e => {
     d.sets.forEach((s, j) => { if ('w' in s) s.w = String(spec.scheme === 'ramp' ? rampW(top, j, d.sets.length) : spec.scheme === 'topset' && j > 0 ? roundStep(top * spec.backoff.pct) : top); });
     saveDraft(); render(); toast(`${kg(+t.dataset.w)} kg aplicado nas séries`); return;
   }
+  if (t.hasAttribute('data-livre')) { showLivre = !showLivre; render(); return; }
+  if (t.hasAttribute('data-livre-save')) { saveLivre(); return; }
   if (t.dataset.clock != null) {
     const plan = planFor(draft.workout, draft.week), fin = t.dataset.clock === '__fin';
     const c = fin ? plan.finisher && plan.finisher.clock : ((plan.groups || {})[t.dataset.clock] || {}).clock;
