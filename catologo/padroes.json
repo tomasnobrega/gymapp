@@ -1,0 +1,6211 @@
+{
+ "3_4_Sit-Up": {
+  "nome": "3/4 Sit-Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "90_90_Hamstring": {
+  "nome": "90/90 Hamstring",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Ab_Crunch_Machine": {
+  "nome": "Ab Crunch Machine",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Ab_Roller": {
+  "nome": "Ab Roller",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Adductor": {
+  "nome": "Adductor",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Adductor_Groin": {
+  "nome": "Adductor/Groin",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Advanced_Kettlebell_Windmill": {
+  "nome": "Advanced Kettlebell Windmill",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Air_Bike": {
+  "nome": "Air Bike",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "All_Fours_Quad_Stretch": {
+  "nome": "All Fours Quad Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Alternate_Hammer_Curl": {
+  "nome": "Alternate Hammer Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Alternate_Heel_Touchers": {
+  "nome": "Alternate Heel Touchers",
+  "padrao": "core",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Alternate_Incline_Dumbbell_Curl": {
+  "nome": "Alternate Incline Dumbbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Alternate_Leg_Diagonal_Bound": {
+  "nome": "Alternate Leg Diagonal Bound",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Alternating_Cable_Shoulder_Press": {
+  "nome": "Alternating Cable Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Alternating_Deltoid_Raise": {
+  "nome": "Alternating Deltoid Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Alternating_Floor_Press": {
+  "nome": "Alternating Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "beginner"
+ },
+ "Alternating_Hang_Clean": {
+  "nome": "Alternating Hang Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Alternating_Kettlebell_Press": {
+  "nome": "Alternating Kettlebell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Alternating_Kettlebell_Row": {
+  "nome": "Alternating Kettlebell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Alternating_Renegade_Row": {
+  "nome": "Alternating Renegade Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "Ankle_Circles": {
+  "nome": "Ankle Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Ankle_On_The_Knee": {
+  "nome": "Ankle On The Knee",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Anterior_Tibialis-SMR": {
+  "nome": "Anterior Tibialis-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Anti-Gravity_Press": {
+  "nome": "Anti-Gravity Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Aqua_Jogging": {
+  "nome": "Aqua Jogging",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Arm_Circles": {
+  "nome": "Arm Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Arnold_Dumbbell_Press": {
+  "nome": "Arnold Dumbbell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Around_The_Worlds": {
+  "nome": "Around The Worlds",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Atlas_Stone_Trainer": {
+  "nome": "Atlas Stone Trainer",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Atlas_Stones": {
+  "nome": "Atlas Stones",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Axle_Deadlift": {
+  "nome": "Axle Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Back_Flyes_-_With_Bands": {
+  "nome": "Back Flyes - With Bands",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Backward_Drag": {
+  "nome": "Backward Drag",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Backward_Medicine_Ball_Throw": {
+  "nome": "Backward Medicine Ball Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Balance_Board": {
+  "nome": "Balance Board",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Ball_Leg_Curl": {
+  "nome": "Ball Leg Curl",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Band_Assisted_Pull-Up": {
+  "nome": "Band Assisted Pull-Up",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Band_Good_Morning": {
+  "nome": "Band Good Morning",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Band_Good_Morning_Pull_Through": {
+  "nome": "Band Good Morning (Pull Through)",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Band_Hip_Adductions": {
+  "nome": "Band Hip Adductions",
+  "padrao": "adutor_abdutor",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Band_Pull_Apart": {
+  "nome": "Band Pull Apart",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Band_Skull_Crusher": {
+  "nome": "Band Skull Crusher",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Barbell_Ab_Rollout": {
+  "nome": "Barbell Ab Rollout",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Ab_Rollout_-_On_Knees": {
+  "nome": "Barbell Ab Rollout - On Knees",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Barbell_Bench_Press_-_Medium_Grip": {
+  "nome": "Barbell Bench Press - Medium Grip",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Curl": {
+  "nome": "Barbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Curls_Lying_Against_An_Incline": {
+  "nome": "Barbell Curls Lying Against An Incline",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Deadlift": {
+  "nome": "Barbell Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Full_Squat": {
+  "nome": "Barbell Full Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Glute_Bridge": {
+  "nome": "Barbell Glute Bridge",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Guillotine_Bench_Press": {
+  "nome": "Barbell Guillotine Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Hack_Squat": {
+  "nome": "Barbell Hack Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Hip_Thrust": {
+  "nome": "Barbell Hip Thrust",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Incline_Bench_Press_-_Medium_Grip": {
+  "nome": "Barbell Incline Bench Press - Medium Grip",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Incline_Shoulder_Raise": {
+  "nome": "Barbell Incline Shoulder Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Lunge": {
+  "nome": "Barbell Lunge",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Rear_Delt_Row": {
+  "nome": "Barbell Rear Delt Row",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Rollout_from_Bench": {
+  "nome": "Barbell Rollout from Bench",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Seated_Calf_Raise": {
+  "nome": "Barbell Seated Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Shoulder_Press": {
+  "nome": "Barbell Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Shrug": {
+  "nome": "Barbell Shrug",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Shrug_Behind_The_Back": {
+  "nome": "Barbell Shrug Behind The Back",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Side_Bend": {
+  "nome": "Barbell Side Bend",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Side_Split_Squat": {
+  "nome": "Barbell Side Split Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Squat": {
+  "nome": "Barbell Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Barbell_Squat_To_A_Bench": {
+  "nome": "Barbell Squat To A Bench",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Barbell_Step_Ups": {
+  "nome": "Barbell Step Ups",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Barbell_Walking_Lunge": {
+  "nome": "Barbell Walking Lunge",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Battling_Ropes": {
+  "nome": "Battling Ropes",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Bear_Crawl_Sled_Drags": {
+  "nome": "Bear Crawl Sled Drags",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Behind_Head_Chest_Stretch": {
+  "nome": "Behind Head Chest Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Bench_Dips": {
+  "nome": "Bench Dips",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Bench_Jump": {
+  "nome": "Bench Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Bench_Press_-_Powerlifting": {
+  "nome": "Bench Press - Powerlifting",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Bench_Press_-_With_Bands": {
+  "nome": "Bench Press - With Bands",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Bench_Press_with_Chains": {
+  "nome": "Bench Press with Chains",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Bench_Sprint": {
+  "nome": "Bench Sprint",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Bent-Arm_Barbell_Pullover": {
+  "nome": "Bent-Arm Barbell Pullover",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Bent-Arm_Dumbbell_Pullover": {
+  "nome": "Bent-Arm Dumbbell Pullover",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Bent-Knee_Hip_Raise": {
+  "nome": "Bent-Knee Hip Raise",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Bent_Over_Barbell_Row": {
+  "nome": "Bent Over Barbell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": {
+  "nome": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Bent_Over_Low-Pulley_Side_Lateral": {
+  "nome": "Bent Over Low-Pulley Side Lateral",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Bent_Over_One-Arm_Long_Bar_Row": {
+  "nome": "Bent Over One-Arm Long Bar Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Bent_Over_Two-Arm_Long_Bar_Row": {
+  "nome": "Bent Over Two-Arm Long Bar Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Bent_Over_Two-Dumbbell_Row": {
+  "nome": "Bent Over Two-Dumbbell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Bent_Over_Two-Dumbbell_Row_With_Palms_In": {
+  "nome": "Bent Over Two-Dumbbell Row With Palms In",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Bent_Press": {
+  "nome": "Bent Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "Bicycling": {
+  "nome": "Bicycling",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Bicycling_Stationary": {
+  "nome": "Bicycling, Stationary",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Board_Press": {
+  "nome": "Board Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Body-Up": {
+  "nome": "Body-Up",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Body_Tricep_Press": {
+  "nome": "Body Tricep Press",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Bodyweight_Flyes": {
+  "nome": "Bodyweight Flyes",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "intermediate"
+ },
+ "Bodyweight_Mid_Row": {
+  "nome": "Bodyweight Mid Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Bodyweight_Squat": {
+  "nome": "Bodyweight Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Bodyweight_Walking_Lunge": {
+  "nome": "Bodyweight Walking Lunge",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Bosu_Ball_Cable_Crunch_With_Side_Bends": {
+  "nome": "Bosu Ball Cable Crunch With Side Bends",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Bottoms-Up_Clean_From_The_Hang_Position": {
+  "nome": "Bottoms-Up Clean From The Hang Position",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Bottoms_Up": {
+  "nome": "Bottoms Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Box_Jump_Multiple_Response": {
+  "nome": "Box Jump (Multiple Response)",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Box_Skip": {
+  "nome": "Box Skip",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Box_Squat": {
+  "nome": "Box Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Box_Squat_with_Bands": {
+  "nome": "Box Squat with Bands",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Box_Squat_with_Chains": {
+  "nome": "Box Squat with Chains",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Brachialis-SMR": {
+  "nome": "Brachialis-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Bradford_Rocky_Presses": {
+  "nome": "Bradford/Rocky Presses",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Burpees": {
+  "nome": "Burpees",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Butt-Ups": {
+  "nome": "Butt-Ups",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Butt_Lift_Bridge": {
+  "nome": "Butt Lift (Bridge)",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Butterfly": {
+  "nome": "Butterfly",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Cable_Chest_Press": {
+  "nome": "Cable Chest Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Crossover": {
+  "nome": "Cable Crossover",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Crunch": {
+  "nome": "Cable Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Deadlifts": {
+  "nome": "Cable Deadlifts",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Hammer_Curls_-_Rope_Attachment": {
+  "nome": "Cable Hammer Curls - Rope Attachment",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Hip_Adduction": {
+  "nome": "Cable Hip Adduction",
+  "padrao": "adutor_abdutor",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Incline_Pushdown": {
+  "nome": "Cable Incline Pushdown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Incline_Triceps_Extension": {
+  "nome": "Cable Incline Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Internal_Rotation": {
+  "nome": "Cable Internal Rotation",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Iron_Cross": {
+  "nome": "Cable Iron Cross",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Judo_Flip": {
+  "nome": "Cable Judo Flip",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Lying_Triceps_Extension": {
+  "nome": "Cable Lying Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_One_Arm_Tricep_Extension": {
+  "nome": "Cable One Arm Tricep Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Preacher_Curl": {
+  "nome": "Cable Preacher Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Rear_Delt_Fly": {
+  "nome": "Cable Rear Delt Fly",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Reverse_Crunch": {
+  "nome": "Cable Reverse Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Rope_Overhead_Triceps_Extension": {
+  "nome": "Cable Rope Overhead Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Rope_Rear-Delt_Rows": {
+  "nome": "Cable Rope Rear-Delt Rows",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Russian_Twists": {
+  "nome": "Cable Russian Twists",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Seated_Crunch": {
+  "nome": "Cable Seated Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Seated_Lateral_Raise": {
+  "nome": "Cable Seated Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Shoulder_Press": {
+  "nome": "Cable Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Shrugs": {
+  "nome": "Cable Shrugs",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Cable_Wrist_Curl": {
+  "nome": "Cable Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Calf-Machine_Shoulder_Shrug": {
+  "nome": "Calf-Machine Shoulder Shrug",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Calf_Press": {
+  "nome": "Calf Press",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Calf_Press_On_The_Leg_Press_Machine": {
+  "nome": "Calf Press On The Leg Press Machine",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Calf_Raise_On_A_Dumbbell": {
+  "nome": "Calf Raise On A Dumbbell",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Calf_Raises_-_With_Bands": {
+  "nome": "Calf Raises - With Bands",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Calf_Stretch_Elbows_Against_Wall": {
+  "nome": "Calf Stretch Elbows Against Wall",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Calf_Stretch_Hands_Against_Wall": {
+  "nome": "Calf Stretch Hands Against Wall",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Calves-SMR": {
+  "nome": "Calves-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Car_Deadlift": {
+  "nome": "Car Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Car_Drivers": {
+  "nome": "Car Drivers",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Carioca_Quick_Step": {
+  "nome": "Carioca Quick Step",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Cat_Stretch": {
+  "nome": "Cat Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Catch_and_Overhead_Throw": {
+  "nome": "Catch and Overhead Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Chain_Handle_Extension": {
+  "nome": "Chain Handle Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Chain_Press": {
+  "nome": "Chain Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Chair_Leg_Extended_Stretch": {
+  "nome": "Chair Leg Extended Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Chair_Lower_Back_Stretch": {
+  "nome": "Chair Lower Back Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Chair_Squat": {
+  "nome": "Chair Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Chair_Upper_Body_Stretch": {
+  "nome": "Chair Upper Body Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Chest_And_Front_Of_Shoulder_Stretch": {
+  "nome": "Chest And Front Of Shoulder Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Chest_Push_from_3_point_stance": {
+  "nome": "Chest Push from 3 point stance",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Chest_Push_multiple_response": {
+  "nome": "Chest Push (multiple response)",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Chest_Push_single_response": {
+  "nome": "Chest Push (single response)",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Chest_Push_with_Run_Release": {
+  "nome": "Chest Push with Run Release",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Chest_Stretch_on_Stability_Ball": {
+  "nome": "Chest Stretch on Stability Ball",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Childs_Pose": {
+  "nome": "Child's Pose",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Chin-Up": {
+  "nome": "Chin-Up",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Chin_To_Chest_Stretch": {
+  "nome": "Chin To Chest Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Circus_Bell": {
+  "nome": "Circus Bell",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Clean": {
+  "nome": "Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Clean_Deadlift": {
+  "nome": "Clean Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Clean_Pull": {
+  "nome": "Clean Pull",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Clean_Shrug": {
+  "nome": "Clean Shrug",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Clean_and_Jerk": {
+  "nome": "Clean and Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Clean_and_Press": {
+  "nome": "Clean and Press",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Clean_from_Blocks": {
+  "nome": "Clean from Blocks",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Clock_Push-Up": {
+  "nome": "Clock Push-Up",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Close-Grip_Barbell_Bench_Press": {
+  "nome": "Close-Grip Barbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Close-Grip_Dumbbell_Press": {
+  "nome": "Close-Grip Dumbbell Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Close-Grip_EZ-Bar_Curl_with_Band": {
+  "nome": "Close-Grip EZ-Bar Curl with Band",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "beginner"
+ },
+ "Close-Grip_EZ-Bar_Press": {
+  "nome": "Close-Grip EZ-Bar Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "beginner"
+ },
+ "Close-Grip_EZ_Bar_Curl": {
+  "nome": "Close-Grip EZ Bar Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Close-Grip_Front_Lat_Pulldown": {
+  "nome": "Close-Grip Front Lat Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Close-Grip_Push-Up_off_of_a_Dumbbell": {
+  "nome": "Close-Grip Push-Up off of a Dumbbell",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Close-Grip_Standing_Barbell_Curl": {
+  "nome": "Close-Grip Standing Barbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Cocoons": {
+  "nome": "Cocoons",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Conans_Wheel": {
+  "nome": "Conan's Wheel",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Concentration_Curls": {
+  "nome": "Concentration Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Cross-Body_Crunch": {
+  "nome": "Cross-Body Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Cross_Body_Hammer_Curl": {
+  "nome": "Cross Body Hammer Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Cross_Over_-_With_Bands": {
+  "nome": "Cross Over - With Bands",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Crossover_Reverse_Lunge": {
+  "nome": "Crossover Reverse Lunge",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Crucifix": {
+  "nome": "Crucifix",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Crunch_-_Hands_Overhead": {
+  "nome": "Crunch - Hands Overhead",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Crunch_-_Legs_On_Exercise_Ball": {
+  "nome": "Crunch - Legs On Exercise Ball",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Crunches": {
+  "nome": "Crunches",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Cuban_Press": {
+  "nome": "Cuban Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dancers_Stretch": {
+  "nome": "Dancer's Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Dead_Bug": {
+  "nome": "Dead Bug",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Deadlift_with_Bands": {
+  "nome": "Deadlift with Bands",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Deadlift_with_Chains": {
+  "nome": "Deadlift with Chains",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Decline_Barbell_Bench_Press": {
+  "nome": "Decline Barbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Decline_Close-Grip_Bench_To_Skull_Crusher": {
+  "nome": "Decline Close-Grip Bench To Skull Crusher",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Decline_Crunch": {
+  "nome": "Decline Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Decline_Dumbbell_Bench_Press": {
+  "nome": "Decline Dumbbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Decline_Dumbbell_Flyes": {
+  "nome": "Decline Dumbbell Flyes",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Decline_Dumbbell_Triceps_Extension": {
+  "nome": "Decline Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Decline_EZ_Bar_Triceps_Extension": {
+  "nome": "Decline EZ Bar Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Decline_Oblique_Crunch": {
+  "nome": "Decline Oblique Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Decline_Push-Up": {
+  "nome": "Decline Push-Up",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Decline_Reverse_Crunch": {
+  "nome": "Decline Reverse Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Decline_Smith_Press": {
+  "nome": "Decline Smith Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Deficit_Deadlift": {
+  "nome": "Deficit Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Depth_Jump_Leap": {
+  "nome": "Depth Jump Leap",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Dip_Machine": {
+  "nome": "Dip Machine",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Dips_-_Chest_Version": {
+  "nome": "Dips - Chest Version",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Dips_-_Triceps_Version": {
+  "nome": "Dips - Triceps Version",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Donkey_Calf_Raises": {
+  "nome": "Donkey Calf Raises",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Double_Kettlebell_Alternating_Hang_Clean": {
+  "nome": "Double Kettlebell Alternating Hang Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Double_Kettlebell_Jerk": {
+  "nome": "Double Kettlebell Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Double_Kettlebell_Push_Press": {
+  "nome": "Double Kettlebell Push Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Double_Kettlebell_Snatch": {
+  "nome": "Double Kettlebell Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "Double_Kettlebell_Windmill": {
+  "nome": "Double Kettlebell Windmill",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Double_Leg_Butt_Kick": {
+  "nome": "Double Leg Butt Kick",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Downward_Facing_Balance": {
+  "nome": "Downward Facing Balance",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "intermediate"
+ },
+ "Drag_Curl": {
+  "nome": "Drag Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Drop_Push": {
+  "nome": "Drop Push",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Alternate_Bicep_Curl": {
+  "nome": "Dumbbell Alternate Bicep Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Bench_Press": {
+  "nome": "Dumbbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Bench_Press_with_Neutral_Grip": {
+  "nome": "Dumbbell Bench Press with Neutral Grip",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Bicep_Curl": {
+  "nome": "Dumbbell Bicep Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Clean": {
+  "nome": "Dumbbell Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Floor_Press": {
+  "nome": "Dumbbell Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Flyes": {
+  "nome": "Dumbbell Flyes",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Incline_Row": {
+  "nome": "Dumbbell Incline Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Incline_Shoulder_Raise": {
+  "nome": "Dumbbell Incline Shoulder Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Lunges": {
+  "nome": "Dumbbell Lunges",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": {
+  "nome": "Dumbbell Lying One-Arm Rear Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Lying_Pronation": {
+  "nome": "Dumbbell Lying Pronation",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Lying_Rear_Lateral_Raise": {
+  "nome": "Dumbbell Lying Rear Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Lying_Supination": {
+  "nome": "Dumbbell Lying Supination",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_One-Arm_Shoulder_Press": {
+  "nome": "Dumbbell One-Arm Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_One-Arm_Triceps_Extension": {
+  "nome": "Dumbbell One-Arm Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_One-Arm_Upright_Row": {
+  "nome": "Dumbbell One-Arm Upright Row",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Prone_Incline_Curl": {
+  "nome": "Dumbbell Prone Incline Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Raise": {
+  "nome": "Dumbbell Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Rear_Lunge": {
+  "nome": "Dumbbell Rear Lunge",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Scaption": {
+  "nome": "Dumbbell Scaption",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Seated_Box_Jump": {
+  "nome": "Dumbbell Seated Box Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Seated_One-Leg_Calf_Raise": {
+  "nome": "Dumbbell Seated One-Leg Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Shoulder_Press": {
+  "nome": "Dumbbell Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Shrug": {
+  "nome": "Dumbbell Shrug",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Side_Bend": {
+  "nome": "Dumbbell Side Bend",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Squat": {
+  "nome": "Dumbbell Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dumbbell_Squat_To_A_Bench": {
+  "nome": "Dumbbell Squat To A Bench",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Step_Ups": {
+  "nome": "Dumbbell Step Ups",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Dumbbell_Tricep_Extension_-Pronated_Grip": {
+  "nome": "Dumbbell Tricep Extension -Pronated Grip",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Dynamic_Back_Stretch": {
+  "nome": "Dynamic Back Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Dynamic_Chest_Stretch": {
+  "nome": "Dynamic Chest Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "EZ-Bar_Curl": {
+  "nome": "EZ-Bar Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "beginner"
+ },
+ "EZ-Bar_Skullcrusher": {
+  "nome": "EZ-Bar Skullcrusher",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "beginner"
+ },
+ "Elbow_Circles": {
+  "nome": "Elbow Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Elbow_to_Knee": {
+  "nome": "Elbow to Knee",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Elbows_Back": {
+  "nome": "Elbows Back",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Elevated_Back_Lunge": {
+  "nome": "Elevated Back Lunge",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Elevated_Cable_Rows": {
+  "nome": "Elevated Cable Rows",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Elliptical_Trainer": {
+  "nome": "Elliptical Trainer",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Exercise_Ball_Crunch": {
+  "nome": "Exercise Ball Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Exercise_Ball_Pull-In": {
+  "nome": "Exercise Ball Pull-In",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Extended_Range_One-Arm_Kettlebell_Floor_Press": {
+  "nome": "Extended Range One-Arm Kettlebell Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "beginner"
+ },
+ "External_Rotation": {
+  "nome": "External Rotation",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "External_Rotation_with_Band": {
+  "nome": "External Rotation with Band",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "External_Rotation_with_Cable": {
+  "nome": "External Rotation with Cable",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Face_Pull": {
+  "nome": "Face Pull",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Fan_Bike": {
+  "nome": "Fan Bike",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Farmers_Walk": {
+  "nome": "Farmer's Walk",
+  "padrao": "carregamento",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Fast_Skipping": {
+  "nome": "Fast Skipping",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Finger_Curls": {
+  "nome": "Finger Curls",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Flat_Bench_Cable_Flyes": {
+  "nome": "Flat Bench Cable Flyes",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Flat_Bench_Leg_Pull-In": {
+  "nome": "Flat Bench Leg Pull-In",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Flat_Bench_Lying_Leg_Raise": {
+  "nome": "Flat Bench Lying Leg Raise",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Flexor_Incline_Dumbbell_Curls": {
+  "nome": "Flexor Incline Dumbbell Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Floor_Glute-Ham_Raise": {
+  "nome": "Floor Glute-Ham Raise",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Floor_Press": {
+  "nome": "Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Floor_Press_with_Chains": {
+  "nome": "Floor Press with Chains",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Flutter_Kicks": {
+  "nome": "Flutter Kicks",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Foot-SMR": {
+  "nome": "Foot-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Forward_Drag_with_Press": {
+  "nome": "Forward Drag with Press",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Frankenstein_Squat": {
+  "nome": "Frankenstein Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Freehand_Jump_Squat": {
+  "nome": "Freehand Jump Squat",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Frog_Hops": {
+  "nome": "Frog Hops",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Frog_Sit-Ups": {
+  "nome": "Frog Sit-Ups",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Front_Barbell_Squat": {
+  "nome": "Front Barbell Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Front_Barbell_Squat_To_A_Bench": {
+  "nome": "Front Barbell Squat To A Bench",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Front_Box_Jump": {
+  "nome": "Front Box Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Front_Cable_Raise": {
+  "nome": "Front Cable Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Front_Cone_Hops_or_hurdle_hops": {
+  "nome": "Front Cone Hops (or hurdle hops)",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Front_Dumbbell_Raise": {
+  "nome": "Front Dumbbell Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Front_Incline_Dumbbell_Raise": {
+  "nome": "Front Incline Dumbbell Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Front_Leg_Raises": {
+  "nome": "Front Leg Raises",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Front_Plate_Raise": {
+  "nome": "Front Plate Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Front_Raise_And_Pullover": {
+  "nome": "Front Raise And Pullover",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Front_Squat_Clean_Grip": {
+  "nome": "Front Squat (Clean Grip)",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Front_Squats_With_Two_Kettlebells": {
+  "nome": "Front Squats With Two Kettlebells",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Front_Two-Dumbbell_Raise": {
+  "nome": "Front Two-Dumbbell Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Full_Range-Of-Motion_Lat_Pulldown": {
+  "nome": "Full Range-Of-Motion Lat Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Gironda_Sternum_Chins": {
+  "nome": "Gironda Sternum Chins",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Glute_Ham_Raise": {
+  "nome": "Glute Ham Raise",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Glute_Kickback": {
+  "nome": "Glute Kickback",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Goblet_Squat": {
+  "nome": "Goblet Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "beginner"
+ },
+ "Good_Morning": {
+  "nome": "Good Morning",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Good_Morning_off_Pins": {
+  "nome": "Good Morning off Pins",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Gorilla_Chin_Crunch": {
+  "nome": "Gorilla Chin/Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Groin_and_Back_Stretch": {
+  "nome": "Groin and Back Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Groiners": {
+  "nome": "Groiners",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Hack_Squat": {
+  "nome": "Hack Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Hammer_Curls": {
+  "nome": "Hammer Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Hammer_Grip_Incline_DB_Bench_Press": {
+  "nome": "Hammer Grip Incline DB Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Hamstring-SMR": {
+  "nome": "Hamstring-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "beginner"
+ },
+ "Hamstring_Stretch": {
+  "nome": "Hamstring Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Handstand_Push-Ups": {
+  "nome": "Handstand Push-Ups",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Hang_Clean": {
+  "nome": "Hang Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Hang_Clean_-_Below_the_Knees": {
+  "nome": "Hang Clean - Below the Knees",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Hang_Snatch": {
+  "nome": "Hang Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Hang_Snatch_-_Below_Knees": {
+  "nome": "Hang Snatch - Below Knees",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Hanging_Bar_Good_Morning": {
+  "nome": "Hanging Bar Good Morning",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Hanging_Leg_Raise": {
+  "nome": "Hanging Leg Raise",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Hanging_Pike": {
+  "nome": "Hanging Pike",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Heaving_Snatch_Balance": {
+  "nome": "Heaving Snatch Balance",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Heavy_Bag_Thrust": {
+  "nome": "Heavy Bag Thrust",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "High_Cable_Curls": {
+  "nome": "High Cable Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Hip_Circles_prone": {
+  "nome": "Hip Circles (prone)",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Hip_Extension_with_Bands": {
+  "nome": "Hip Extension with Bands",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Hip_Flexion_with_Band": {
+  "nome": "Hip Flexion with Band",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Hip_Lift_with_Band": {
+  "nome": "Hip Lift with Band",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Hug_A_Ball": {
+  "nome": "Hug A Ball",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Hug_Knees_To_Chest": {
+  "nome": "Hug Knees To Chest",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Hurdle_Hops": {
+  "nome": "Hurdle Hops",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Hyperextensions_Back_Extensions": {
+  "nome": "Hyperextensions (Back Extensions)",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Hyperextensions_With_No_Hyperextension_Bench": {
+  "nome": "Hyperextensions With No Hyperextension Bench",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "IT_Band_and_Glute_Stretch": {
+  "nome": "IT Band and Glute Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Iliotibial_Tract-SMR": {
+  "nome": "Iliotibial Tract-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Inchworm": {
+  "nome": "Inchworm",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Incline_Barbell_Triceps_Extension": {
+  "nome": "Incline Barbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Incline_Bench_Pull": {
+  "nome": "Incline Bench Pull",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Incline_Cable_Chest_Press": {
+  "nome": "Incline Cable Chest Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Incline_Cable_Flye": {
+  "nome": "Incline Cable Flye",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Incline_Dumbbell_Bench_With_Palms_Facing_In": {
+  "nome": "Incline Dumbbell Bench With Palms Facing In",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Dumbbell_Curl": {
+  "nome": "Incline Dumbbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Dumbbell_Flyes": {
+  "nome": "Incline Dumbbell Flyes",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Dumbbell_Flyes_-_With_A_Twist": {
+  "nome": "Incline Dumbbell Flyes - With A Twist",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Dumbbell_Press": {
+  "nome": "Incline Dumbbell Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Hammer_Curls": {
+  "nome": "Incline Hammer Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Inner_Biceps_Curl": {
+  "nome": "Incline Inner Biceps Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Incline_Push-Up": {
+  "nome": "Incline Push-Up",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Incline_Push-Up_Close-Grip": {
+  "nome": "Incline Push-Up Close-Grip",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Incline_Push-Up_Depth_Jump": {
+  "nome": "Incline Push-Up Depth Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Incline_Push-Up_Medium": {
+  "nome": "Incline Push-Up Medium",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Incline_Push-Up_Reverse_Grip": {
+  "nome": "Incline Push-Up Reverse Grip",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Incline_Push-Up_Wide": {
+  "nome": "Incline Push-Up Wide",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Intermediate_Groin_Stretch": {
+  "nome": "Intermediate Groin Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Intermediate_Hip_Flexor_and_Quad_Stretch": {
+  "nome": "Intermediate Hip Flexor and Quad Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Internal_Rotation_with_Band": {
+  "nome": "Internal Rotation with Band",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Inverted_Row": {
+  "nome": "Inverted Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Inverted_Row_with_Straps": {
+  "nome": "Inverted Row with Straps",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Iron_Cross": {
+  "nome": "Iron Cross",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Iron_Crosses_stretch": {
+  "nome": "Iron Crosses (stretch)",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Isometric_Chest_Squeezes": {
+  "nome": "Isometric Chest Squeezes",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Isometric_Neck_Exercise_-_Front_And_Back": {
+  "nome": "Isometric Neck Exercise - Front And Back",
+  "padrao": "pescoco",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Isometric_Neck_Exercise_-_Sides": {
+  "nome": "Isometric Neck Exercise - Sides",
+  "padrao": "pescoco",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Isometric_Wipers": {
+  "nome": "Isometric Wipers",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "JM_Press": {
+  "nome": "JM Press",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Jackknife_Sit-Up": {
+  "nome": "Jackknife Sit-Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Janda_Sit-Up": {
+  "nome": "Janda Sit-Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Jefferson_Squats": {
+  "nome": "Jefferson Squats",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Jerk_Balance": {
+  "nome": "Jerk Balance",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Jerk_Dip_Squat": {
+  "nome": "Jerk Dip Squat",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Jogging_Treadmill": {
+  "nome": "Jogging, Treadmill",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Jumping_Jacks": {
+  "nome": "Jumping Jacks",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Keg_Load": {
+  "nome": "Keg Load",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Arnold_Press": {
+  "nome": "Kettlebell Arnold Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Dead_Clean": {
+  "nome": "Kettlebell Dead Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Figure_8": {
+  "nome": "Kettlebell Figure 8",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Halo": {
+  "nome": "Kettlebell Halo",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "beginner"
+ },
+ "Kettlebell_Halo_With_Overhead_Extension": {
+  "nome": "Kettlebell Halo with Overhead Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Hang_Clean": {
+  "nome": "Kettlebell Hang Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_One-Legged_Deadlift": {
+  "nome": "Kettlebell One-Legged Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Overhead_Triceps_Extension": {
+  "nome": "Kettlebell Overhead Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "beginner"
+ },
+ "Kettlebell_Pass_Between_The_Legs": {
+  "nome": "Kettlebell Pass Between The Legs",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Pirate_Ships": {
+  "nome": "Kettlebell Pirate Ships",
+  "padrao": "outro",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "beginner"
+ },
+ "Kettlebell_Pistol_Squat": {
+  "nome": "Kettlebell Pistol Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "Kettlebell_Seated_Press": {
+  "nome": "Kettlebell Seated Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Seesaw_Press": {
+  "nome": "Kettlebell Seesaw Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Sumo_High_Pull": {
+  "nome": "Kettlebell Sumo High Pull",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Thruster": {
+  "nome": "Kettlebell Thruster",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Turkish_Get-Up_Lunge_style": {
+  "nome": "Kettlebell Turkish Get-Up (Lunge style)",
+  "padrao": "core",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Turkish_Get-Up_Squat_style": {
+  "nome": "Kettlebell Turkish Get-Up (Squat style)",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kettlebell_Windmill": {
+  "nome": "Kettlebell Windmill",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Kickboard_Swimming": {
+  "nome": "Kickboard Swimming",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Kipping_Muscle_Up": {
+  "nome": "Kipping Muscle Up",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Knee_Across_The_Body": {
+  "nome": "Knee Across The Body",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Knee_Circles": {
+  "nome": "Knee Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Knee_Hip_Raise_On_Parallel_Bars": {
+  "nome": "Knee/Hip Raise On Parallel Bars",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Knee_Tuck_Jump": {
+  "nome": "Knee Tuck Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Kneeling_Arm_Drill": {
+  "nome": "Kneeling Arm Drill",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists": {
+  "nome": "Kneeling Cable Crunch With Alternating Oblique Twists",
+  "padrao": "core",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Kneeling_Cable_Triceps_Extension": {
+  "nome": "Kneeling Cable Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Kneeling_Forearm_Stretch": {
+  "nome": "Kneeling Forearm Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Kneeling_High_Pulley_Row": {
+  "nome": "Kneeling High Pulley Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Kneeling_Hip_Flexor": {
+  "nome": "Kneeling Hip Flexor",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Kneeling_Jump_Squat": {
+  "nome": "Kneeling Jump Squat",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Kneeling_Single-Arm_High_Pulley_Row": {
+  "nome": "Kneeling Single-Arm High Pulley Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Kneeling_Squat": {
+  "nome": "Kneeling Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Landmine_180s": {
+  "nome": "Landmine 180's",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Landmine_Linear_Jammer": {
+  "nome": "Landmine Linear Jammer",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Lateral_Bound": {
+  "nome": "Lateral Bound",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Lateral_Box_Jump": {
+  "nome": "Lateral Box Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Lateral_Cone_Hops": {
+  "nome": "Lateral Cone Hops",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Lateral_Raise_-_With_Bands": {
+  "nome": "Lateral Raise - With Bands",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Latissimus_Dorsi-SMR": {
+  "nome": "Latissimus Dorsi-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "beginner"
+ },
+ "Leg-Over_Floor_Press": {
+  "nome": "Leg-Over Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Leg-Up_Hamstring_Stretch": {
+  "nome": "Leg-Up Hamstring Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Leg_Extensions": {
+  "nome": "Leg Extensions",
+  "padrao": "isolamento_quadriceps",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leg_Lift": {
+  "nome": "Leg Lift",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Leg_Press": {
+  "nome": "Leg Press",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leg_Pull-In": {
+  "nome": "Leg Pull-In",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Leverage_Chest_Press": {
+  "nome": "Leverage Chest Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_Deadlift": {
+  "nome": "Leverage Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_Decline_Chest_Press": {
+  "nome": "Leverage Decline Chest Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_High_Row": {
+  "nome": "Leverage High Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_Incline_Chest_Press": {
+  "nome": "Leverage Incline Chest Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_Iso_Row": {
+  "nome": "Leverage Iso Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_Shoulder_Press": {
+  "nome": "Leverage Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Leverage_Shrug": {
+  "nome": "Leverage Shrug",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Linear_3-Part_Start_Technique": {
+  "nome": "Linear 3-Part Start Technique",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Linear_Acceleration_Wall_Drill": {
+  "nome": "Linear Acceleration Wall Drill",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Linear_Depth_Jump": {
+  "nome": "Linear Depth Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Log_Lift": {
+  "nome": "Log Lift",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "London_Bridges": {
+  "nome": "London Bridges",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Looking_At_Ceiling": {
+  "nome": "Looking At Ceiling",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Low_Cable_Crossover": {
+  "nome": "Low Cable Crossover",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Low_Cable_Triceps_Extension": {
+  "nome": "Low Cable Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Low_Pulley_Row_To_Neck": {
+  "nome": "Low Pulley Row To Neck",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Lower_Back-SMR": {
+  "nome": "Lower Back-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "beginner"
+ },
+ "Lower_Back_Curl": {
+  "nome": "Lower Back Curl",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Lunge_Pass_Through": {
+  "nome": "Lunge Pass Through",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Lunge_Sprint": {
+  "nome": "Lunge Sprint",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Lying_Bent_Leg_Groin": {
+  "nome": "Lying Bent Leg Groin",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Lying_Cable_Curl": {
+  "nome": "Lying Cable Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Lying_Cambered_Barbell_Row": {
+  "nome": "Lying Cambered Barbell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Lying_Close-Grip_Bar_Curl_On_High_Pulley": {
+  "nome": "Lying Close-Grip Bar Curl On High Pulley",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": {
+  "nome": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin": {
+  "nome": "Lying Close-Grip Barbell Triceps Press To Chin",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "intermediate"
+ },
+ "Lying_Crossover": {
+  "nome": "Lying Crossover",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Lying_Dumbbell_Tricep_Extension": {
+  "nome": "Lying Dumbbell Tricep Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Lying_Face_Down_Plate_Neck_Resistance": {
+  "nome": "Lying Face Down Plate Neck Resistance",
+  "padrao": "pescoco",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Lying_Face_Up_Plate_Neck_Resistance": {
+  "nome": "Lying Face Up Plate Neck Resistance",
+  "padrao": "pescoco",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Lying_Glute": {
+  "nome": "Lying Glute",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Lying_Hamstring": {
+  "nome": "Lying Hamstring",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Lying_High_Bench_Barbell_Curl": {
+  "nome": "Lying High Bench Barbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Lying_Leg_Curls": {
+  "nome": "Lying Leg Curls",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Lying_Machine_Squat": {
+  "nome": "Lying Machine Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Lying_One-Arm_Lateral_Raise": {
+  "nome": "Lying One-Arm Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Lying_Prone_Quadriceps": {
+  "nome": "Lying Prone Quadriceps",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Lying_Rear_Delt_Raise": {
+  "nome": "Lying Rear Delt Raise",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Lying_Supine_Dumbbell_Curl": {
+  "nome": "Lying Supine Dumbbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Lying_T-Bar_Row": {
+  "nome": "Lying T-Bar Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Lying_Triceps_Press": {
+  "nome": "Lying Triceps Press",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "intermediate"
+ },
+ "Machine_Bench_Press": {
+  "nome": "Machine Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Machine_Bicep_Curl": {
+  "nome": "Machine Bicep Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Machine_Preacher_Curls": {
+  "nome": "Machine Preacher Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Machine_Shoulder_Military_Press": {
+  "nome": "Machine Shoulder (Military) Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Machine_Triceps_Extension": {
+  "nome": "Machine Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Medicine_Ball_Chest_Pass": {
+  "nome": "Medicine Ball Chest Pass",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Medicine_Ball_Full_Twist": {
+  "nome": "Medicine Ball Full Twist",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Medicine_Ball_Scoop_Throw": {
+  "nome": "Medicine Ball Scoop Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Middle_Back_Shrug": {
+  "nome": "Middle Back Shrug",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Middle_Back_Stretch": {
+  "nome": "Middle Back Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Mixed_Grip_Chin": {
+  "nome": "Mixed Grip Chin",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Monster_Walk": {
+  "nome": "Monster Walk",
+  "padrao": "adutor_abdutor",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Mountain_Climbers": {
+  "nome": "Mountain Climbers",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Moving_Claw_Series": {
+  "nome": "Moving Claw Series",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Muscle_Snatch": {
+  "nome": "Muscle Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Muscle_Up": {
+  "nome": "Muscle Up",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Narrow_Stance_Hack_Squats": {
+  "nome": "Narrow Stance Hack Squats",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Narrow_Stance_Leg_Press": {
+  "nome": "Narrow Stance Leg Press",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Narrow_Stance_Squats": {
+  "nome": "Narrow Stance Squats",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Natural_Glute_Ham_Raise": {
+  "nome": "Natural Glute Ham Raise",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Neck-SMR": {
+  "nome": "Neck-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Neck_Press": {
+  "nome": "Neck Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Oblique_Crunches": {
+  "nome": "Oblique Crunches",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Oblique_Crunches_-_On_The_Floor": {
+  "nome": "Oblique Crunches - On The Floor",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Olympic_Squat": {
+  "nome": "Olympic Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "On-Your-Back_Quad_Stretch": {
+  "nome": "On-Your-Back Quad Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "On_Your_Side_Quad_Stretch": {
+  "nome": "On Your Side Quad Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "One-Arm_Dumbbell_Row": {
+  "nome": "One-Arm Dumbbell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One-Arm_Flat_Bench_Dumbbell_Flye": {
+  "nome": "One-Arm Flat Bench Dumbbell Flye",
+  "padrao": "isolamento_peito",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One-Arm_High-Pulley_Cable_Side_Bends": {
+  "nome": "One-Arm High-Pulley Cable Side Bends",
+  "padrao": "core",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "One-Arm_Incline_Lateral_Raise": {
+  "nome": "One-Arm Incline Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One-Arm_Kettlebell_Clean": {
+  "nome": "One-Arm Kettlebell Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Clean_and_Jerk": {
+  "nome": "One-Arm Kettlebell Clean and Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Floor_Press": {
+  "nome": "One-Arm Kettlebell Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Jerk": {
+  "nome": "One-Arm Kettlebell Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Military_Press_To_The_Side": {
+  "nome": "One-Arm Kettlebell Military Press To The Side",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Para_Press": {
+  "nome": "One-Arm Kettlebell Para Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Push_Press": {
+  "nome": "One-Arm Kettlebell Push Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Row": {
+  "nome": "One-Arm Kettlebell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Snatch": {
+  "nome": "One-Arm Kettlebell Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "One-Arm_Kettlebell_Split_Jerk": {
+  "nome": "One-Arm Kettlebell Split Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Kettlebell_Split_Snatch": {
+  "nome": "One-Arm Kettlebell Split Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "One-Arm_Kettlebell_Swings": {
+  "nome": "One-Arm Kettlebell Swings",
+  "padrao": "dobradica_quadril",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Long_Bar_Row": {
+  "nome": "One-Arm Long Bar Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "One-Arm_Medicine_Ball_Slam": {
+  "nome": "One-Arm Medicine Ball Slam",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "One-Arm_Open_Palm_Kettlebell_Clean": {
+  "nome": "One-Arm Open Palm Kettlebell Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "One-Arm_Overhead_Kettlebell_Squats": {
+  "nome": "One-Arm Overhead Kettlebell Squats",
+  "padrao": "agachamento",
+  "unilateral": true,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "One-Arm_Side_Deadlift": {
+  "nome": "One-Arm Side Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "One-Arm_Side_Laterals": {
+  "nome": "One-Arm Side Laterals",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One-Legged_Cable_Kickback": {
+  "nome": "One-Legged Cable Kickback",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "One_Arm_Against_Wall": {
+  "nome": "One Arm Against Wall",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "One_Arm_Chin-Up": {
+  "nome": "One Arm Chin-Up",
+  "padrao": "puxar_vertical",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "One_Arm_Dumbbell_Bench_Press": {
+  "nome": "One Arm Dumbbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One_Arm_Dumbbell_Preacher_Curl": {
+  "nome": "One Arm Dumbbell Preacher Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One_Arm_Floor_Press": {
+  "nome": "One Arm Floor Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "One_Arm_Lat_Pulldown": {
+  "nome": "One Arm Lat Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "One_Arm_Pronated_Dumbbell_Triceps_Extension": {
+  "nome": "One Arm Pronated Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One_Arm_Supinated_Dumbbell_Triceps_Extension": {
+  "nome": "One Arm Supinated Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "One_Half_Locust": {
+  "nome": "One Half Locust",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "One_Handed_Hang": {
+  "nome": "One Handed Hang",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "One_Knee_To_Chest": {
+  "nome": "One Knee To Chest",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "One_Leg_Barbell_Squat": {
+  "nome": "One Leg Barbell Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Open_Palm_Kettlebell_Clean": {
+  "nome": "Open Palm Kettlebell Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "Otis-Up": {
+  "nome": "Otis-Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Overhead_Cable_Curl": {
+  "nome": "Overhead Cable Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Overhead_Lat": {
+  "nome": "Overhead Lat",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Overhead_Slam": {
+  "nome": "Overhead Slam",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Overhead_Squat": {
+  "nome": "Overhead Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Overhead_Stretch": {
+  "nome": "Overhead Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Overhead_Triceps": {
+  "nome": "Overhead Triceps",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Pallof_Press": {
+  "nome": "Pallof Press",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Pallof_Press_With_Rotation": {
+  "nome": "Pallof Press With Rotation",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench": {
+  "nome": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Palms-Down_Wrist_Curl_Over_A_Bench": {
+  "nome": "Palms-Down Wrist Curl Over A Bench",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench": {
+  "nome": "Palms-Up Barbell Wrist Curl Over A Bench",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench": {
+  "nome": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Parallel_Bar_Dip": {
+  "nome": "Parallel Bar Dip",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Pelvic_Tilt_Into_Bridge": {
+  "nome": "Pelvic Tilt Into Bridge",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Peroneals-SMR": {
+  "nome": "Peroneals-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Peroneals_Stretch": {
+  "nome": "Peroneals Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Physioball_Hip_Bridge": {
+  "nome": "Physioball Hip Bridge",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Pin_Presses": {
+  "nome": "Pin Presses",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Piriformis-SMR": {
+  "nome": "Piriformis-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Plank": {
+  "nome": "Plank",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Plate_Pinch": {
+  "nome": "Plate Pinch",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Plate_Twist": {
+  "nome": "Plate Twist",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Platform_Hamstring_Slides": {
+  "nome": "Platform Hamstring Slides",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Plie_Dumbbell_Squat": {
+  "nome": "Plie Dumbbell Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Plyo_Kettlebell_Pushups": {
+  "nome": "Plyo Kettlebell Pushups",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "expert"
+ },
+ "Plyo_Push-up": {
+  "nome": "Plyo Push-up",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Posterior_Tibialis_Stretch": {
+  "nome": "Posterior Tibialis Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Power_Clean": {
+  "nome": "Power Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Power_Clean_from_Blocks": {
+  "nome": "Power Clean from Blocks",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Power_Jerk": {
+  "nome": "Power Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Power_Partials": {
+  "nome": "Power Partials",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Power_Snatch": {
+  "nome": "Power Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Power_Snatch_from_Blocks": {
+  "nome": "Power Snatch from Blocks",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Power_Stairs": {
+  "nome": "Power Stairs",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Preacher_Curl": {
+  "nome": "Preacher Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Preacher_Hammer_Dumbbell_Curl": {
+  "nome": "Preacher Hammer Dumbbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Press_Sit-Up": {
+  "nome": "Press Sit-Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Prone_Manual_Hamstring": {
+  "nome": "Prone Manual Hamstring",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Prowler_Sprint": {
+  "nome": "Prowler Sprint",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Pull_Through": {
+  "nome": "Pull Through",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Pullups": {
+  "nome": "Pullups",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Push-Up_Wide": {
+  "nome": "Push-Up Wide",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Push-Ups_-_Close_Triceps_Position": {
+  "nome": "Push-Ups - Close Triceps Position",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Push-Ups_With_Feet_Elevated": {
+  "nome": "Push-Ups With Feet Elevated",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Push-Ups_With_Feet_On_An_Exercise_Ball": {
+  "nome": "Push-Ups With Feet On An Exercise Ball",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "intermediate"
+ },
+ "Push_Press": {
+  "nome": "Push Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Push_Press_-_Behind_the_Neck": {
+  "nome": "Push Press - Behind the Neck",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Push_Up_to_Side_Plank": {
+  "nome": "Push Up to Side Plank",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Pushups": {
+  "nome": "Pushups",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Pushups_Close_and_Wide_Hand_Positions": {
+  "nome": "Pushups (Close and Wide Hand Positions)",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Pyramid": {
+  "nome": "Pyramid",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Quad_Stretch": {
+  "nome": "Quad Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Quadriceps-SMR": {
+  "nome": "Quadriceps-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Quick_Leap": {
+  "nome": "Quick Leap",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Rack_Delivery": {
+  "nome": "Rack Delivery",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Rack_Pull_with_Bands": {
+  "nome": "Rack Pull with Bands",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Rack_Pulls": {
+  "nome": "Rack Pulls",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Rear_Leg_Raises": {
+  "nome": "Rear Leg Raises",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Recumbent_Bike": {
+  "nome": "Recumbent Bike",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Return_Push_from_Stance": {
+  "nome": "Return Push from Stance",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Reverse_Band_Bench_Press": {
+  "nome": "Reverse Band Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Reverse_Band_Box_Squat": {
+  "nome": "Reverse Band Box Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Reverse_Band_Deadlift": {
+  "nome": "Reverse Band Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Reverse_Band_Power_Squat": {
+  "nome": "Reverse Band Power Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Reverse_Band_Sumo_Deadlift": {
+  "nome": "Reverse Band Sumo Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Reverse_Barbell_Curl": {
+  "nome": "Reverse Barbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Reverse_Barbell_Preacher_Curls": {
+  "nome": "Reverse Barbell Preacher Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "intermediate"
+ },
+ "Reverse_Cable_Curl": {
+  "nome": "Reverse Cable Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Reverse_Crunch": {
+  "nome": "Reverse Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Reverse_Flyes": {
+  "nome": "Reverse Flyes",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Reverse_Flyes_With_External_Rotation": {
+  "nome": "Reverse Flyes With External Rotation",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Reverse_Grip_Bent-Over_Rows": {
+  "nome": "Reverse Grip Bent-Over Rows",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Reverse_Grip_Triceps_Pushdown": {
+  "nome": "Reverse Grip Triceps Pushdown",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Reverse_Hyperextension": {
+  "nome": "Reverse Hyperextension",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Reverse_Machine_Flyes": {
+  "nome": "Reverse Machine Flyes",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Reverse_Plate_Curls": {
+  "nome": "Reverse Plate Curls",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Reverse_Triceps_Bench_Press": {
+  "nome": "Reverse Triceps Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Rhomboids-SMR": {
+  "nome": "Rhomboids-SMR",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "foam roll",
+  "nivel": "intermediate"
+ },
+ "Rickshaw_Carry": {
+  "nome": "Rickshaw Carry",
+  "padrao": "carregamento",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Rickshaw_Deadlift": {
+  "nome": "Rickshaw Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Ring_Dips": {
+  "nome": "Ring Dips",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Rocket_Jump": {
+  "nome": "Rocket Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Rocking_Standing_Calf_Raise": {
+  "nome": "Rocking Standing Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Rocky_Pull-Ups_Pulldowns": {
+  "nome": "Rocky Pull-Ups/Pulldowns",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Romanian_Deadlift": {
+  "nome": "Romanian Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Romanian_Deadlift_from_Deficit": {
+  "nome": "Romanian Deadlift from Deficit",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Rope_Climb": {
+  "nome": "Rope Climb",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Rope_Crunch": {
+  "nome": "Rope Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Rope_Jumping": {
+  "nome": "Rope Jumping",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Rope_Straight-Arm_Pulldown": {
+  "nome": "Rope Straight-Arm Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Round_The_World_Shoulder_Stretch": {
+  "nome": "Round The World Shoulder Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Rowing_On_Water": {
+  "nome": "Rowing, On Water",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Rowing_Stationary": {
+  "nome": "Rowing, Stationary",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Runners_Stretch": {
+  "nome": "Runner's Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Running_Treadmill": {
+  "nome": "Running, Treadmill",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Russian_Twist": {
+  "nome": "Russian Twist",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Sandbag_Load": {
+  "nome": "Sandbag Load",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Scapular_Pull-Up": {
+  "nome": "Scapular Pull-Up",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Scissor_Kick": {
+  "nome": "Scissor Kick",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Scissors_Jump": {
+  "nome": "Scissors Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Seated_Band_Hamstring_Curl": {
+  "nome": "Seated Band Hamstring Curl",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Seated_Barbell_Military_Press": {
+  "nome": "Seated Barbell Military Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Seated_Barbell_Twist": {
+  "nome": "Seated Barbell Twist",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+  "nome": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Bent-Over_Rear_Delt_Raise": {
+  "nome": "Seated Bent-Over Rear Delt Raise",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+  "nome": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Seated_Biceps": {
+  "nome": "Seated Biceps",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Seated_Cable_Rows": {
+  "nome": "Seated Cable Rows",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Seated_Cable_Shoulder_Press": {
+  "nome": "Seated Cable Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Seated_Calf_Raise": {
+  "nome": "Seated Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Seated_Calf_Stretch": {
+  "nome": "Seated Calf Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Seated_Close-Grip_Concentration_Barbell_Curl": {
+  "nome": "Seated Close-Grip Concentration Barbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Seated_Dumbbell_Curl": {
+  "nome": "Seated Dumbbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Dumbbell_Inner_Biceps_Curl": {
+  "nome": "Seated Dumbbell Inner Biceps Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Dumbbell_Palms-Down_Wrist_Curl": {
+  "nome": "Seated Dumbbell Palms-Down Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Dumbbell_Palms-Up_Wrist_Curl": {
+  "nome": "Seated Dumbbell Palms-Up Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Dumbbell_Press": {
+  "nome": "Seated Dumbbell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Flat_Bench_Leg_Pull-In": {
+  "nome": "Seated Flat Bench Leg Pull-In",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Seated_Floor_Hamstring_Stretch": {
+  "nome": "Seated Floor Hamstring Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Seated_Front_Deltoid": {
+  "nome": "Seated Front Deltoid",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Seated_Glute": {
+  "nome": "Seated Glute",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Seated_Good_Mornings": {
+  "nome": "Seated Good Mornings",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Seated_Hamstring": {
+  "nome": "Seated Hamstring",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "expert"
+ },
+ "Seated_Hamstring_and_Calf_Stretch": {
+  "nome": "Seated Hamstring and Calf Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Seated_Head_Harness_Neck_Resistance": {
+  "nome": "Seated Head Harness Neck Resistance",
+  "padrao": "pescoco",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Seated_Leg_Curl": {
+  "nome": "Seated Leg Curl",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Seated_Leg_Tucks": {
+  "nome": "Seated Leg Tucks",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl": {
+  "nome": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl": {
+  "nome": "Seated One-Arm Dumbbell Palms-Up Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_One-arm_Cable_Pulley_Rows": {
+  "nome": "Seated One-arm Cable Pulley Rows",
+  "padrao": "puxar_horizontal",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Seated_Overhead_Stretch": {
+  "nome": "Seated Overhead Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Seated_Palm-Up_Barbell_Wrist_Curl": {
+  "nome": "Seated Palm-Up Barbell Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Seated_Palms-Down_Barbell_Wrist_Curl": {
+  "nome": "Seated Palms-Down Barbell Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Seated_Side_Lateral_Raise": {
+  "nome": "Seated Side Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Triceps_Press": {
+  "nome": "Seated Triceps Press",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl": {
+  "nome": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "See-Saw_Press_Alternating_Side_Press": {
+  "nome": "See-Saw Press (Alternating Side Press)",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Shadow_Boxing": {
+  "nome": "Shadow Boxing",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Shotgun_Row": {
+  "nome": "Shotgun Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Shoulder_Circles": {
+  "nome": "Shoulder Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Shoulder_Press_-_With_Bands": {
+  "nome": "Shoulder Press - With Bands",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Shoulder_Raise": {
+  "nome": "Shoulder Raise",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Shoulder_Stretch": {
+  "nome": "Shoulder Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side-Lying_Floor_Stretch": {
+  "nome": "Side-Lying Floor Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_Bridge": {
+  "nome": "Side Bridge",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_Hop-Sprint": {
+  "nome": "Side Hop-Sprint",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Side_Jackknife": {
+  "nome": "Side Jackknife",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_Lateral_Raise": {
+  "nome": "Side Lateral Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Side_Laterals_to_Front_Raise": {
+  "nome": "Side Laterals to Front Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Side_Leg_Raises": {
+  "nome": "Side Leg Raises",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_Lying_Groin_Stretch": {
+  "nome": "Side Lying Groin Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_Neck_Stretch": {
+  "nome": "Side Neck Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_Standing_Long_Jump": {
+  "nome": "Side Standing Long Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_To_Side_Chins": {
+  "nome": "Side To Side Chins",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Side_Wrist_Pull": {
+  "nome": "Side Wrist Pull",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Side_to_Side_Box_Shuffle": {
+  "nome": "Side to Side Box Shuffle",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Single-Arm_Cable_Crossover": {
+  "nome": "Single-Arm Cable Crossover",
+  "padrao": "isolamento_peito",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Single-Arm_Linear_Jammer": {
+  "nome": "Single-Arm Linear Jammer",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Single-Arm_Push-Up": {
+  "nome": "Single-Arm Push-Up",
+  "padrao": "empurrar_horizontal",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Single-Cone_Sprint_Drill": {
+  "nome": "Single-Cone Sprint Drill",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Single-Leg_High_Box_Squat": {
+  "nome": "Single-Leg High Box Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Single-Leg_Hop_Progression": {
+  "nome": "Single-Leg Hop Progression",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Single-Leg_Lateral_Hop": {
+  "nome": "Single-Leg Lateral Hop",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Single-Leg_Leg_Extension": {
+  "nome": "Single-Leg Leg Extension",
+  "padrao": "isolamento_quadriceps",
+  "unilateral": true,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Single-Leg_Stride_Jump": {
+  "nome": "Single-Leg Stride Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Single_Dumbbell_Raise": {
+  "nome": "Single Dumbbell Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Single_Leg_Butt_Kick": {
+  "nome": "Single Leg Butt Kick",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Single_Leg_Glute_Bridge": {
+  "nome": "Single Leg Glute Bridge",
+  "padrao": "gluteo_extensao_quadril",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Single_Leg_Push-off": {
+  "nome": "Single Leg Push-off",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sit-Up": {
+  "nome": "Sit-Up",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Sit_Squats": {
+  "nome": "Sit Squats",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Skating": {
+  "nome": "Skating",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Sled_Drag_-_Harness": {
+  "nome": "Sled Drag - Harness",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sled_Overhead_Backward_Walk": {
+  "nome": "Sled Overhead Backward Walk",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sled_Overhead_Triceps_Extension": {
+  "nome": "Sled Overhead Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sled_Push": {
+  "nome": "Sled Push",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sled_Reverse_Flye": {
+  "nome": "Sled Reverse Flye",
+  "padrao": "ombro_posterior_manguito",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sled_Row": {
+  "nome": "Sled Row",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sledgehammer_Swings": {
+  "nome": "Sledgehammer Swings",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Smith_Incline_Shoulder_Raise": {
+  "nome": "Smith Incline Shoulder Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Behind_the_Back_Shrug": {
+  "nome": "Smith Machine Behind the Back Shrug",
+  "padrao": "trapezio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Bench_Press": {
+  "nome": "Smith Machine Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Bent_Over_Row": {
+  "nome": "Smith Machine Bent Over Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Calf_Raise": {
+  "nome": "Smith Machine Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Close-Grip_Bench_Press": {
+  "nome": "Smith Machine Close-Grip Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Decline_Press": {
+  "nome": "Smith Machine Decline Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Hang_Power_Clean": {
+  "nome": "Smith Machine Hang Power Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Smith_Machine_Hip_Raise": {
+  "nome": "Smith Machine Hip Raise",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Incline_Bench_Press": {
+  "nome": "Smith Machine Incline Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Leg_Press": {
+  "nome": "Smith Machine Leg Press",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Smith_Machine_One-Arm_Upright_Row": {
+  "nome": "Smith Machine One-Arm Upright Row",
+  "padrao": "isolamento_ombro",
+  "unilateral": true,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Overhead_Shoulder_Press": {
+  "nome": "Smith Machine Overhead Shoulder Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Pistol_Squat": {
+  "nome": "Smith Machine Pistol Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Smith_Machine_Reverse_Calf_Raises": {
+  "nome": "Smith Machine Reverse Calf Raises",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Squat": {
+  "nome": "Smith Machine Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Stiff-Legged_Deadlift": {
+  "nome": "Smith Machine Stiff-Legged Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Machine_Upright_Row": {
+  "nome": "Smith Machine Upright Row",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Smith_Single-Leg_Split_Squat": {
+  "nome": "Smith Single-Leg Split Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Snatch": {
+  "nome": "Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Snatch_Balance": {
+  "nome": "Snatch Balance",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Snatch_Deadlift": {
+  "nome": "Snatch Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Snatch_Pull": {
+  "nome": "Snatch Pull",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Snatch_Shrug": {
+  "nome": "Snatch Shrug",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Snatch_from_Blocks": {
+  "nome": "Snatch from Blocks",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Speed_Band_Overhead_Triceps": {
+  "nome": "Speed Band Overhead Triceps",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Speed_Box_Squat": {
+  "nome": "Speed Box Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Speed_Squats": {
+  "nome": "Speed Squats",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Spell_Caster": {
+  "nome": "Spell Caster",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Spider_Crawl": {
+  "nome": "Spider Crawl",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Spider_Curl": {
+  "nome": "Spider Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "e-z curl bar",
+  "nivel": "beginner"
+ },
+ "Spinal_Stretch": {
+  "nome": "Spinal Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Split_Clean": {
+  "nome": "Split Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Split_Jerk": {
+  "nome": "Split Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Split_Jump": {
+  "nome": "Split Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Split_Snatch": {
+  "nome": "Split Snatch",
+  "padrao": "olimpico_potencia",
+  "unilateral": true,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Split_Squat_with_Dumbbells": {
+  "nome": "Split Squat with Dumbbells",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Split_Squats": {
+  "nome": "Split Squats",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Squat_Jerk": {
+  "nome": "Squat Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Squat_with_Bands": {
+  "nome": "Squat with Bands",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Squat_with_Chains": {
+  "nome": "Squat with Chains",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Squat_with_Plate_Movers": {
+  "nome": "Squat with Plate Movers",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Squats_-_With_Bands": {
+  "nome": "Squats - With Bands",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Stairmaster": {
+  "nome": "Stairmaster",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Standing_Alternating_Dumbbell_Press": {
+  "nome": "Standing Alternating Dumbbell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Barbell_Calf_Raise": {
+  "nome": "Standing Barbell Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Standing_Barbell_Press_Behind_Neck": {
+  "nome": "Standing Barbell Press Behind Neck",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+  "nome": "Standing Bent-Over One-Arm Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+  "nome": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Biceps_Cable_Curl": {
+  "nome": "Standing Biceps Cable Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Standing_Biceps_Stretch": {
+  "nome": "Standing Biceps Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Standing_Bradford_Press": {
+  "nome": "Standing Bradford Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Standing_Cable_Chest_Press": {
+  "nome": "Standing Cable Chest Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Standing_Cable_Lift": {
+  "nome": "Standing Cable Lift",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Standing_Cable_Wood_Chop": {
+  "nome": "Standing Cable Wood Chop",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Standing_Calf_Raises": {
+  "nome": "Standing Calf Raises",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Standing_Concentration_Curl": {
+  "nome": "Standing Concentration Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Dumbbell_Calf_Raise": {
+  "nome": "Standing Dumbbell Calf Raise",
+  "padrao": "panturrilha",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Dumbbell_Press": {
+  "nome": "Standing Dumbbell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Dumbbell_Reverse_Curl": {
+  "nome": "Standing Dumbbell Reverse Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head": {
+  "nome": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Dumbbell_Triceps_Extension": {
+  "nome": "Standing Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Dumbbell_Upright_Row": {
+  "nome": "Standing Dumbbell Upright Row",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Elevated_Quad_Stretch": {
+  "nome": "Standing Elevated Quad Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Standing_Front_Barbell_Raise_Over_Head": {
+  "nome": "Standing Front Barbell Raise Over Head",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Gastrocnemius_Calf_Stretch": {
+  "nome": "Standing Gastrocnemius Calf Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Standing_Hamstring_and_Calf_Stretch": {
+  "nome": "Standing Hamstring and Calf Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Standing_Hip_Circles": {
+  "nome": "Standing Hip Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Hip_Flexors": {
+  "nome": "Standing Hip Flexors",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Inner-Biceps_Curl": {
+  "nome": "Standing Inner-Biceps Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Lateral_Stretch": {
+  "nome": "Standing Lateral Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Leg_Curl": {
+  "nome": "Standing Leg Curl",
+  "padrao": "isolamento_posterior",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Standing_Long_Jump": {
+  "nome": "Standing Long Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Low-Pulley_Deltoid_Raise": {
+  "nome": "Standing Low-Pulley Deltoid Raise",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Standing_Low-Pulley_One-Arm_Triceps_Extension": {
+  "nome": "Standing Low-Pulley One-Arm Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Standing_Military_Press": {
+  "nome": "Standing Military Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Standing_Olympic_Plate_Hand_Squeeze": {
+  "nome": "Standing Olympic Plate Hand Squeeze",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Standing_One-Arm_Cable_Curl": {
+  "nome": "Standing One-Arm Cable Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": true,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": {
+  "nome": "Standing One-Arm Dumbbell Curl Over Incline Bench",
+  "padrao": "isolamento_biceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_One-Arm_Dumbbell_Triceps_Extension": {
+  "nome": "Standing One-Arm Dumbbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Overhead_Barbell_Triceps_Extension": {
+  "nome": "Standing Overhead Barbell Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Standing_Palm-In_One-Arm_Dumbbell_Press": {
+  "nome": "Standing Palm-In One-Arm Dumbbell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": true,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Standing_Palms-In_Dumbbell_Press": {
+  "nome": "Standing Palms-In Dumbbell Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl": {
+  "nome": "Standing Palms-Up Barbell Behind The Back Wrist Curl",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Standing_Pelvic_Tilt": {
+  "nome": "Standing Pelvic Tilt",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Rope_Crunch": {
+  "nome": "Standing Rope Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Standing_Soleus_And_Achilles_Stretch": {
+  "nome": "Standing Soleus And Achilles Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Toe_Touches": {
+  "nome": "Standing Toe Touches",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Towel_Triceps_Extension": {
+  "nome": "Standing Towel Triceps Extension",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Standing_Two-Arm_Overhead_Throw": {
+  "nome": "Standing Two-Arm Overhead Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Star_Jump": {
+  "nome": "Star Jump",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Step-up_with_Knee_Raise": {
+  "nome": "Step-up with Knee Raise",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Step_Mill": {
+  "nome": "Step Mill",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "intermediate"
+ },
+ "Stiff-Legged_Barbell_Deadlift": {
+  "nome": "Stiff-Legged Barbell Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Stiff-Legged_Dumbbell_Deadlift": {
+  "nome": "Stiff-Legged Dumbbell Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Stiff_Leg_Barbell_Good_Morning": {
+  "nome": "Stiff Leg Barbell Good Morning",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Stomach_Vacuum": {
+  "nome": "Stomach Vacuum",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Straight-Arm_Dumbbell_Pullover": {
+  "nome": "Straight-Arm Dumbbell Pullover",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Straight-Arm_Pulldown": {
+  "nome": "Straight-Arm Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Straight_Bar_Bench_Mid_Rows": {
+  "nome": "Straight Bar Bench Mid Rows",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Straight_Raises_on_Incline_Bench": {
+  "nome": "Straight Raises on Incline Bench",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Stride_Jump_Crossover": {
+  "nome": "Stride Jump Crossover",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Sumo_Deadlift": {
+  "nome": "Sumo Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Sumo_Deadlift_with_Bands": {
+  "nome": "Sumo Deadlift with Bands",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Sumo_Deadlift_with_Chains": {
+  "nome": "Sumo Deadlift with Chains",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Superman": {
+  "nome": "Superman",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Supine_Chest_Throw": {
+  "nome": "Supine Chest Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Supine_One-Arm_Overhead_Throw": {
+  "nome": "Supine One-Arm Overhead Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": true,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Supine_Two-Arm_Overhead_Throw": {
+  "nome": "Supine Two-Arm Overhead Throw",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Suspended_Fallout": {
+  "nome": "Suspended Fallout",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Suspended_Push-Up": {
+  "nome": "Suspended Push-Up",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Suspended_Reverse_Crunch": {
+  "nome": "Suspended Reverse Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Suspended_Row": {
+  "nome": "Suspended Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Suspended_Split_Squat": {
+  "nome": "Suspended Split Squat",
+  "padrao": "perna_unilateral",
+  "unilateral": true,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Svend_Press": {
+  "nome": "Svend Press",
+  "padrao": "isolamento_peito",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Swimming_Backstroke": {
+  "nome": "Swimming, Backstroke",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Swimming_Breaststroke": {
+  "nome": "Swimming, Breaststroke",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Swimming_Butterfly": {
+  "nome": "Swimming, Butterfly",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "expert"
+ },
+ "Swimming_Freestyle": {
+  "nome": "Swimming, Freestyle",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "T-Bar_Row_with_Handle": {
+  "nome": "T-Bar Row with Handle",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Tate_Press": {
+  "nome": "Tate Press",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "The_Straddle": {
+  "nome": "The Straddle",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Thigh_Abductor": {
+  "nome": "Thigh Abductor",
+  "padrao": "adutor_abdutor",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Thigh_Adductor": {
+  "nome": "Thigh Adductor",
+  "padrao": "adutor_abdutor",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Tire_Flip": {
+  "nome": "Tire Flip",
+  "padrao": "condicionamento_strongman",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Toe_Touchers": {
+  "nome": "Toe Touchers",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Torso_Rotation": {
+  "nome": "Torso Rotation",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "beginner"
+ },
+ "Trail_Running_Walking": {
+  "nome": "Trail Running/Walking",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Trap_Bar_Deadlift": {
+  "nome": "Trap Bar Deadlift",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Tricep_Dumbbell_Kickback": {
+  "nome": "Tricep Dumbbell Kickback",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Tricep_Side_Stretch": {
+  "nome": "Tricep Side Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Triceps_Overhead_Extension_with_Rope": {
+  "nome": "Triceps Overhead Extension with Rope",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Triceps_Pushdown": {
+  "nome": "Triceps Pushdown",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Triceps_Pushdown_-_Rope_Attachment": {
+  "nome": "Triceps Pushdown - Rope Attachment",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Triceps_Pushdown_-_V-Bar_Attachment": {
+  "nome": "Triceps Pushdown - V-Bar Attachment",
+  "padrao": "isolamento_triceps",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Triceps_Stretch": {
+  "nome": "Triceps Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Tuck_Crunch": {
+  "nome": "Tuck Crunch",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Two-Arm_Dumbbell_Preacher_Curl": {
+  "nome": "Two-Arm Dumbbell Preacher Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Two-Arm_Kettlebell_Clean": {
+  "nome": "Two-Arm Kettlebell Clean",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Two-Arm_Kettlebell_Jerk": {
+  "nome": "Two-Arm Kettlebell Jerk",
+  "padrao": "olimpico_potencia",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Two-Arm_Kettlebell_Military_Press": {
+  "nome": "Two-Arm Kettlebell Military Press",
+  "padrao": "empurrar_vertical",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Two-Arm_Kettlebell_Row": {
+  "nome": "Two-Arm Kettlebell Row",
+  "padrao": "puxar_horizontal",
+  "unilateral": false,
+  "equipamento": "kettlebells",
+  "nivel": "intermediate"
+ },
+ "Underhand_Cable_Pulldowns": {
+  "nome": "Underhand Cable Pulldowns",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Upper_Back-Leg_Grab": {
+  "nome": "Upper Back-Leg Grab",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Upper_Back_Stretch": {
+  "nome": "Upper Back Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Upright_Barbell_Row": {
+  "nome": "Upright Barbell Row",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Upright_Cable_Row": {
+  "nome": "Upright Cable Row",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Upright_Row_-_With_Bands": {
+  "nome": "Upright Row - With Bands",
+  "padrao": "isolamento_ombro",
+  "unilateral": false,
+  "equipamento": "bands",
+  "nivel": "beginner"
+ },
+ "Upward_Stretch": {
+  "nome": "Upward Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "V-Bar_Pulldown": {
+  "nome": "V-Bar Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "V-Bar_Pullup": {
+  "nome": "V-Bar Pullup",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Vertical_Swing": {
+  "nome": "Vertical Swing",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "beginner"
+ },
+ "Walking_Treadmill": {
+  "nome": "Walking, Treadmill",
+  "padrao": "cardio",
+  "unilateral": false,
+  "equipamento": "machine",
+  "nivel": "beginner"
+ },
+ "Weighted_Ball_Hyperextension": {
+  "nome": "Weighted Ball Hyperextension",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "intermediate"
+ },
+ "Weighted_Ball_Side_Bend": {
+  "nome": "Weighted Ball Side Bend",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "exercise ball",
+  "nivel": "intermediate"
+ },
+ "Weighted_Bench_Dip": {
+  "nome": "Weighted Bench Dip",
+  "padrao": "empurrar_mergulho",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Weighted_Crunches": {
+  "nome": "Weighted Crunches",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "medicine ball",
+  "nivel": "beginner"
+ },
+ "Weighted_Jump_Squat": {
+  "nome": "Weighted Jump Squat",
+  "padrao": "pliometria_potencia",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Weighted_Pull_Ups": {
+  "nome": "Weighted Pull Ups",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Weighted_Sissy_Squat": {
+  "nome": "Weighted Sissy Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Weighted_Sit-Ups_-_With_Bands": {
+  "nome": "Weighted Sit-Ups - With Bands",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Weighted_Squat": {
+  "nome": "Weighted Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Wide-Grip_Barbell_Bench_Press": {
+  "nome": "Wide-Grip Barbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Wide-Grip_Decline_Barbell_Bench_Press": {
+  "nome": "Wide-Grip Decline Barbell Bench Press",
+  "padrao": "empurrar_horizontal",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Wide-Grip_Decline_Barbell_Pullover": {
+  "nome": "Wide-Grip Decline Barbell Pullover",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Wide-Grip_Lat_Pulldown": {
+  "nome": "Wide-Grip Lat Pulldown",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "beginner"
+ },
+ "Wide-Grip_Pulldown_Behind_The_Neck": {
+  "nome": "Wide-Grip Pulldown Behind The Neck",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "cable",
+  "nivel": "intermediate"
+ },
+ "Wide-Grip_Rear_Pull-Up": {
+  "nome": "Wide-Grip Rear Pull-Up",
+  "padrao": "puxar_vertical",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Wide-Grip_Standing_Barbell_Curl": {
+  "nome": "Wide-Grip Standing Barbell Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Wide_Stance_Barbell_Squat": {
+  "nome": "Wide Stance Barbell Squat",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Wide_Stance_Stiff_Legs": {
+  "nome": "Wide Stance Stiff Legs",
+  "padrao": "dobradica_quadril",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "intermediate"
+ },
+ "Wind_Sprints": {
+  "nome": "Wind Sprints",
+  "padrao": "core",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Windmills": {
+  "nome": "Windmills",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Worlds_Greatest_Stretch": {
+  "nome": "World's Greatest Stretch",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "intermediate"
+ },
+ "Wrist_Circles": {
+  "nome": "Wrist Circles",
+  "padrao": "alongamento_mobilidade",
+  "unilateral": false,
+  "equipamento": "body only",
+  "nivel": "beginner"
+ },
+ "Wrist_Roller": {
+  "nome": "Wrist Roller",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "beginner"
+ },
+ "Wrist_Rotations_with_Straight_Bar": {
+  "nome": "Wrist Rotations with Straight Bar",
+  "padrao": "antebraco_pegada",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "beginner"
+ },
+ "Yoke_Walk": {
+  "nome": "Yoke Walk",
+  "padrao": "carregamento",
+  "unilateral": false,
+  "equipamento": "other",
+  "nivel": "intermediate"
+ },
+ "Zercher_Squats": {
+  "nome": "Zercher Squats",
+  "padrao": "agachamento",
+  "unilateral": false,
+  "equipamento": "barbell",
+  "nivel": "expert"
+ },
+ "Zottman_Curl": {
+  "nome": "Zottman Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ },
+ "Zottman_Preacher_Curl": {
+  "nome": "Zottman Preacher Curl",
+  "padrao": "isolamento_biceps",
+  "unilateral": false,
+  "equipamento": "dumbbell",
+  "nivel": "intermediate"
+ }
+}
